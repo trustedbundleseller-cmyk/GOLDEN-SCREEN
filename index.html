@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GOLDEN SCREEN | Theatre Booking</title>
+<title>GOLDEN SCREEN | Premium Theatre Booking</title>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -26,150 +26,105 @@ header{
 .logo{font-size:21px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--gold)}
 .location{font-size:12px;color:var(--muted);margin-top:5px}
-.iconbtn{background:var(--card2);border:1px solid #493b62;color:white;
- border-radius:50%;width:39px;height:39px}
+.iconbtn{background:var(--card2);border:1px solid #493b62;color:white;border-radius:50%;width:39px;height:39px}
 main{max-width:1000px;margin:auto;padding:17px 14px 100px}
 .page{display:none}.page.active{display:block}
 h2{font-size:21px;margin:20px 0 12px}
 h3{margin:0 0 7px}
 .muted{color:var(--muted);font-size:12px;line-height:1.5}
-.search{
- width:100%;padding:15px;border-radius:12px;background:var(--card);
- border:1px solid #443858;color:white;outline:none;margin:13px 0
-}
-.hero{
- padding:24px;border-radius:17px;
- background:linear-gradient(115deg,#24163d,#5633a1,#24163d);
- border:1px solid #674da0;margin-bottom:20px
-}
+.search{width:100%;padding:15px;border-radius:12px;background:var(--card);border:1px solid #443858;color:white;outline:none;margin:13px 0}
+.hero{padding:24px;border-radius:17px;background:linear-gradient(115deg,#24163d,#5633a1,#24163d);border:1px solid #674da0;margin-bottom:20px}
 .hero small{color:#d9caff}
 .hero h1{font-size:26px;line-height:1.2;margin:9px 0}
-.btn{
- border:0;border-radius:10px;padding:12px 16px;
- background:var(--purple);color:white;font-weight:800
-}
-.btn2{
- background:var(--card2);border:1px solid #4c3d64;
- color:white;border-radius:10px;padding:11px 14px
-}
+.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--purple);color:white;font-weight:800}
+.btn2{background:var(--card2);border:1px solid #4c3d64;color:white;border-radius:10px;padding:11px 14px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .row{display:flex;gap:10px;align-items:center}
 .between{justify-content:space-between}
-.theatre{
- background:var(--card);border:1px solid #352b49;
- border-radius:15px;overflow:hidden;margin:12px 0
-}
-.theatre-img{
- height:125px;background:linear-gradient(130deg,#4d3a69,#171321);
- display:flex;align-items:end;padding:12px;
- font-size:12px;color:#e3d8ff
-}
+.theatre{background:var(--card);border:1px solid #352b49;border-radius:15px;overflow:hidden;margin:12px 0}
+.theatre-img{height:125px;background:linear-gradient(130deg,#4d3a69,#171321);display:flex;align-items:end;padding:12px;font-size:12px;color:#e3d8ff}
 .theatre-body{padding:14px}
 .theatre-body h3{font-size:17px}
-.tag{
- display:inline-block;padding:5px 9px;background:#34274d;
- color:#d7c4ff;border-radius:20px;font-size:10px;margin:5px 4px 0 0
-}
+.tag{display:inline-block;padding:5px 9px;background:#34274d;color:#d7c4ff;border-radius:20px;font-size:10px;margin:5px 4px 0 0}
 .distance{color:#bba5ff;font-size:12px}
-.movie{
- display:flex;gap:12px;background:var(--card);
- border:1px solid #352b49;border-radius:13px;
- padding:11px;margin:10px 0
-}
-.poster{
- width:85px;min-width:85px;height:112px;border-radius:9px;
- display:flex;align-items:end;padding:7px;font-size:12px;
- font-weight:bold;background:linear-gradient(145deg,#6a3e5a,#20152d)
-}
-.movie-info{flex:1}
-.movie-info h3{font-size:15px}
+.movie{display:flex;gap:12px;background:var(--card);border:1px solid #352b49;border-radius:13px;padding:11px;margin:10px 0}
+.poster{width:85px;min-width:85px;height:112px;border-radius:9px;display:flex;align-items:end;padding:7px;font-size:12px;font-weight:bold;background:linear-gradient(145deg,#6a3e5a,#20152d)}
+.movie-info{flex:1}.movie-info h3{font-size:15px}
 .pills{display:flex;gap:7px;overflow:auto;padding:8px 0}
-.pill{
- white-space:nowrap;background:var(--card2);color:white;
- border:1px solid #4b3b63;padding:10px 13px;border-radius:9px;font-size:12px
-}
+.pill{white-space:nowrap;background:var(--card2);color:white;border:1px solid #4b3b63;padding:10px 13px;border-radius:9px;font-size:12px}
 .pill.active{background:var(--purple);border-color:var(--purple)}
-.datebox{
- background:var(--card);border:1px solid #3a304e;
- padding:12px;border-radius:13px;margin:12px 0
-}
-.seat-wrap{
- background:var(--card);padding:12px 7px;border-radius:14px;
- border:1px solid #3a304e;overflow:hidden
-}
-.screen{
- width:78%;margin:12px auto 24px;text-align:center;
- border-top:4px solid #c6b8f3;border-radius:50% 50% 0 0;
- padding:9px;color:#d6c9ff;letter-spacing:4px;font-size:11px;
- box-shadow:0 -8px 18px #8055e833
-}
-.seat-scroll{overflow-x:auto}
-.seat-grid{min-width:550px}
+.datebox{background:var(--card);border:1px solid #3a304e;padding:12px;border-radius:13px;margin:12px 0}
+.seat-wrap{background:var(--card);padding:12px 7px;border-radius:14px;border:1px solid #3a304e;overflow:hidden}
+.screen{width:78%;margin:12px auto 24px;text-align:center;border-top:4px solid #c6b8f3;border-radius:50% 50% 0 0;padding:9px;color:#d6c9ff;letter-spacing:4px;font-size:11px;box-shadow:0 -8px 18px #8055e833}
+.seat-scroll{overflow-x:auto}.seat-grid{min-width:550px}
 .seat-row{display:flex;justify-content:center;gap:5px;margin:6px 0}
 .rowletter{width:17px;color:#aaa;font-size:10px}
-.seat{
- width:23px;height:22px;padding:0;border-radius:6px 6px 3px 3px;
- border:1px solid #77658f;background:#3d3450;color:white;font-size:9px
-}
+.seat{width:23px;height:22px;padding:0;border-radius:6px 6px 3px 3px;border:1px solid #77658f;background:#3d3450;color:white;font-size:9px}
 .seat.selected{background:var(--purple);border:2px solid #d7c5ff}
 .seat.sold{background:#653746;border-color:#8a4d60;color:#d5a1ad}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:12px 0}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-.summary{
- background:#241c36;border:1px solid #554275;border-radius:13px;
- padding:13px;margin:13px 0;position:sticky;bottom:70px;z-index:5
-}
-.viewbox{
- height:310px;background:#08070d;border:1px solid #51416b;
- border-radius:13px;overflow:hidden;position:relative;
- display:flex;align-items:center;justify-content:center;
- perspective:700px;margin-top:12px
-}
+.summary{background:#241c36;border:1px solid #554275;border-radius:13px;padding:13px;margin:13px 0;position:sticky;bottom:70px;z-index:5}
+.viewbox{height:310px;background:#08070d;border:1px solid #51416b;border-radius:13px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;perspective:700px;margin-top:12px}
 .hall3d{position:relative;width:90%;height:90%;transform-style:preserve-3d}
-.fake-screen{
- position:absolute;top:8%;left:23%;width:54%;height:24%;
- background:linear-gradient(90deg,#c9c3e8,#fff,#b8b0d8);
- transform:rotateX(-4deg);box-shadow:0 0 30px #c4aaff77
-}
-.fake-row{
- position:absolute;left:3%;width:94%;height:15%;
- display:flex;justify-content:center;gap:5px
-}
-.fake-chair{
- width:4.2%;height:70%;border-radius:5px 5px 2px 2px;
- background:linear-gradient(#9b6cc2,#392748);
- border:1px solid #c2a2df
-}
-.ticket{
- background:#fff;color:#171321;border-radius:15px;
- padding:19px;margin-top:15px
-}
+.fake-screen{position:absolute;top:8%;left:23%;width:54%;height:24%;background:linear-gradient(90deg,#c9c3e8,#fff,#b8b0d8);transform:rotateX(-4deg);box-shadow:0 0 30px #c4aaff77}
+.fake-row{position:absolute;left:3%;width:94%;height:15%;display:flex;justify-content:center;gap:5px}
+.fake-chair{width:4.2%;height:70%;border-radius:5px 5px 2px 2px;background:linear-gradient(#9b6cc2,#392748);border:1px solid #c2a2df}
+.ticket{background:#fff;color:#171321;border-radius:15px;padding:19px;margin-top:15px}
 .ticket h2{color:#24173e;margin:0 0 10px}
 .ticket p{font-size:13px;line-height:1.6}
 #qr{display:flex;justify-content:center;padding:12px}
-.nav{
- position:fixed;bottom:0;left:0;right:0;z-index:30;
- background:#1a1527;border-top:1px solid #3a304d;
- display:flex;justify-content:space-around;
- padding:11px 4px calc(11px + env(safe-area-inset-bottom))
-}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#1a1527;border-top:1px solid #3a304d;display:flex;justify-content:space-around;padding:11px 4px calc(11px + env(safe-area-inset-bottom))}
 .nav button{background:none;border:0;color:#aaa;font-size:11px}
 .nav button b{display:block;font-size:19px;margin-bottom:3px}
 .nav button.active{color:#c4a6ff}
-.modal{
- display:none;position:fixed;inset:0;background:#000b;z-index:50;
- align-items:center;justify-content:center;padding:17px
-}
-.modal.show{display:flex}
-.modalbox{
- width:100%;max-width:420px;background:#211b32;
- border:1px solid #59447d;border-radius:16px;padding:20px
-}
-.modalbox p{font-size:13px;color:var(--muted);line-height:1.5}
-hr{border:0;border-top:1px solid #443752;margin:14px 0}
+
+/* PREMIUM FOOTER */
+.premium-footer{background:#171323;border-top:1px solid #49375f;padding:30px 18px 25px;margin-top:35px;color:white}
+.footer-brand{text-align:center;margin-bottom:27px}
+.footer-logo{font-size:23px;font-weight:900;letter-spacing:1.5px}
+.footer-logo span{color:#e5c477}
+.footer-brand p,.footer-bottom p{color:#aaa3bb;font-size:11px;line-height:1.6}
+.footer-heading{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#c4a4ff;margin:23px 0 12px}
+.location-card,.footer-notify-btn{display:flex;align-items:center;justify-content:space-between;background:#241d34;border:1px solid #453657;border-radius:13px;padding:14px;width:100%;color:white;text-align:left}
+.location-card strong,.footer-notify-btn strong{display:block;font-size:13px}
+.location-card small,.footer-notify-btn small{display:block;color:#aaa3bb;font-size:11px;margin-top:5px}
+.location-card button{background:#8055e8;border:0;color:white;border-radius:8px;padding:8px 12px;font-size:11px}
+.footer-notify-btn{gap:12px}
+.footer-notify-btn>span:first-child{font-size:22px}
+.footer-notify-btn div{flex:1}
+.footer-arrow{font-size:24px;color:#b99aff}
+.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:13px 10px}
+.footer-links a{color:#c3bbd0;text-decoration:none;font-size:12px}
+.footer-links a:hover{color:#d3b5ff}
+.social-icons{display:flex;gap:12px}
+.social-icon{width:43px;height:43px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:#29213b;border:1px solid #55416e;color:#d8c5ff;font-size:21px;text-decoration:none;font-weight:bold}
+.payment-logos{display:flex;gap:8px;flex-wrap:wrap}
+.payment-logos span{padding:9px 11px;background:#fff;color:#171321;border-radius:7px;font-size:11px;font-weight:900}
+.payment-logos .pay-visa{font-style:italic;color:#153b85}
+.payment-logos .pay-master{color:#222}
+.payment-logos .pay-rupay{color:#155d46}
+.footer-payments>small{display:block;color:#aaa3bb;font-size:10px;margin-top:11px}
+.footer-bottom{border-top:1px solid #393047;margin-top:26px;padding-top:20px;text-align:center}
+.small-logo{font-size:17px}
+.footer-bottom p{margin:7px 0}
+.footer-modal{display:none;position:fixed;inset:0;background:#000b;z-index:100;align-items:center;justify-content:center;padding:18px}
+.footer-modal.show{display:flex}
+.footer-modal-card{width:100%;max-width:420px;background:#211b32;border:1px solid #634b82;border-radius:17px;padding:22px;position:relative;min-height:160px}
+.footer-modal-card h2{font-size:20px;margin:0 0 15px}
+.footer-modal-card p{font-size:13px;color:#c4bbd2;line-height:1.6}
+.footer-close{position:absolute;right:13px;top:12px;background:#372b49;border:0;color:white;border-radius:50%;width:30px;height:30px}
 @media(min-width:700px){
+ main{padding-bottom:45px}
  #theatreList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
  #theatreList .theatre{margin:0}
+ .premium-footer{padding:35px max(30px,calc((100% - 900px)/2))}
+ .footer-links{grid-template-columns:repeat(3,1fr)}
+}
+@media print{
+ header,.nav,.premium-footer,button{display:none!important}
+ body{background:white}
+ main{padding:0}
 }
 </style>
 </head>
@@ -180,22 +135,20 @@ hr{border:0;border-top:1px solid #443752;margin:14px 0}
   <div class="logo">GOLDEN <span>SCREEN</span></div>
   <div class="location" id="locationLabel">📍 Finding your location...</div>
  </div>
- <button class="iconbtn" onclick="requestLocation()">⌖</button>
+ <div class="row">
+  <button class="iconbtn" onclick="requestLocation()" title="Location">⌖</button>
+  <button class="iconbtn" onclick="openNotifications()" title="Notifications">♧</button>
+ </div>
 </header>
 
 <main>
-<!-- HOME: THEATRES FIRST -->
 <section class="page active" id="homePage">
  <div class="hero">
   <small>DISCOVER CINEMAS AROUND YOU</small>
   <h1>Find your theatre.<br>Book your experience.</h1>
   <div class="muted">Explore nearby cinemas and available shows.</div>
  </div>
-
- <input class="search" id="theatreSearch"
-  placeholder="Search theatre, mall, area or city..."
-  oninput="renderTheatres()">
-
+ <input class="search" id="theatreSearch" placeholder="Search theatre, mall, area or city..." oninput="renderTheatres()">
  <div class="row between">
   <h2>Nearby Theatres</h2>
   <button class="btn2" onclick="requestLocation()">Use my location</button>
@@ -204,7 +157,6 @@ hr{border:0;border-top:1px solid #443752;margin:14px 0}
  <div id="theatreList"></div>
 </section>
 
-<!-- THEATRE MOVIES -->
 <section class="page" id="theatrePage">
  <button class="btn2" onclick="goHome()">← All Theatres</button>
  <div class="hero" style="margin-top:13px">
@@ -213,26 +165,22 @@ hr{border:0;border-top:1px solid #443752;margin:14px 0}
   <div class="muted" id="theatreAddress"></div>
  </div>
  <h2>Movies Showing Here</h2>
- <p class="muted">Only movies and shows added by this theatre are listed.</p>
+ <p class="muted">Movies and shows added by this theatre.</p>
  <div id="theatreMovies"></div>
 </section>
 
-<!-- SHOW SELECTION -->
 <section class="page" id="showPage">
- <button class="btn2" onclick="backToTheatre()">← Back to Movies</button>
+ <button class="btn2" onclick="showPage('theatrePage')">← Back to Movies</button>
  <div class="datebox" style="margin-top:13px">
   <h3 id="showMovieTitle">Movie</h3>
   <div class="muted" id="showTheatreName"></div>
   <div class="muted">Select date and show time</div>
  </div>
- <h2>Select Date</h2>
- <div class="pills" id="dateChoices"></div>
- <h2>Available Show Times</h2>
- <div class="pills" id="timeChoices"></div>
+ <h2>Select Date</h2><div class="pills" id="dateChoices"></div>
+ <h2>Available Show Times</h2><div class="pills" id="timeChoices"></div>
  <button class="btn" style="width:100%;margin-top:18px" onclick="continueToSeats()">Continue to Seat Selection →</button>
 </section>
 
-<!-- SEAT SELECTION -->
 <section class="page" id="seatPage">
  <button class="btn2" onclick="showPage('showPage')">← Back to Show Time</button>
  <h2>Select Your Seats</h2>
@@ -247,19 +195,15 @@ hr{border:0;border-top:1px solid #443752;margin:14px 0}
   <div class="seat-scroll"><div class="seat-grid" id="seatGrid"></div></div>
   <div class="muted" style="text-align:center;margin-top:12px">FRONT ↑ · BACK ↓</div>
  </div>
-
  <h2>3D Theatre View</h2>
  <div class="pills">
   <button class="pill active" id="seat3dTab" onclick="show3D('seat')">YOUR SEAT</button>
   <button class="pill" id="hall3dTab" onclick="show3D('hall')">3D HALL</button>
  </div>
  <div class="viewbox">
-  <div class="hall3d" id="hall3d">
-   <div class="fake-screen"></div>
-  </div>
+  <div class="hall3d" id="hall3d"><div class="fake-screen"></div></div>
  </div>
- <p class="muted">Demo 3D preview. A real theatre-specific view requires the theatre's actual seat layout and 3D measurements.</p>
-
+ <p class="muted">3D preview simulation. Actual theatre view requires theatre-specific 3D measurements.</p>
  <div class="summary">
   <div class="row between">
    <div><div class="muted" id="selectedSeatText">No seats selected</div><b id="seatTotal">₹0</b></div>
@@ -268,28 +212,24 @@ hr{border:0;border-top:1px solid #443752;margin:14px 0}
  </div>
 </section>
 
-<!-- PAYMENT STATUS -->
 <section class="page" id="paymentPage">
  <h2>Complete Your Booking</h2>
  <div class="datebox">
   <h3>Booking Summary</h3>
   <p class="muted" id="paymentSummary"></p>
-  <hr>
-  <div class="row between"><b>Total Amount</b><b id="paymentAmount">₹0</b></div>
+  <hr><div class="row between"><b>Total Amount</b><b id="paymentAmount">₹0</b></div>
  </div>
- <p class="muted">Secure payment powered by Razorpay. Your ticket will be created only after server-side payment verification.</p>
+ <p class="muted">Secure payment powered by Razorpay. Ticket will be created only after server-side payment verification.</p>
  <button class="btn" style="width:100%;margin-top:15px" onclick="startRazorpay()">Pay Securely →</button>
  <button class="btn2" style="width:100%;margin-top:10px" onclick="showPage('seatPage')">Back to Seats</button>
  <p class="muted" id="paymentStatus"></p>
 </section>
 
-<!-- TICKET -->
 <section class="page" id="ticketPage">
  <h2>Booking Confirmed!</h2>
  <div class="ticket">
   <h2>GOLDEN SCREEN</h2>
-  <div id="ticketDetails"></div>
-  <hr>
+  <div id="ticketDetails"></div><hr>
   <div id="qr"></div>
   <div style="text-align:center;font-size:11px;color:#55466c">Show this QR code at the theatre entrance.</div>
  </div>
@@ -299,8 +239,70 @@ hr{border:0;border-top:1px solid #443752;margin:14px 0}
 
 <section class="page" id="bookingsPage">
  <h2>My Bookings</h2>
- <p class="muted">Your confirmed tickets will appear here after signing in.</p>
+ <p class="muted">Confirmed tickets will appear here after customer account integration.</p>
 </section>
+
+<!-- PREMIUM FOOTER -->
+<footer class="premium-footer">
+ <div class="footer-brand">
+  <div class="footer-logo">GOLDEN <span>SCREEN</span></div>
+  <p>Your City. Your Theatre. Your Movie Experience.</p>
+ </div>
+
+ <div class="footer-location">
+  <div class="footer-heading">📍 YOUR LOCATION</div>
+  <div class="location-card">
+   <div><strong id="footerCity">Bengaluru, India</strong><small>Your selected city</small></div>
+   <button onclick="changeFooterLocation()">Change</button>
+  </div>
+ </div>
+
+ <div class="footer-notification">
+  <div class="footer-heading">🔔 NOTIFICATIONS</div>
+  <button class="footer-notify-btn" onclick="openNotifications()">
+   <span>🔔</span>
+   <div><strong>Booking Notifications</strong><small>Tickets, payments and show updates</small></div>
+   <span class="footer-arrow">›</span>
+  </button>
+ </div>
+
+ <div class="footer-links-section">
+  <div class="footer-heading">QUICK LINKS</div>
+  <div class="footer-links">
+   <a href="#" onclick="footerPage('About Us');return false">About Us</a>
+   <a href="#" onclick="footerPage('Contact Us');return false">Contact Us</a>
+   <a href="#" onclick="footerPage('Help & Support');return false">Help & Support</a>
+   <a href="#" onclick="footerPage('Privacy Policy');return false">Privacy Policy</a>
+   <a href="#" onclick="footerPage('Terms & Conditions');return false">Terms & Conditions</a>
+   <a href="#" onclick="footerPage('Refund & Cancellation');return false">Refund & Cancellation</a>
+  </div>
+ </div>
+
+ <div class="footer-social">
+  <div class="footer-heading">FOLLOW US</div>
+  <div class="social-icons">
+   <a href="#" aria-label="Instagram" class="social-icon">◎</a>
+   <a href="#" aria-label="Facebook" class="social-icon">f</a>
+   <a href="#" aria-label="YouTube" class="social-icon">▶</a>
+   <a href="#" aria-label="X" class="social-icon">𝕏</a>
+  </div>
+ </div>
+
+ <div class="footer-payments">
+  <div class="footer-heading">SECURE PAYMENTS</div>
+  <div class="payment-logos">
+   <span class="pay-upi">UPI</span><span class="pay-visa">VISA</span>
+   <span class="pay-master">Mastercard</span><span class="pay-rupay">RuPay</span>
+  </div>
+  <small>Secure payments powered by our payment partners.</small>
+ </div>
+
+ <div class="footer-bottom">
+  <div class="footer-logo small-logo">GOLDEN <span>SCREEN</span></div>
+  <p>© 2026 GOLDEN SCREEN. All Rights Reserved.</p>
+  <p>Made for Movie Lovers ❤️</p>
+ </div>
+</footer>
 </main>
 
 <nav class="nav">
@@ -310,100 +312,42 @@ hr{border:0;border-top:1px solid #443752;margin:14px 0}
  <button onclick="alert('Customer login will be connected with Firebase Authentication.')"><b>♙</b>Profile</button>
 </nav>
 
-<div class="modal" id="locationModal">
- <div class="modalbox">
-  <h2>Find Theatres Near You</h2>
-  <p>Allow location access to show nearby cinemas. You can also search theatres by city or area.</p>
-  <button class="btn" style="width:100%" onclick="requestLocation()">Allow Location</button>
-  <button class="btn2" style="width:100%;margin-top:9px" onclick="closeLocationModal()">Search Without Location</button>
+<div class="footer-modal" id="footerModal">
+ <div class="footer-modal-card">
+  <button class="footer-close" onclick="closeFooterModal()">✕</button>
+  <h2 id="footerModalTitle">Notifications</h2>
+  <div id="footerModalContent"></div>
  </div>
 </div>
 
 <script>
-/*
-  GOLDEN SCREEN CONFIGURATION
-
-  IMPORTANT:
-  1. Replace RAZORPAY_KEY_ID with your Razorpay TEST or LIVE Key ID.
-  2. Never put Razorpay Key Secret in this HTML.
-  3. Create the backend API endpoints described below.
-  4. Replace sample theatre data with approved Firestore theatre records.
-*/
+/* Replace sample data with approved Firestore theatre records.
+   These are demo entries, not verified live show listings. */
 const CONFIG={
  razorpayKeyId:"YOUR_RAZORPAY_KEY_ID",
  createOrderEndpoint:"/api/create-order",
  verifyPaymentEndpoint:"/api/verify-payment"
 };
 
-/* SAMPLE THEATRE DATA
-   These are demonstration entries, not verified live listings.
-   Real approved theatres must come from your Firestore/backend.
-*/
 const theatres=[
- {
-  id:"drc-mysuru",name:"DRC Cinemas",
-  address:"BM Habitat Mall, Jayalakshmipuram, Mysuru",
-  city:"Mysuru",area:"BM Habitat Mall",
-  lat:12.3235,lng:76.6185,
-  facilities:["Parking","Food","Premium Seats"],
-  movies:[
-   {id:"pushpa2",name:"Pushpa 2: The Rule",language:"Kannada / Telugu",format:"2D",duration:"3h 20m",price:220,
-    dates:["2026-12-23","2026-12-24","2026-12-25"],
-    times:["09:50 AM","01:30 PM","06:15 PM","09:45 PM"]},
-   {id:"kantara1",name:"Kantara: Chapter 1",language:"Kannada",format:"2D",duration:"2h 45m",price:200,
-    dates:["2026-12-23","2026-12-24","2026-12-25"],
-    times:["10:30 AM","02:00 PM","07:00 PM"]}
-  ]
- },
- {
-  id:"pvr-forum",name:"PVR Cinemas",
-  address:"Forum Mall, Koramangala, Bengaluru",
-  city:"Bengaluru",area:"Koramangala",
-  lat:12.9345,lng:77.6113,
-  facilities:["Recliner","Parking","Food"],
-  movies:[
-   {id:"coolie",name:"Coolie",language:"Tamil",format:"2D",duration:"2h 45m",price:250,
-    dates:["2026-12-23","2026-12-24","2026-12-25"],
-    times:["09:00 AM","12:45 PM","04:30 PM","08:15 PM"]},
-   {id:"pushpa2-pvr",name:"Pushpa 2: The Rule",language:"Kannada / Telugu",format:"2D",duration:"3h 20m",price:240,
-    dates:["2026-12-23","2026-12-24","2026-12-25"],
-    times:["10:00 AM","02:00 PM","06:00 PM"]}
-  ]
- },
- {
-  id:"inox-garuda",name:"INOX Cinemas",
-  address:"Garuda Mall, Magrath Road, Bengaluru",
-  city:"Bengaluru",area:"Magrath Road",
-  lat:12.9708,lng:77.6080,
-  facilities:["Dolby Audio","Parking","Food"],
-  movies:[
-   {id:"anna-inox",name:"Anna From Mexico",language:"Kannada",format:"2D",duration:"2h 20m",price:190,
-    dates:["2026-12-23","2026-12-24","2026-12-25"],
-    times:["11:00 AM","03:00 PM","07:30 PM"]}
-  ]
- },
- {
-  id:"cinepolis-orion",name:"Cinépolis",
-  address:"Orion Mall, Rajajinagar, Bengaluru",
-  city:"Bengaluru",area:"Rajajinagar",
-  lat:13.0108,lng:77.5550,
-  facilities:["Premium Seats","Parking","Food"],
-  movies:[
-   {id:"kantara-cine",name:"Kantara: Chapter 1",language:"Kannada",format:"2D",duration:"2h 45m",price:230,
-    dates:["2026-12-23","2026-12-24","2026-12-25"],
-    times:["09:30 AM","01:00 PM","05:00 PM"]}
-  ]
- }
+ {id:"drc-mysuru",name:"DRC Cinemas",address:"BM Habitat Mall, Jayalakshmipuram, Mysuru",city:"Mysuru",area:"BM Habitat Mall",lat:12.3235,lng:76.6185,facilities:["Parking","Food","Premium Seats"],movies:[
+  {id:"pushpa2",name:"Pushpa 2: The Rule",language:"Kannada / Telugu",format:"2D",duration:"3h 20m",price:220,dates:["2026-12-23","2026-12-24","2026-12-25"],times:["09:50 AM","01:30 PM","06:15 PM","09:45 PM"]},
+  {id:"kantara1",name:"Kantara: Chapter 1",language:"Kannada",format:"2D",duration:"2h 45m",price:200,dates:["2026-12-23","2026-12-24","2026-12-25"],times:["10:30 AM","02:00 PM","07:00 PM"]}
+ ]},
+ {id:"pvr-forum",name:"PVR Cinemas",address:"Forum Mall, Koramangala, Bengaluru",city:"Bengaluru",area:"Koramangala",lat:12.9345,lng:77.6113,facilities:["Recliner","Parking","Food"],movies:[
+  {id:"coolie",name:"Coolie",language:"Tamil",format:"2D",duration:"2h 45m",price:250,dates:["2026-12-23","2026-12-24","2026-12-25"],times:["09:00 AM","12:45 PM","04:30 PM","08:15 PM"]},
+  {id:"pushpa2-pvr",name:"Pushpa 2: The Rule",language:"Kannada / Telugu",format:"2D",duration:"3h 20m",price:240,dates:["2026-12-23","2026-12-24","2026-12-25"],times:["10:00 AM","02:00 PM","06:00 PM"]}
+ ]},
+ {id:"inox-garuda",name:"INOX Cinemas",address:"Garuda Mall, Magrath Road, Bengaluru",city:"Bengaluru",area:"Magrath Road",lat:12.9708,lng:77.6080,facilities:["Dolby Audio","Parking","Food"],movies:[
+  {id:"anna-inox",name:"Anna From Mexico",language:"Kannada",format:"2D",duration:"2h 20m",price:190,dates:["2026-12-23","2026-12-24","2026-12-25"],times:["11:00 AM","03:00 PM","07:30 PM"]}
+ ]},
+ {id:"cinepolis-orion",name:"Cinépolis",address:"Orion Mall, Rajajinagar, Bengaluru",city:"Bengaluru",area:"Rajajinagar",lat:13.0108,lng:77.5550,facilities:["Premium Seats","Parking","Food"],movies:[
+  {id:"kantara-cine",name:"Kantara: Chapter 1",language:"Kannada",format:"2D",duration:"2h 45m",price:230,dates:["2026-12-23","2026-12-24","2026-12-25"],times:["09:30 AM","01:00 PM","05:00 PM"]}
+ ]}
 ];
 
-let userLocation=null;
-let currentTheatre=null;
-let currentMovie=null;
-let selectedDate="";
-let selectedTime="";
-let selectedSeats=new Set();
-let ticketData=null;
-
+let userLocation=null,currentTheatre=null,currentMovie=null;
+let selectedDate="",selectedTime="",selectedSeats=new Set(),ticketData=null;
 const $=id=>document.getElementById(id);
 
 function showPage(id){
@@ -411,198 +355,165 @@ function showPage(id){
  $(id).classList.add("active");
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function goHome(){showPage("homePage");renderTheatres()}
-function closeLocationModal(){$("locationModal").classList.remove("show")}
+function closeFooterModal(){$("footerModal").classList.remove("show")}
+function openFooterModal(title,content){
+ $("footerModalTitle").textContent=title;
+ $("footerModalContent").innerHTML=content;
+ $("footerModal").classList.add("show");
+}
+function changeFooterLocation(){
+ const city=prompt("Enter your city or area:");
+ if(city){
+  $("footerCity").textContent=city;
+  $("locationLabel").textContent="📍 "+city;
+  $("locationStatus").textContent="Searching theatres for "+city;
+  userLocation=null;
+  renderTheatres();
+ }
+}
+function openNotifications(){
+ openFooterModal("Notifications",
+  "<p>No new notifications.</p><p>Confirmed booking tickets, payment updates and show reminders will appear here after Firebase notification integration.</p>");
+}
+function footerPage(name){
+ const content={
+  "About Us":"GOLDEN SCREEN helps customers discover theatres and book movie tickets.",
+  "Contact Us":"Add your verified customer support email and contact number here before launch.",
+  "Help & Support":"For booking and payment support, contact the GOLDEN SCREEN customer support team.",
+  "Privacy Policy":"We use necessary account, location and booking information to provide our services. Publish a complete privacy policy before launch.",
+  "Terms & Conditions":"Bookings are subject to theatre availability, show timings and published booking conditions.",
+  "Refund & Cancellation":"Refunds and cancellations are subject to the applicable theatre and payment partner policies."
+ };
+ openFooterModal(name,"<p>"+content[name]+"</p>");
+}
 
 function requestLocation(){
  if(!navigator.geolocation){
-  $("locationStatus").textContent="Location is not supported. Search by city or area.";
-  closeLocationModal();return;
+  $("locationStatus").textContent="Location is not supported. Search by city or area.";return;
  }
  $("locationStatus").textContent="Getting your location...";
  navigator.geolocation.getCurrentPosition(pos=>{
   userLocation={lat:pos.coords.latitude,lng:pos.coords.longitude};
   $("locationLabel").textContent="📍 Your current location";
-  $("locationStatus").textContent="Showing theatres sorted by distance from your location.";
-  closeLocationModal();
+  $("footerCity").textContent="Your current location";
+  $("locationStatus").textContent="Showing theatres sorted by distance.";
   renderTheatres();
- },err=>{
+ },()=>{
   $("locationLabel").textContent="📍 Choose your city";
   $("locationStatus").textContent="Location not shared. Search by theatre, area or city.";
-  closeLocationModal();
-  renderTheatres();
  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
 }
-
 function distanceKm(a,b){
- const R=6371;
- const dLat=(b.lat-a.lat)*Math.PI/180;
- const dLon=(b.lng-a.lng)*Math.PI/180;
- const x=Math.sin(dLat/2)**2+
- Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*
- Math.sin(dLon/2)**2;
+ const R=6371,dLat=(b.lat-a.lat)*Math.PI/180,dLon=(b.lng-a.lng)*Math.PI/180;
+ const x=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLon/2)**2;
  return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
 }
-
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 function renderTheatres(){
  const q=$("theatreSearch").value.trim().toLowerCase();
  let list=theatres.map(t=>({...t,distance:userLocation?distanceKm(userLocation,t):null}));
  list=list.filter(t=>(t.name+" "+t.address+" "+t.city+" "+t.area).toLowerCase().includes(q));
  if(userLocation)list.sort((a,b)=>a.distance-b.distance);
-
  $("theatreList").innerHTML="";
- if(!list.length){
-  $("theatreList").innerHTML='<p class="muted">No matching theatres in this demo list. Try another theatre name, city or area.</p>';
-  return;
- }
+ if(!list.length){$("theatreList").innerHTML='<p class="muted">No matching theatres in this demo list. Try another name, city or area.</p>';return}
  list.forEach(t=>{
-  const el=document.createElement("div");
-  el.className="theatre";
-  el.innerHTML=`
-   <div class="theatre-img">GOLDEN SCREEN · CINEMA</div>
-   <div class="theatre-body">
-    <div class="row between">
-     <h3>${escapeHTML(t.name)}</h3>
-     ${t.distance!==null?`<span class="distance">${t.distance.toFixed(1)} km away</span>`:""}
-    </div>
-    <div class="muted">${escapeHTML(t.address)}</div>
-    <div>${t.facilities.map(x=>`<span class="tag">${escapeHTML(x)}</span>`).join("")}</div>
-    <div class="row between" style="margin-top:13px">
-     <span class="muted">${t.movies.length} movies listed</span>
-     <button class="btn" data-open="${t.id}">View Theatre →</button>
-    </div>
-   </div>`;
-  el.querySelector("[data-open]").onclick=()=>openTheatre(t.id);
+  const el=document.createElement("div");el.className="theatre";
+  el.innerHTML=`<div class="theatre-img">GOLDEN SCREEN · CINEMA</div><div class="theatre-body">
+   <div class="row between"><h3>${escapeHTML(t.name)}</h3>${t.distance!==null?`<span class="distance">${t.distance.toFixed(1)} km away</span>`:""}</div>
+   <div class="muted">${escapeHTML(t.address)}</div>
+   <div>${t.facilities.map(x=>`<span class="tag">${escapeHTML(x)}</span>`).join("")}</div>
+   <div class="row between" style="margin-top:13px"><span class="muted">${t.movies.length} movies listed</span><button class="btn">View Theatre →</button></div>
+  </div>`;
+  el.querySelector("button").onclick=()=>openTheatre(t.id);
   $("theatreList").appendChild(el);
  });
 }
-
 function openTheatre(id){
  currentTheatre=theatres.find(t=>t.id===id);
- if(!currentTheatre)return;
  $("theatreTitle").textContent=currentTheatre.name;
  $("theatreAddress").textContent=currentTheatre.address;
  $("theatreMovies").innerHTML="";
- if(!currentTheatre.movies.length){
-  $("theatreMovies").innerHTML='<p class="muted">No movies or shows have been added by this theatre yet.</p>';
- }else{
-  currentTheatre.movies.forEach(m=>{
-   const el=document.createElement("div");
-   el.className="movie";
-   el.innerHTML=`
-    <div class="poster">${escapeHTML(m.name)}</div>
-    <div class="movie-info">
-     <h3>${escapeHTML(m.name)}</h3>
-     <div class="muted">${escapeHTML(m.language)} · ${escapeHTML(m.format)} · ${escapeHTML(m.duration)}</div>
-     <div class="tag">From ₹${m.price}</div>
-     <div style="margin-top:12px"><button class="btn">Select Movie →</button></div>
-    </div>`;
-   el.querySelector("button").onclick=()=>openMovie(m.id);
-   $("theatreMovies").appendChild(el);
-  });
- }
+ currentTheatre.movies.forEach(m=>{
+  const el=document.createElement("div");el.className="movie";
+  el.innerHTML=`<div class="poster">${escapeHTML(m.name)}</div><div class="movie-info"><h3>${escapeHTML(m.name)}</h3>
+  <div class="muted">${escapeHTML(m.language)} · ${escapeHTML(m.format)} · ${escapeHTML(m.duration)}</div>
+  <div class="tag">From ₹${m.price}</div><div style="margin-top:12px"><button class="btn">Select Movie →</button></div></div>`;
+  el.querySelector("button").onclick=()=>openMovie(m.id);
+  $("theatreMovies").appendChild(el);
+ });
  showPage("theatrePage");
 }
-function backToTheatre(){showPage("theatrePage")}
-
 function openMovie(id){
  currentMovie=currentTheatre.movies.find(m=>m.id===id);
- if(!currentMovie)return;
  selectedDate="";selectedTime="";selectedSeats.clear();
  $("showMovieTitle").textContent=currentMovie.name;
  $("showTheatreName").textContent=currentTheatre.name+" · "+currentTheatre.address;
- renderDates();
- renderTimes();
- showPage("showPage");
+ renderDates();renderTimes();showPage("showPage");
 }
-
 function renderDates(){
  $("dateChoices").innerHTML="";
- currentMovie.dates.forEach((d,i)=>{
+ currentMovie.dates.forEach(d=>{
   const date=new Date(d+"T12:00:00");
-  const label=date.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
   const b=document.createElement("button");
   b.className="pill"+(selectedDate===d?" active":"");
-  b.textContent=label;
+  b.textContent=date.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
   b.onclick=()=>{selectedDate=d;renderDates()};
   $("dateChoices").appendChild(b);
  });
  if(!selectedDate&&currentMovie.dates.length)selectedDate=currentMovie.dates[0];
  [...$("dateChoices").children].forEach((b,i)=>b.classList.toggle("active",currentMovie.dates[i]===selectedDate));
 }
-
 function renderTimes(){
  $("timeChoices").innerHTML="";
  currentMovie.times.forEach(t=>{
-  const b=document.createElement("button");
-  b.className="pill"+(selectedTime===t?" active":"");
-  b.textContent=t;
+  const b=document.createElement("button");b.className="pill"+(selectedTime===t?" active":"");b.textContent=t;
   b.onclick=()=>{selectedTime=t;renderTimes()};
   $("timeChoices").appendChild(b);
  });
  if(!selectedTime&&currentMovie.times.length)selectedTime=currentMovie.times[0];
  [...$("timeChoices").children].forEach((b,i)=>b.classList.toggle("active",currentMovie.times[i]===selectedTime));
 }
-
 function continueToSeats(){
  if(!selectedDate||!selectedTime){alert("Select date and show time.");return}
- $("seatShowDetails").textContent=
-  currentMovie.name+" · "+currentTheatre.name+" · "+selectedDate+" · "+selectedTime;
- createSeatMap();
- render3D();
- showPage("seatPage");
+ $("seatShowDetails").textContent=currentMovie.name+" · "+currentTheatre.name+" · "+selectedDate+" · "+selectedTime;
+ createSeatMap();render3D();showPage("seatPage");
 }
-
 const rows="ABCDEFGHIJ".split("");
 const sold=new Set(["A3","A4","A12","B6","B7","C12","C13","D1","D2","E14","F5","F6","G7","G8","H15","I2","J12"]);
-
 function createSeatMap(){
  $("seatGrid").innerHTML="";
  rows.forEach(r=>{
-  const line=document.createElement("div");
-  line.className="seat-row";
-  const label=document.createElement("span");
-  label.className="rowletter";label.textContent=r;line.appendChild(label);
+  const line=document.createElement("div");line.className="seat-row";
+  const label=document.createElement("span");label.className="rowletter";label.textContent=r;line.appendChild(label);
   for(let c=1;c<=18;c++){
-   const id=r+c,b=document.createElement("button");
-   b.className="seat";b.textContent=c;
+   const id=r+c,b=document.createElement("button");b.className="seat";b.textContent=c;
    if(c===6||c===14)b.style.marginLeft="12px";
    if(sold.has(id)){b.classList.add("sold");b.disabled=true}
    if(selectedSeats.has(id))b.classList.add("selected");
-   b.onclick=()=>toggleSeat(id);
-   line.appendChild(b);
+   b.onclick=()=>toggleSeat(id);line.appendChild(b);
   }
   $("seatGrid").appendChild(line);
  });
  updateSeatSummary();
 }
-
 function toggleSeat(id){
  if(selectedSeats.has(id))selectedSeats.delete(id);
- else{
-  if(selectedSeats.size>=8){alert("Maximum 8 seats per booking.");return}
-  selectedSeats.add(id);
- }
- createSeatMap();render3D();
+ else{if(selectedSeats.size>=8){alert("Maximum 8 seats per booking.");return}selectedSeats.add(id)}
+ createSeatMap();
 }
 function getTotal(){return selectedSeats.size*currentMovie.price}
 function updateSeatSummary(){
  $("selectedSeatText").textContent=selectedSeats.size?[...selectedSeats].join(", "):"No seats selected";
  $("seatTotal").textContent="₹"+getTotal();
 }
-
 function render3D(){
- const hall=$("hall3d");
- hall.innerHTML='<div class="fake-screen"></div>';
+ const hall=$("hall3d");hall.innerHTML='<div class="fake-screen"></div>';
  for(let r=0;r<7;r++){
-  const row=document.createElement("div");
-  row.className="fake-row";row.style.top=(38+r*8)+"%";
-  for(let c=0;c<18;c++){
-   const chair=document.createElement("div");
-   chair.className="fake-chair";
-   row.appendChild(chair);
-  }
+  const row=document.createElement("div");row.className="fake-row";row.style.top=(38+r*8)+"%";
+  for(let c=0;c<18;c++){const chair=document.createElement("div");chair.className="fake-chair";row.appendChild(chair)}
   hall.appendChild(row);
  }
 }
@@ -611,149 +522,82 @@ function show3D(mode){
  $("hall3dTab").classList.toggle("active",mode==="hall");
  $("hall3d").style.transform=mode==="hall"?"rotateX(24deg) scale(.92)":"rotateX(8deg) scale(1)";
 }
-
 function openPayment(){
  if(!selectedSeats.size){alert("Please select at least one seat.");return}
- $("paymentSummary").innerHTML=
-  escapeHTML(currentMovie.name)+"<br>"+
-  escapeHTML(currentTheatre.name)+"<br>"+
-  "Date: "+escapeHTML(selectedDate)+" · Time: "+escapeHTML(selectedTime)+
-  "<br>Seats: "+[...selectedSeats].join(", ");
- $("paymentAmount").textContent="₹"+getTotal();
- $("paymentStatus").textContent="";
+ $("paymentSummary").innerHTML=escapeHTML(currentMovie.name)+"<br>"+escapeHTML(currentTheatre.name)+"<br>Date: "+escapeHTML(selectedDate)+" · Time: "+escapeHTML(selectedTime)+"<br>Seats: "+[...selectedSeats].join(", ");
+ $("paymentAmount").textContent="₹"+getTotal();$("paymentStatus").textContent="";
  showPage("paymentPage");
 }
 
 /*
- BACKEND API CONTRACT
-
+ Backend endpoints required:
  POST /api/create-order
- Request JSON: { amount: 440, currency:"INR", booking:{...} }
- Response JSON: { orderId:"order_...", amount:44000, currency:"INR" }
+ Request: {theatreId,movieId,date,time,seats,amount,currency}
+ Response: {orderId,amount,currency}
 
  POST /api/verify-payment
- Request JSON: { razorpay_order_id, razorpay_payment_id,
-                 razorpay_signature, booking:{...} }
- Response JSON on verified success:
- { verified:true, ticket:{ bookingId:"GS-...", ... } }
+ Request: {razorpay_order_id,razorpay_payment_id,razorpay_signature,booking}
+ Response: {verified:true,ticket:{bookingId,qrToken,...}}
 
- Backend must:
- - Verify the Razorpay signature using Key Secret.
- - Recheck show and seat availability.
- - Lock seats safely to prevent double booking.
- - Create confirmed booking only after verification.
- - Generate a unique ticket/QR token.
- - Return the confirmed ticket details.
+ Server must verify Razorpay signature, recheck/lock seat availability,
+ prevent duplicate bookings, and create the QR token only after verification.
 */
 async function startRazorpay(){
  if(!selectedSeats.size){alert("Select seats first.");return}
  if(CONFIG.razorpayKeyId==="YOUR_RAZORPAY_KEY_ID"){
-  $("paymentStatus").textContent="Add your Razorpay Key ID and configure the secure backend endpoints before taking payments.";
-  alert("Razorpay is not configured yet. Add your Key ID and backend API first.");
-  return;
+  $("paymentStatus").textContent="Razorpay Key ID and secure backend API are not configured yet.";
+  alert("Configure Razorpay and backend APIs before accepting payments.");return;
  }
- if(typeof Razorpay==="undefined"){
-  alert("Razorpay checkout could not load. Check your internet connection.");
-  return;
- }
- const booking={
-  theatreId:currentTheatre.id,
-  movieId:currentMovie.id,
-  date:selectedDate,
-  time:selectedTime,
-  seats:[...selectedSeats],
-  amount:getTotal(),
-  currency:"INR"
- };
- const payBtn=document.querySelector("#paymentPage .btn");
- payBtn.disabled=true;
+ if(typeof Razorpay==="undefined"){alert("Razorpay checkout could not load.");return}
+ const booking={theatreId:currentTheatre.id,movieId:currentMovie.id,date:selectedDate,time:selectedTime,seats:[...selectedSeats],amount:getTotal(),currency:"INR"};
+ const btn=document.querySelector("#paymentPage .btn");btn.disabled=true;
  $("paymentStatus").textContent="Creating secure payment order...";
  try{
-  const orderRes=await fetch(CONFIG.createOrderEndpoint,{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(booking)
-  });
-  if(!orderRes.ok)throw new Error("Could not create payment order.");
-  const order=await orderRes.json();
-  if(!order.orderId)throw new Error("Backend did not return Razorpay orderId.");
-
-  const options={
-   key:CONFIG.razorpayKeyId,
-   amount:order.amount,
-   currency:order.currency||"INR",
-   name:"GOLDEN SCREEN",
-   description:currentMovie.name+" - Movie Ticket",
-   order_id:order.orderId,
-   handler:async function(response){
-    $("paymentStatus").textContent="Verifying payment securely...";
+  const res=await fetch(CONFIG.createOrderEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(booking)});
+  if(!res.ok)throw new Error("Could not create payment order.");
+  const order=await res.json();if(!order.orderId)throw new Error("No payment order ID returned.");
+  const rzp=new Razorpay({
+   key:CONFIG.razorpayKeyId,amount:order.amount,currency:order.currency||"INR",
+   name:"GOLDEN SCREEN",description:currentMovie.name,order_id:order.orderId,
+   handler:async response=>{
+    $("paymentStatus").textContent="Verifying payment...";
     try{
-     const verifyRes=await fetch(CONFIG.verifyPaymentEndpoint,{
-      method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-       razorpay_order_id:response.razorpay_order_id,
-       razorpay_payment_id:response.razorpay_payment_id,
-       razorpay_signature:response.razorpay_signature,
-       booking:booking
-      })
-     });
-     const verified=await verifyRes.json();
-     if(!verifyRes.ok||verified.verified!==true||!verified.ticket){
-      throw new Error("Payment verification failed. Ticket not issued.");
-     }
-     ticketData=verified.ticket;
-     showTicket(ticketData);
-    }catch(e){
-     $("paymentStatus").textContent=e.message;
-     alert(e.message);
-    }finally{payBtn.disabled=false}
+     const vr=await fetch(CONFIG.verifyPaymentEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      razorpay_order_id:response.razorpay_order_id,razorpay_payment_id:response.razorpay_payment_id,
+      razorpay_signature:response.razorpay_signature,booking
+     })});
+     const result=await vr.json();
+     if(!vr.ok||result.verified!==true||!result.ticket)throw new Error("Payment not verified. No ticket issued.");
+     showTicket(result.ticket);
+    }catch(e){$("paymentStatus").textContent=e.message;alert(e.message)}
+    finally{btn.disabled=false}
    },
-   prefill:{},
    theme:{color:"#8055e8"},
-   modal:{ondismiss:function(){payBtn.disabled=false;$("paymentStatus").textContent="Payment window closed.";}}
-  };
-  const rzp=new Razorpay(options);
-  rzp.on("payment.failed",function(response){
-   $("paymentStatus").textContent="Payment failed. "+(response.error.description||"Please try again.");
-   payBtn.disabled=false;
+   modal:{ondismiss:()=>{btn.disabled=false;$("paymentStatus").textContent="Payment window closed."}}
   });
+  rzp.on("payment.failed",e=>{btn.disabled=false;$("paymentStatus").textContent=e.error.description||"Payment failed."});
   rzp.open();
- }catch(e){
-  $("paymentStatus").textContent=e.message+" Configure the backend before live bookings.";
-  alert(e.message);
-  payBtn.disabled=false;
- }
+ }catch(e){$("paymentStatus").textContent=e.message;alert(e.message);btn.disabled=false}
 }
-
 function showTicket(ticket){
- const details=`
-  <p><b>Booking ID:</b> ${escapeHTML(ticket.bookingId||"")}</p>
-  <p><b>Movie:</b> ${escapeHTML(currentMovie.name)}</p>
-  <p><b>Theatre:</b> ${escapeHTML(currentTheatre.name)}</p>
-  <p><b>Address:</b> ${escapeHTML(currentTheatre.address)}</p>
-  <p><b>Date:</b> ${escapeHTML(selectedDate)}<br><b>Time:</b> ${escapeHTML(selectedTime)}</p>
-  <p><b>Seats:</b> ${[...selectedSeats].join(", ")}</p>
-  <p><b>Amount:</b> ₹${getTotal()}</p>
-  <p><b>Status:</b> CONFIRMED</p>`;
- $("ticketDetails").innerHTML=details;
+ $("ticketDetails").innerHTML=`
+ <p><b>Booking ID:</b> ${escapeHTML(ticket.bookingId||"")}</p>
+ <p><b>Movie:</b> ${escapeHTML(currentMovie.name)}</p>
+ <p><b>Theatre:</b> ${escapeHTML(currentTheatre.name)}</p>
+ <p><b>Address:</b> ${escapeHTML(currentTheatre.address)}</p>
+ <p><b>Date:</b> ${escapeHTML(selectedDate)}<br><b>Time:</b> ${escapeHTML(selectedTime)}</p>
+ <p><b>Seats:</b> ${[...selectedSeats].join(", ")}</p>
+ <p><b>Amount:</b> ₹${getTotal()}</p><p><b>Status:</b> CONFIRMED</p>`;
  $("qr").innerHTML="";
- const qrPayload=ticket.qrToken||ticket.bookingId;
- if(!qrPayload){
-  $("qr").textContent="Ticket QR token was not returned by the server.";
- }else{
-  new QRCode($("qr"),{text:String(qrPayload),width:170,height:170});
- }
+ if(ticket.qrToken||ticket.bookingId){
+  new QRCode($("qr"),{text:String(ticket.qrToken||ticket.bookingId),width:170,height:170});
+ }else{$("qr").textContent="QR token not returned by server."}
  showPage("ticketPage");
 }
-
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
 window.addEventListener("load",()=>{
  renderTheatres();
- $("locationModal").classList.add("show");
+ $("footerCity").textContent="Bengaluru, India";
+ $("locationModal")?.classList.remove("show");
 });
 </script>
 </body>
