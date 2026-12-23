@@ -3,668 +3,758 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>GOLDEN SCREEN | Cinema Experience</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOLDEN SCREEN | Theatre Booking</title>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
 :root{
- --bg:#100d1c;--panel:#1b1729;--panel2:#242038;
- --purple:#8055e8;--gold:#e5c477;--muted:#aaa4bd;
+ --bg:#100d1c;--card:#1d192b;--card2:#29223b;
+ --purple:#8055e8;--light:#b99aff;--gold:#e5c477;
+ --white:#fff;--muted:#aaa3bb;--green:#36c98b;--red:#d95e78;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
 header{
  position:sticky;top:0;z-index:20;background:#100d1cf5;
- border-bottom:1px solid #302944;padding:13px 16px;
- display:flex;align-items:center;justify-content:space-between
+ border-bottom:1px solid #342b48;padding:13px 16px;
+ display:flex;justify-content:space-between;align-items:center
 }
-.brand{font-size:21px;font-weight:900;letter-spacing:1px}
-.brand span{color:var(--gold)}
-.location{font-size:12px;color:var(--muted);margin-top:4px}
-.circle-btn{width:39px;height:39px;border-radius:50%;background:var(--panel2);border:1px solid #403655;color:white}
-main{max-width:1100px;margin:auto;padding:16px 14px 95px}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.location{font-size:12px;color:var(--muted);margin-top:5px}
+.iconbtn{background:var(--card2);border:1px solid #493b62;color:white;
+ border-radius:50%;width:39px;height:39px}
+main{max-width:1000px;margin:auto;padding:17px 14px 100px}
 .page{display:none}.page.active{display:block}
-.section-title{font-size:20px;font-weight:800;margin:23px 0 12px}
-.sub{font-size:13px;color:var(--muted)}
-.search{width:100%;padding:15px;border-radius:13px;background:var(--panel);border:1px solid #39314d;color:white;outline:none;margin:14px 0}
-.hero{min-height:175px;border-radius:19px;padding:23px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(100deg,#21143f,#5130a2 60%,#21143f);border:1px solid #6749a0}
-.hero small{color:#d9c9ff}.hero h1{font-size:27px;margin:9px 0}
-.primary{background:var(--purple);border:0;color:white;padding:12px 18px;border-radius:11px;font-weight:800}
-.secondary{background:var(--panel2);border:1px solid #45395f;color:white;padding:11px 15px;border-radius:10px}
-.movie-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.movie{background:var(--panel);border:1px solid #302944;border-radius:15px;overflow:hidden}
-.poster{height:155px;display:flex;align-items:end;padding:12px;background:linear-gradient(145deg,#43245f,#171322 75%);font-size:20px;font-weight:900}
-.poster.p2{background:linear-gradient(145deg,#79412c,#24151d)}
-.poster.p3{background:linear-gradient(145deg,#285a60,#171322)}
-.poster.p4{background:linear-gradient(145deg,#694a24,#171322)}
-.movie-info{padding:12px}.movie-info h3{font-size:15px;margin:0 0 6px}
-.movie-info p{font-size:12px;color:var(--muted);margin:0 0 11px}
-.theatre-card{padding:15px;background:var(--panel);border:1px solid #302944;border-radius:14px;margin-bottom:11px}
-.theatre-card h3{margin:0 0 6px;font-size:16px}
-.theatre-card p{margin:4px 0;color:var(--muted);font-size:12px}
-.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#30234b;color:#d5c2ff;font-size:11px;margin-top:7px}
-.booking-head{background:var(--panel);padding:15px;border-radius:14px;border:1px solid #302944}
-.booking-head h2{margin:0 0 7px;font-size:19px}
-.booking-head p{margin:4px 0;color:var(--muted);font-size:12px}
-.date-row,.time-row{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
-.choice{flex:0 0 auto;border:1px solid #403655;background:var(--panel);color:white;padding:10px 13px;border-radius:10px;font-size:12px}
-.choice.active{background:var(--purple);border-color:var(--purple)}
-.seat-legend{display:flex;gap:13px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:13px 0}
+h2{font-size:21px;margin:20px 0 12px}
+h3{margin:0 0 7px}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.search{
+ width:100%;padding:15px;border-radius:12px;background:var(--card);
+ border:1px solid #443858;color:white;outline:none;margin:13px 0
+}
+.hero{
+ padding:24px;border-radius:17px;
+ background:linear-gradient(115deg,#24163d,#5633a1,#24163d);
+ border:1px solid #674da0;margin-bottom:20px
+}
+.hero small{color:#d9caff}
+.hero h1{font-size:26px;line-height:1.2;margin:9px 0}
+.btn{
+ border:0;border-radius:10px;padding:12px 16px;
+ background:var(--purple);color:white;font-weight:800
+}
+.btn2{
+ background:var(--card2);border:1px solid #4c3d64;
+ color:white;border-radius:10px;padding:11px 14px
+}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.theatre{
+ background:var(--card);border:1px solid #352b49;
+ border-radius:15px;overflow:hidden;margin:12px 0
+}
+.theatre-img{
+ height:125px;background:linear-gradient(130deg,#4d3a69,#171321);
+ display:flex;align-items:end;padding:12px;
+ font-size:12px;color:#e3d8ff
+}
+.theatre-body{padding:14px}
+.theatre-body h3{font-size:17px}
+.tag{
+ display:inline-block;padding:5px 9px;background:#34274d;
+ color:#d7c4ff;border-radius:20px;font-size:10px;margin:5px 4px 0 0
+}
+.distance{color:#bba5ff;font-size:12px}
+.movie{
+ display:flex;gap:12px;background:var(--card);
+ border:1px solid #352b49;border-radius:13px;
+ padding:11px;margin:10px 0
+}
+.poster{
+ width:85px;min-width:85px;height:112px;border-radius:9px;
+ display:flex;align-items:end;padding:7px;font-size:12px;
+ font-weight:bold;background:linear-gradient(145deg,#6a3e5a,#20152d)
+}
+.movie-info{flex:1}
+.movie-info h3{font-size:15px}
+.pills{display:flex;gap:7px;overflow:auto;padding:8px 0}
+.pill{
+ white-space:nowrap;background:var(--card2);color:white;
+ border:1px solid #4b3b63;padding:10px 13px;border-radius:9px;font-size:12px
+}
+.pill.active{background:var(--purple);border-color:var(--purple)}
+.datebox{
+ background:var(--card);border:1px solid #3a304e;
+ padding:12px;border-radius:13px;margin:12px 0
+}
+.seat-wrap{
+ background:var(--card);padding:12px 7px;border-radius:14px;
+ border:1px solid #3a304e;overflow:hidden
+}
+.screen{
+ width:78%;margin:12px auto 24px;text-align:center;
+ border-top:4px solid #c6b8f3;border-radius:50% 50% 0 0;
+ padding:9px;color:#d6c9ff;letter-spacing:4px;font-size:11px;
+ box-shadow:0 -8px 18px #8055e833
+}
+.seat-scroll{overflow-x:auto}
+.seat-grid{min-width:550px}
+.seat-row{display:flex;justify-content:center;gap:5px;margin:6px 0}
+.rowletter{width:17px;color:#aaa;font-size:10px}
+.seat{
+ width:23px;height:22px;padding:0;border-radius:6px 6px 3px 3px;
+ border:1px solid #77658f;background:#3d3450;color:white;font-size:9px
+}
+.seat.selected{background:var(--purple);border:2px solid #d7c5ff}
+.seat.sold{background:#653746;border-color:#8a4d60;color:#d5a1ad}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:12px 0}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-.seat-map-wrap{background:var(--panel);border:1px solid #302944;padding:12px 7px;border-radius:14px;overflow:hidden}
-.screen-curve{width:78%;margin:8px auto 22px;text-align:center;padding:8px;border-top:4px solid #c5b8ef;border-radius:50% 50% 0 0;color:#cfc4f1;font-size:10px;letter-spacing:4px;box-shadow:0 -7px 18px #8060d033}
-.seat-scroll{overflow-x:auto;padding-bottom:7px}
-.seat-grid{min-width:570px}
-.seat-row{display:flex;justify-content:center;align-items:center;gap:5px;margin:6px 0}
-.row-name{width:17px;color:var(--muted);font-size:10px}
-.seat{width:23px;height:22px;border-radius:6px 6px 4px 4px;border:1px solid #70618b;background:#38304b;color:#ddd;font-size:9px;padding:0}
-.seat.sold{background:#5b3544;border-color:#815061;color:#d69aa8}
-.seat.selected{background:var(--purple);border:2px solid #d6c5ff;color:white}
-.seat.aisle-gap{margin-left:15px}
-.seat-price{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
-.selection-bar{position:sticky;bottom:68px;margin-top:14px;padding:13px;background:#211b34;border:1px solid #59447d;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:5}
-.selection-bar small{display:block;color:var(--muted);font-size:11px}
-.selection-bar strong{font-size:16px}
-.view-switch{display:flex;gap:7px;background:#171323;border:1px solid #3c3152;padding:5px;border-radius:12px;margin:15px 0}
-.view-switch button{flex:1;background:transparent;border:0;color:#bdb4d0;padding:11px 5px;border-radius:8px;font-size:12px;font-weight:800}
-.view-switch button.active{background:var(--purple);color:white}
-#threeWrap{position:relative;width:100%;height:min(67vh,570px);min-height:350px;background:#08070d;border-radius:15px;overflow:hidden;border:1px solid #47385f;touch-action:none}
-#threeCanvas{width:100%;height:100%;display:block;touch-action:none}
-.view-label{position:absolute;top:12px;left:12px;background:#15111dcc;padding:8px 11px;border:1px solid #55466d;border-radius:8px;font-size:11px;pointer-events:none}
-.view-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#15111dcc;border:1px solid #55466d;padding:8px 12px;border-radius:20px;color:#ddd;font-size:11px;white-space:nowrap;pointer-events:none}
-.view-controls{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
-.view-controls button{flex:1;min-width:65px;background:var(--panel2);color:white;border:1px solid #45395f;border-radius:9px;padding:10px 7px;font-size:12px}
-.view-controls button:active{background:var(--purple)}
-.view-info{background:var(--panel);border:1px solid #302944;padding:13px;border-radius:12px;margin-top:12px}
-.view-info strong{font-size:14px}
-.view-info p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 0}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;background:#171323;border-top:1px solid #332a45;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}
-.nav-btn{background:none;border:0;color:#aaa1bd;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:55px}
-.nav-btn b{font-size:19px}.nav-btn.active{color:#c4aaff}
-.modal{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.summary{
+ background:#241c36;border:1px solid #554275;border-radius:13px;
+ padding:13px;margin:13px 0;position:sticky;bottom:70px;z-index:5
+}
+.viewbox{
+ height:310px;background:#08070d;border:1px solid #51416b;
+ border-radius:13px;overflow:hidden;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ perspective:700px;margin-top:12px
+}
+.hall3d{position:relative;width:90%;height:90%;transform-style:preserve-3d}
+.fake-screen{
+ position:absolute;top:8%;left:23%;width:54%;height:24%;
+ background:linear-gradient(90deg,#c9c3e8,#fff,#b8b0d8);
+ transform:rotateX(-4deg);box-shadow:0 0 30px #c4aaff77
+}
+.fake-row{
+ position:absolute;left:3%;width:94%;height:15%;
+ display:flex;justify-content:center;gap:5px
+}
+.fake-chair{
+ width:4.2%;height:70%;border-radius:5px 5px 2px 2px;
+ background:linear-gradient(#9b6cc2,#392748);
+ border:1px solid #c2a2df
+}
+.ticket{
+ background:#fff;color:#171321;border-radius:15px;
+ padding:19px;margin-top:15px
+}
+.ticket h2{color:#24173e;margin:0 0 10px}
+.ticket p{font-size:13px;line-height:1.6}
+#qr{display:flex;justify-content:center;padding:12px}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:30;
+ background:#1a1527;border-top:1px solid #3a304d;
+ display:flex;justify-content:space-around;
+ padding:11px 4px calc(11px + env(safe-area-inset-bottom))
+}
+.nav button{background:none;border:0;color:#aaa;font-size:11px}
+.nav button b{display:block;font-size:19px;margin-bottom:3px}
+.nav button.active{color:#c4a6ff}
+.modal{
+ display:none;position:fixed;inset:0;background:#000b;z-index:50;
+ align-items:center;justify-content:center;padding:17px
+}
 .modal.show{display:flex}
-.modal-card{width:100%;max-width:420px;background:#211b32;border:1px solid #59447d;border-radius:17px;padding:20px}
-.modal-card h2{margin-top:0}.modal-card p{font-size:13px;color:var(--muted);line-height:1.5}
-.modal-card button{width:100%;margin-top:9px}
-@media(min-width:700px){.movie-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:210px}}
+.modalbox{
+ width:100%;max-width:420px;background:#211b32;
+ border:1px solid #59447d;border-radius:16px;padding:20px
+}
+.modalbox p{font-size:13px;color:var(--muted);line-height:1.5}
+hr{border:0;border-top:1px solid #443752;margin:14px 0}
+@media(min-width:700px){
+ #theatreList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ #theatreList .theatre{margin:0}
+}
 </style>
-
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-</script>
 </head>
 
 <body>
 <header>
  <div>
-  <div class="brand">GOLDEN <span>SCREEN</span></div>
-  <div class="location" id="locationText">📍 Bengaluru, Karnataka</div>
+  <div class="logo">GOLDEN <span>SCREEN</span></div>
+  <div class="location" id="locationLabel">📍 Finding your location...</div>
  </div>
- <div><button class="circle-btn" onclick="changeLocation()">⌖</button> <button class="circle-btn" onclick="showProfile()">♙</button></div>
+ <button class="iconbtn" onclick="requestLocation()">⌖</button>
 </header>
 
 <main>
+<!-- HOME: THEATRES FIRST -->
 <section class="page active" id="homePage">
- <input class="search" id="searchInput" placeholder="Search movies, theatres..." oninput="searchMovies()">
  <div class="hero">
-  <small>YOUR CINEMA, YOUR EXPERIENCE</small>
-  <h1>Big Screen.<br>Big Experience.</h1>
-  <div><button class="primary" onclick="document.getElementById('moviesSection').scrollIntoView({behavior:'smooth'})">Explore Movies →</button></div>
+  <small>DISCOVER CINEMAS AROUND YOU</small>
+  <h1>Find your theatre.<br>Book your experience.</h1>
+  <div class="muted">Explore nearby cinemas and available shows.</div>
  </div>
- <div class="section-title">Explore</div>
- <div class="date-row">
-  <button class="choice active">For You</button>
-  <button class="choice" onclick="showMovies()">Movies</button>
-  <button class="choice" onclick="demoCategory('Events')">Events</button>
-  <button class="choice" onclick="demoCategory('Dining')">Dining</button>
-  <button class="choice" onclick="demoCategory('Sports')">Sports</button>
+
+ <input class="search" id="theatreSearch"
+  placeholder="Search theatre, mall, area or city..."
+  oninput="renderTheatres()">
+
+ <div class="row between">
+  <h2>Nearby Theatres</h2>
+  <button class="btn2" onclick="requestLocation()">Use my location</button>
  </div>
- <div class="section-title" id="moviesSection">Now Showing</div>
- <div class="movie-grid" id="movieGrid">
-  <div class="movie" data-name="Pushpa 2 The Rule"><div class="poster">PUSHPA 2</div><div class="movie-info"><h3>Pushpa 2: The Rule</h3><p>Action · Telugu / Kannada</p><button class="primary" onclick="openMovie('Pushpa 2: The Rule')">Book Tickets</button></div></div>
-  <div class="movie" data-name="Kantara Chapter 1"><div class="poster p2">KANTARA</div><div class="movie-info"><h3>Kantara: Chapter 1</h3><p>Drama · Kannada</p><button class="primary" onclick="openMovie('Kantara: Chapter 1')">Book Tickets</button></div></div>
-  <div class="movie" data-name="Coolie"><div class="poster p3">COOLIE</div><div class="movie-info"><h3>Coolie</h3><p>Action · Tamil</p><button class="primary" onclick="openMovie('Coolie')">Book Tickets</button></div></div>
-  <div class="movie" data-name="Anna From Mexico"><div class="poster p4">ANNA</div><div class="movie-info"><h3>Anna From Mexico</h3><p>Drama · Kannada</p><button class="primary" onclick="openMovie('Anna From Mexico')">Book Tickets</button></div></div>
- </div>
- <div class="section-title">Theatres Near You</div>
- <div class="theatre-card"><h3>DRC Cinemas</h3><p>BM Habitat Mall · Mysuru</p><p>Premium seating · Parking</p><span class="pill">Demo Theatre</span></div>
- <div class="theatre-card"><h3>PVR Cinemas</h3><p>Forum Mall · Bengaluru</p><p>Recliner · Food & Beverages</p><span class="pill">Demo Theatre</span></div>
- <div class="theatre-card"><h3>INOX Cinemas</h3><p>Garuda Mall · Bengaluru</p><p>Dolby Audio · Parking</p><span class="pill">Demo Theatre</span></div>
+ <p class="muted" id="locationStatus">Allow location to sort theatres by distance.</p>
+ <div id="theatreList"></div>
 </section>
 
-<section class="page" id="moviesPage">
- <div class="section-title">Movies</div>
- <input class="search" placeholder="Search movies..." oninput="filterMoviePage(this.value)">
- <div class="movie-grid" id="movieGrid2"></div>
+<!-- THEATRE MOVIES -->
+<section class="page" id="theatrePage">
+ <button class="btn2" onclick="goHome()">← All Theatres</button>
+ <div class="hero" style="margin-top:13px">
+  <small>NOW BROWSING THEATRE</small>
+  <h1 id="theatreTitle">Theatre</h1>
+  <div class="muted" id="theatreAddress"></div>
+ </div>
+ <h2>Movies Showing Here</h2>
+ <p class="muted">Only movies and shows added by this theatre are listed.</p>
+ <div id="theatreMovies"></div>
 </section>
 
-<section class="page" id="bookingPage">
- <button class="secondary" onclick="goHome()">← Back</button>
- <div class="booking-head" style="margin-top:12px">
-  <h2 id="bookingMovie">Movie</h2>
-  <p>DRC Cinemas · BM Habitat Mall</p>
-  <p>Kannada · 2D · Screen 2</p>
+<!-- SHOW SELECTION -->
+<section class="page" id="showPage">
+ <button class="btn2" onclick="backToTheatre()">← Back to Movies</button>
+ <div class="datebox" style="margin-top:13px">
+  <h3 id="showMovieTitle">Movie</h3>
+  <div class="muted" id="showTheatreName"></div>
+  <div class="muted">Select date and show time</div>
  </div>
- <div class="section-title">Select Date</div>
- <div class="date-row">
-  <button class="choice active">Today</button><button class="choice">Tomorrow</button><button class="choice">Fri 25</button><button class="choice">Sat 26</button><button class="choice">Sun 27</button>
- </div>
- <div class="section-title">Select Show Time</div>
- <div class="time-row">
-  <button class="choice active">09:50 AM</button><button class="choice">01:30 PM</button><button class="choice">06:15 PM</button><button class="choice">09:45 PM</button>
- </div>
- <div class="section-title">Select Your Seats</div>
- <div class="seat-legend">
-  <span><i class="dot" style="background:#38304b"></i>Available</span>
+ <h2>Select Date</h2>
+ <div class="pills" id="dateChoices"></div>
+ <h2>Available Show Times</h2>
+ <div class="pills" id="timeChoices"></div>
+ <button class="btn" style="width:100%;margin-top:18px" onclick="continueToSeats()">Continue to Seat Selection →</button>
+</section>
+
+<!-- SEAT SELECTION -->
+<section class="page" id="seatPage">
+ <button class="btn2" onclick="showPage('showPage')">← Back to Show Time</button>
+ <h2>Select Your Seats</h2>
+ <div class="muted" id="seatShowDetails"></div>
+ <div class="legend">
+  <span><i class="dot" style="background:#3d3450"></i>Available</span>
   <span><i class="dot" style="background:#8055e8"></i>Selected</span>
-  <span><i class="dot" style="background:#5b3544"></i>Sold</span>
+  <span><i class="dot" style="background:#653746"></i>Sold</span>
  </div>
- <div class="seat-map-wrap">
-  <div class="screen-curve">SCREEN</div>
+ <div class="seat-wrap">
+  <div class="screen">SCREEN</div>
   <div class="seat-scroll"><div class="seat-grid" id="seatGrid"></div></div>
-  <div class="seat-price">FRONT ROW ↑ · BACK ROW ↓</div>
- </div>
- <div class="selection-bar">
-  <div><small id="selectedText">No seats selected</small><strong id="totalPrice">₹0</strong></div>
-  <button class="primary" onclick="open3D()">3D VIEW →</button>
+  <div class="muted" style="text-align:center;margin-top:12px">FRONT ↑ · BACK ↓</div>
  </div>
 
- <div class="section-title">3D Theatre Experience</div>
- <p class="sub">Select a seat to experience the cinema from that exact seating position.</p>
- <div class="view-switch">
-  <button id="hallTab" onclick="set3DMode('hall')">3D HALL</button>
-  <button id="seatTab" class="active" onclick="set3DMode('seat')">YOUR SEAT</button>
+ <h2>3D Theatre View</h2>
+ <div class="pills">
+  <button class="pill active" id="seat3dTab" onclick="show3D('seat')">YOUR SEAT</button>
+  <button class="pill" id="hall3dTab" onclick="show3D('hall')">3D HALL</button>
  </div>
- <div id="threeWrap">
-  <canvas id="threeCanvas"></canvas>
-  <div class="view-label" id="viewLabel">YOUR SEAT · HUMAN EYE VIEW</div>
-  <div class="view-hint" id="viewHint">Drag to look around · Pinch to zoom</div>
+ <div class="viewbox">
+  <div class="hall3d" id="hall3d">
+   <div class="fake-screen"></div>
+  </div>
  </div>
- <div class="view-controls" id="directionControls">
-  <button onclick="lookDirection('front')">Front</button>
-  <button onclick="lookDirection('back')">Back</button>
-  <button onclick="lookDirection('left')">Left</button>
-  <button onclick="lookDirection('right')">Right</button>
-  <button onclick="lookDirection('up')">Up</button>
-  <button onclick="lookDirection('down')">Down</button>
+ <p class="muted">Demo 3D preview. A real theatre-specific view requires the theatre's actual seat layout and 3D measurements.</p>
+
+ <div class="summary">
+  <div class="row between">
+   <div><div class="muted" id="selectedSeatText">No seats selected</div><b id="seatTotal">₹0</b></div>
+   <button class="btn" onclick="openPayment()">Book Now →</button>
+  </div>
  </div>
- <div class="view-info">
-  <strong id="viewInfoTitle">Human Eye-Level Cinema View</strong>
-  <p id="viewInfoText">The camera is placed at your selected seat. The front view is aimed toward the complete cinema screen, with a raised viewing angle to see over the seats ahead. Drag to look in all directions.</p>
- </div>
- <button class="primary" style="width:100%;margin-top:15px" onclick="checkout()">Continue to Booking →</button>
 </section>
 
-<section class="page" id="profilePage">
- <div class="section-title">My Profile</div>
- <div class="theatre-card"><h3>Welcome to GOLDEN SCREEN</h3><p>Your bookings and profile will appear here.</p></div>
- <button class="secondary" onclick="goHome()">Back to Home</button>
+<!-- PAYMENT STATUS -->
+<section class="page" id="paymentPage">
+ <h2>Complete Your Booking</h2>
+ <div class="datebox">
+  <h3>Booking Summary</h3>
+  <p class="muted" id="paymentSummary"></p>
+  <hr>
+  <div class="row between"><b>Total Amount</b><b id="paymentAmount">₹0</b></div>
+ </div>
+ <p class="muted">Secure payment powered by Razorpay. Your ticket will be created only after server-side payment verification.</p>
+ <button class="btn" style="width:100%;margin-top:15px" onclick="startRazorpay()">Pay Securely →</button>
+ <button class="btn2" style="width:100%;margin-top:10px" onclick="showPage('seatPage')">Back to Seats</button>
+ <p class="muted" id="paymentStatus"></p>
+</section>
+
+<!-- TICKET -->
+<section class="page" id="ticketPage">
+ <h2>Booking Confirmed!</h2>
+ <div class="ticket">
+  <h2>GOLDEN SCREEN</h2>
+  <div id="ticketDetails"></div>
+  <hr>
+  <div id="qr"></div>
+  <div style="text-align:center;font-size:11px;color:#55466c">Show this QR code at the theatre entrance.</div>
+ </div>
+ <button class="btn" style="width:100%;margin-top:15px" onclick="window.print()">Download / Print Ticket</button>
+ <button class="btn2" style="width:100%;margin-top:10px" onclick="goHome()">Back to Home</button>
+</section>
+
+<section class="page" id="bookingsPage">
+ <h2>My Bookings</h2>
+ <p class="muted">Your confirmed tickets will appear here after signing in.</p>
 </section>
 </main>
 
-<nav class="bottom-nav">
- <button class="nav-btn active" id="navHome" onclick="goHome()"><b>⌂</b>Home</button>
- <button class="nav-btn" id="navMovies" onclick="showMovies()"><b>▣</b>Movies</button>
- <button class="nav-btn" onclick="showBookings()"><b>▤</b>Bookings</button>
- <button class="nav-btn" id="navProfile" onclick="showProfile()"><b>♙</b>Profile</button>
+<nav class="nav">
+ <button class="active" onclick="goHome()"><b>⌂</b>Home</button>
+ <button onclick="goHome()"><b>▣</b>Theatres</button>
+ <button onclick="showPage('bookingsPage')"><b>▤</b>Bookings</button>
+ <button onclick="alert('Customer login will be connected with Firebase Authentication.')"><b>♙</b>Profile</button>
 </nav>
 
-<div class="modal" id="checkoutModal">
- <div class="modal-card">
-  <h2>Booking Summary</h2>
-  <p id="checkoutDetails"></p>
-  <p><b>Demo checkout only.</b> No real payment will be collected in this demo.</p>
-  <button class="primary" onclick="confirmDemo()">Confirm Demo Booking</button>
-  <button class="secondary" onclick="closeModal()">Cancel</button>
+<div class="modal" id="locationModal">
+ <div class="modalbox">
+  <h2>Find Theatres Near You</h2>
+  <p>Allow location access to show nearby cinemas. You can also search theatres by city or area.</p>
+  <button class="btn" style="width:100%" onclick="requestLocation()">Allow Location</button>
+  <button class="btn2" style="width:100%;margin-top:9px" onclick="closeLocationModal()">Search Without Location</button>
  </div>
 </div>
 
-<script type="module">
-import * as THREE from "three";
-import {OrbitControls} from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
+<script>
+/*
+  GOLDEN SCREEN CONFIGURATION
 
-const ROWS="ABCDEFGHIJ".split("");
-const COLS=18, GAP=.62, ROW_GAP=1.18;
-const FRONT_Z=-13.5, SCREEN_Z=-19;
-const SCREEN_W=11.5, SCREEN_H=4.8, SCREEN_Y=4.3;
-const EYE_HEIGHT=1.25;
+  IMPORTANT:
+  1. Replace RAZORPAY_KEY_ID with your Razorpay TEST or LIVE Key ID.
+  2. Never put Razorpay Key Secret in this HTML.
+  3. Create the backend API endpoints described below.
+  4. Replace sample theatre data with approved Firestore theatre records.
+*/
+const CONFIG={
+ razorpayKeyId:"YOUR_RAZORPAY_KEY_ID",
+ createOrderEndpoint:"/api/create-order",
+ verifyPaymentEndpoint:"/api/verify-payment"
+};
 
-const soldSeats=new Set(["A3","A4","A12","B6","B7","C12","C13","D1","D2","E14","F5","F6","G7","G8","H15","I2","J12"]);
-const selectedSeats=new Set();
-const prices=[260,260,240,240,220,200,200,180,160,160];
+/* SAMPLE THEATRE DATA
+   These are demonstration entries, not verified live listings.
+   Real approved theatres must come from your Firestore/backend.
+*/
+const theatres=[
+ {
+  id:"drc-mysuru",name:"DRC Cinemas",
+  address:"BM Habitat Mall, Jayalakshmipuram, Mysuru",
+  city:"Mysuru",area:"BM Habitat Mall",
+  lat:12.3235,lng:76.6185,
+  facilities:["Parking","Food","Premium Seats"],
+  movies:[
+   {id:"pushpa2",name:"Pushpa 2: The Rule",language:"Kannada / Telugu",format:"2D",duration:"3h 20m",price:220,
+    dates:["2026-12-23","2026-12-24","2026-12-25"],
+    times:["09:50 AM","01:30 PM","06:15 PM","09:45 PM"]},
+   {id:"kantara1",name:"Kantara: Chapter 1",language:"Kannada",format:"2D",duration:"2h 45m",price:200,
+    dates:["2026-12-23","2026-12-24","2026-12-25"],
+    times:["10:30 AM","02:00 PM","07:00 PM"]}
+  ]
+ },
+ {
+  id:"pvr-forum",name:"PVR Cinemas",
+  address:"Forum Mall, Koramangala, Bengaluru",
+  city:"Bengaluru",area:"Koramangala",
+  lat:12.9345,lng:77.6113,
+  facilities:["Recliner","Parking","Food"],
+  movies:[
+   {id:"coolie",name:"Coolie",language:"Tamil",format:"2D",duration:"2h 45m",price:250,
+    dates:["2026-12-23","2026-12-24","2026-12-25"],
+    times:["09:00 AM","12:45 PM","04:30 PM","08:15 PM"]},
+   {id:"pushpa2-pvr",name:"Pushpa 2: The Rule",language:"Kannada / Telugu",format:"2D",duration:"3h 20m",price:240,
+    dates:["2026-12-23","2026-12-24","2026-12-25"],
+    times:["10:00 AM","02:00 PM","06:00 PM"]}
+  ]
+ },
+ {
+  id:"inox-garuda",name:"INOX Cinemas",
+  address:"Garuda Mall, Magrath Road, Bengaluru",
+  city:"Bengaluru",area:"Magrath Road",
+  lat:12.9708,lng:77.6080,
+  facilities:["Dolby Audio","Parking","Food"],
+  movies:[
+   {id:"anna-inox",name:"Anna From Mexico",language:"Kannada",format:"2D",duration:"2h 20m",price:190,
+    dates:["2026-12-23","2026-12-24","2026-12-25"],
+    times:["11:00 AM","03:00 PM","07:30 PM"]}
+  ]
+ },
+ {
+  id:"cinepolis-orion",name:"Cinépolis",
+  address:"Orion Mall, Rajajinagar, Bengaluru",
+  city:"Bengaluru",area:"Rajajinagar",
+  lat:13.0108,lng:77.5550,
+  facilities:["Premium Seats","Parking","Food"],
+  movies:[
+   {id:"kantara-cine",name:"Kantara: Chapter 1",language:"Kannada",format:"2D",duration:"2h 45m",price:230,
+    dates:["2026-12-23","2026-12-24","2026-12-25"],
+    times:["09:30 AM","01:00 PM","05:00 PM"]}
+  ]
+ }
+];
 
-let currentMovie="Pushpa 2: The Rule";
-let currentMode="seat";
-let currentSeat="F9";
-let renderer,scene,camera,controls;
-let seatObjects={};
-let seatCameraPosition=new THREE.Vector3();
-let yaw=0,pitch=0,targetYaw=0,targetPitch=0;
-let zoomFov=65;
-let dragging=false,lastX=0,lastY=0,pinchStart=0;
-let cameraReady=false;
+let userLocation=null;
+let currentTheatre=null;
+let currentMovie=null;
+let selectedDate="";
+let selectedTime="";
+let selectedSeats=new Set();
+let ticketData=null;
 
-const canvas=document.getElementById("threeCanvas");
-const wrap=document.getElementById("threeWrap");
+const $=id=>document.getElementById(id);
 
-function seatPrice(id){return prices[ROWS.indexOf(id[0])]||180}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome(){showPage("homePage");renderTheatres()}
+function closeLocationModal(){$("locationModal").classList.remove("show")}
+
+function requestLocation(){
+ if(!navigator.geolocation){
+  $("locationStatus").textContent="Location is not supported. Search by city or area.";
+  closeLocationModal();return;
+ }
+ $("locationStatus").textContent="Getting your location...";
+ navigator.geolocation.getCurrentPosition(pos=>{
+  userLocation={lat:pos.coords.latitude,lng:pos.coords.longitude};
+  $("locationLabel").textContent="📍 Your current location";
+  $("locationStatus").textContent="Showing theatres sorted by distance from your location.";
+  closeLocationModal();
+  renderTheatres();
+ },err=>{
+  $("locationLabel").textContent="📍 Choose your city";
+  $("locationStatus").textContent="Location not shared. Search by theatre, area or city.";
+  closeLocationModal();
+  renderTheatres();
+ },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+
+function distanceKm(a,b){
+ const R=6371;
+ const dLat=(b.lat-a.lat)*Math.PI/180;
+ const dLon=(b.lng-a.lng)*Math.PI/180;
+ const x=Math.sin(dLat/2)**2+
+ Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*
+ Math.sin(dLon/2)**2;
+ return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+}
+
+function renderTheatres(){
+ const q=$("theatreSearch").value.trim().toLowerCase();
+ let list=theatres.map(t=>({...t,distance:userLocation?distanceKm(userLocation,t):null}));
+ list=list.filter(t=>(t.name+" "+t.address+" "+t.city+" "+t.area).toLowerCase().includes(q));
+ if(userLocation)list.sort((a,b)=>a.distance-b.distance);
+
+ $("theatreList").innerHTML="";
+ if(!list.length){
+  $("theatreList").innerHTML='<p class="muted">No matching theatres in this demo list. Try another theatre name, city or area.</p>';
+  return;
+ }
+ list.forEach(t=>{
+  const el=document.createElement("div");
+  el.className="theatre";
+  el.innerHTML=`
+   <div class="theatre-img">GOLDEN SCREEN · CINEMA</div>
+   <div class="theatre-body">
+    <div class="row between">
+     <h3>${escapeHTML(t.name)}</h3>
+     ${t.distance!==null?`<span class="distance">${t.distance.toFixed(1)} km away</span>`:""}
+    </div>
+    <div class="muted">${escapeHTML(t.address)}</div>
+    <div>${t.facilities.map(x=>`<span class="tag">${escapeHTML(x)}</span>`).join("")}</div>
+    <div class="row between" style="margin-top:13px">
+     <span class="muted">${t.movies.length} movies listed</span>
+     <button class="btn" data-open="${t.id}">View Theatre →</button>
+    </div>
+   </div>`;
+  el.querySelector("[data-open]").onclick=()=>openTheatre(t.id);
+  $("theatreList").appendChild(el);
+ });
+}
+
+function openTheatre(id){
+ currentTheatre=theatres.find(t=>t.id===id);
+ if(!currentTheatre)return;
+ $("theatreTitle").textContent=currentTheatre.name;
+ $("theatreAddress").textContent=currentTheatre.address;
+ $("theatreMovies").innerHTML="";
+ if(!currentTheatre.movies.length){
+  $("theatreMovies").innerHTML='<p class="muted">No movies or shows have been added by this theatre yet.</p>';
+ }else{
+  currentTheatre.movies.forEach(m=>{
+   const el=document.createElement("div");
+   el.className="movie";
+   el.innerHTML=`
+    <div class="poster">${escapeHTML(m.name)}</div>
+    <div class="movie-info">
+     <h3>${escapeHTML(m.name)}</h3>
+     <div class="muted">${escapeHTML(m.language)} · ${escapeHTML(m.format)} · ${escapeHTML(m.duration)}</div>
+     <div class="tag">From ₹${m.price}</div>
+     <div style="margin-top:12px"><button class="btn">Select Movie →</button></div>
+    </div>`;
+   el.querySelector("button").onclick=()=>openMovie(m.id);
+   $("theatreMovies").appendChild(el);
+  });
+ }
+ showPage("theatrePage");
+}
+function backToTheatre(){showPage("theatrePage")}
+
+function openMovie(id){
+ currentMovie=currentTheatre.movies.find(m=>m.id===id);
+ if(!currentMovie)return;
+ selectedDate="";selectedTime="";selectedSeats.clear();
+ $("showMovieTitle").textContent=currentMovie.name;
+ $("showTheatreName").textContent=currentTheatre.name+" · "+currentTheatre.address;
+ renderDates();
+ renderTimes();
+ showPage("showPage");
+}
+
+function renderDates(){
+ $("dateChoices").innerHTML="";
+ currentMovie.dates.forEach((d,i)=>{
+  const date=new Date(d+"T12:00:00");
+  const label=date.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+  const b=document.createElement("button");
+  b.className="pill"+(selectedDate===d?" active":"");
+  b.textContent=label;
+  b.onclick=()=>{selectedDate=d;renderDates()};
+  $("dateChoices").appendChild(b);
+ });
+ if(!selectedDate&&currentMovie.dates.length)selectedDate=currentMovie.dates[0];
+ [...$("dateChoices").children].forEach((b,i)=>b.classList.toggle("active",currentMovie.dates[i]===selectedDate));
+}
+
+function renderTimes(){
+ $("timeChoices").innerHTML="";
+ currentMovie.times.forEach(t=>{
+  const b=document.createElement("button");
+  b.className="pill"+(selectedTime===t?" active":"");
+  b.textContent=t;
+  b.onclick=()=>{selectedTime=t;renderTimes()};
+  $("timeChoices").appendChild(b);
+ });
+ if(!selectedTime&&currentMovie.times.length)selectedTime=currentMovie.times[0];
+ [...$("timeChoices").children].forEach((b,i)=>b.classList.toggle("active",currentMovie.times[i]===selectedTime));
+}
+
+function continueToSeats(){
+ if(!selectedDate||!selectedTime){alert("Select date and show time.");return}
+ $("seatShowDetails").textContent=
+  currentMovie.name+" · "+currentTheatre.name+" · "+selectedDate+" · "+selectedTime;
+ createSeatMap();
+ render3D();
+ showPage("seatPage");
+}
+
+const rows="ABCDEFGHIJ".split("");
+const sold=new Set(["A3","A4","A12","B6","B7","C12","C13","D1","D2","E14","F5","F6","G7","G8","H15","I2","J12"]);
 
 function createSeatMap(){
- const grid=document.getElementById("seatGrid");
- grid.innerHTML="";
- ROWS.forEach(row=>{
+ $("seatGrid").innerHTML="";
+ rows.forEach(r=>{
   const line=document.createElement("div");
   line.className="seat-row";
   const label=document.createElement("span");
-  label.className="row-name";
-  label.textContent=row;
-  line.appendChild(label);
-  for(let c=1;c<=COLS;c++){
-   const id=row+c;
-   const btn=document.createElement("button");
-   btn.className="seat";
-   btn.textContent=c;
-   if(c===6||c===14)btn.classList.add("aisle-gap");
-   if(soldSeats.has(id)){btn.classList.add("sold");btn.disabled=true}
-   if(selectedSeats.has(id))btn.classList.add("selected");
-   btn.onclick=()=>toggleSeat(id);
-   line.appendChild(btn);
+  label.className="rowletter";label.textContent=r;line.appendChild(label);
+  for(let c=1;c<=18;c++){
+   const id=r+c,b=document.createElement("button");
+   b.className="seat";b.textContent=c;
+   if(c===6||c===14)b.style.marginLeft="12px";
+   if(sold.has(id)){b.classList.add("sold");b.disabled=true}
+   if(selectedSeats.has(id))b.classList.add("selected");
+   b.onclick=()=>toggleSeat(id);
+   line.appendChild(b);
   }
-  grid.appendChild(line);
+  $("seatGrid").appendChild(line);
  });
- updateSelection();
+ updateSeatSummary();
 }
 
 function toggleSeat(id){
- if(soldSeats.has(id))return;
  if(selectedSeats.has(id))selectedSeats.delete(id);
  else{
-  if(selectedSeats.size>=8){alert("Maximum 8 seats can be selected.");return}
+  if(selectedSeats.size>=8){alert("Maximum 8 seats per booking.");return}
   selectedSeats.add(id);
  }
- currentSeat=selectedSeats.size?[...selectedSeats].at(-1):id;
- createSeatMap();
- update3DSeatColors();
- if(currentMode==="seat"&&selectedSeats.size)moveToSeat(currentSeat);
+ createSeatMap();render3D();
+}
+function getTotal(){return selectedSeats.size*currentMovie.price}
+function updateSeatSummary(){
+ $("selectedSeatText").textContent=selectedSeats.size?[...selectedSeats].join(", "):"No seats selected";
+ $("seatTotal").textContent="₹"+getTotal();
 }
 
-function updateSelection(){
- const ids=[...selectedSeats];
- const total=ids.reduce((s,id)=>s+seatPrice(id),0);
- document.getElementById("selectedText").textContent=ids.length?ids.join(", ")+" · "+ids.length+" seat(s)":"No seats selected";
- document.getElementById("totalPrice").textContent="₹"+total;
-}
-
-function addBox(w,h,d,x,y,z,color,roughness=.8){
- const m=new THREE.Mesh(
-  new THREE.BoxGeometry(w,h,d),
-  new THREE.MeshStandardMaterial({color,roughness})
- );
- m.position.set(x,y,z);
- m.castShadow=true;m.receiveShadow=true;
- scene.add(m);return m;
-}
-
-function buildSeat(id,x,y,z){
- const g=new THREE.Group();
- g.position.set(x,y,z);
- g.userData.id=id;
-
- const cushionMat=new THREE.MeshStandardMaterial({color:0x67477e,roughness:.85});
- const backMat=new THREE.MeshStandardMaterial({color:0x49365e,roughness:.85});
- const metalMat=new THREE.MeshStandardMaterial({color:0x77727d,metalness:.5,roughness:.4});
-
- function part(geo,mat,px,py,pz){
-  const m=new THREE.Mesh(geo,mat);
-  m.position.set(px,py,pz);
-  m.castShadow=true;
-  g.add(m);
-  return m;
- }
-
- const cushion=part(new THREE.BoxGeometry(.48,.16,.48),cushionMat,0,.52,0);
- const back=part(new THREE.BoxGeometry(.48,.72,.15),backMat,0,.91,.20);
- const head=part(new THREE.BoxGeometry(.35,.22,.16),cushionMat,0,1.35,.20);
- [cushion,back,head].forEach(o=>o.userData.colorPart=true);
-
- [-.29,.29].forEach(ax=>{
-  part(new THREE.BoxGeometry(.10,.12,.52),metalMat,ax,.68,0);
-  part(new THREE.BoxGeometry(.085,.42,.09),metalMat,ax,.36,.04);
- });
- part(new THREE.CylinderGeometry(.07,.10,.40,10),metalMat,0,.22,.03);
- part(new THREE.BoxGeometry(.35,.08,.35),metalMat,0,.04,.03);
- scene.add(g);
- seatObjects[id]=g;
-}
-
-function update3DSeatColors(){
- Object.entries(seatObjects).forEach(([id,g])=>{
-  const sold=soldSeats.has(id),selected=selectedSeats.has(id);
-  g.children.forEach(o=>{
-   if(!o.userData.colorPart)return;
-   o.material.color.setHex(sold?0x713d50:selected?0x9564ff:0x67477e);
-  });
- });
-}
-
-function buildTheatre(){
- scene=new THREE.Scene();
- scene.background=new THREE.Color(0x090812);
- scene.fog=new THREE.Fog(0x090812,45,85);
-
- camera=new THREE.PerspectiveCamera(65,1,.05,150);
- renderer=new THREE.WebGLRenderer({canvas,antialias:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
- renderer.shadowMap.enabled=true;
- renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.15;
-
- scene.add(new THREE.HemisphereLight(0xc7baff,0x17101f,2.1));
- const key=new THREE.DirectionalLight(0xffe8c4,2);
- key.position.set(0,13,-8);
- key.castShadow=true;
- scene.add(key);
-
- const backLight=new THREE.PointLight(0x7755ff,30,40);
- backLight.position.set(0,7,9);scene.add(backLight);
-
- addBox(19,.3,42,0,-.15,0,0x211c2b);
- addBox(.35,10,42,-9.4,4.5,0,0x292337);
- addBox(.35,10,42,9.4,4.5,0,0x292337);
- addBox(19,.35,42,0,9,0,0x191522);
-
- // Wall panels
- for(let z=-16;z<20;z+=4){
-  [-9.18,9.18].forEach(x=>addBox(.08,2.5,2.1,x,4.5,z,0x59466c));
- }
-
- // Screen frame and screen
- addBox(SCREEN_W+.6,SCREEN_H+.6,.35,0,SCREEN_Y,SCREEN_Z-.25,0x493b57);
- const screen=new THREE.Mesh(
-  new THREE.PlaneGeometry(SCREEN_W,SCREEN_H),
-  new THREE.MeshBasicMaterial({color:0xe4e0f5})
- );
- screen.position.set(0,SCREEN_Y,SCREEN_Z-.04);
- scene.add(screen);
-
- const glow=new THREE.PointLight(0xc5b6ff,25,20);
- glow.position.set(0,SCREEN_Y,SCREEN_Z+1);
- scene.add(glow);
-
- addBox(13,.4,3,0,.05,-16.2,0x282133);
-
- // Row risers and seats
- for(let r=0;r<10;r++){
-  const z=FRONT_Z+r*ROW_GAP;
-  const y=.15+r*.29;
-  addBox(15,.25,1.2,0,y-.15,z,0x30283c);
-  for(let c=1;c<=COLS;c++){
-   const id=ROWS[r]+c;
-   const x=(c-(COLS+1)/2)*GAP;
-   buildSeat(id,x,y,z);
+function render3D(){
+ const hall=$("hall3d");
+ hall.innerHTML='<div class="fake-screen"></div>';
+ for(let r=0;r<7;r++){
+  const row=document.createElement("div");
+  row.className="fake-row";row.style.top=(38+r*8)+"%";
+  for(let c=0;c<18;c++){
+   const chair=document.createElement("div");
+   chair.className="fake-chair";
+   row.appendChild(chair);
   }
- }
-
- // Side aisle lights
- for(let r=0;r<10;r++){
-  [-7.5,7.5].forEach(x=>{
-   const lamp=new THREE.Mesh(new THREE.SphereGeometry(.055,8,8),new THREE.MeshBasicMaterial({color:0xffd67c}));
-   lamp.position.set(x,.4+r*.29,FRONT_Z+r*ROW_GAP);
-   scene.add(lamp);
-  });
- }
-
- // Ceiling lights
- for(let z=-13;z<18;z+=5){
-  for(let x=-5;x<=5;x+=5){
-   const light=new THREE.PointLight(0x9c80dd,3,7);
-   light.position.set(x,8.6,z);scene.add(light);
-  }
- }
-
- // Rear wall
- addBox(19,9,.35,0,4.5,21,0x252033);
-
- update3DSeatColors();
-
- controls=new OrbitControls(camera,renderer.domElement);
- controls.enableDamping=true;
- controls.enablePan=false;
- controls.minDistance=8;
- controls.maxDistance=42;
- controls.maxPolarAngle=Math.PI*.49;
-
- resize3D();
- window.addEventListener("resize",resize3D);
- animate();
-}
-
-function resize3D(){
- if(!renderer||!camera)return;
- const w=wrap.clientWidth,h=wrap.clientHeight;
- if(!w||!h)return;
- renderer.setSize(w,h,false);
- camera.aspect=w/h;
- camera.updateProjectionMatrix();
-}
-
-// Calculate the front angle to aim at the centre of the cinema screen.
-// This is the key correction: the camera looks slightly UP, not straight ahead.
-function getScreenPitch(){
- const dx=SCREEN_Z-seatCameraPosition.z;
- const dy=SCREEN_Y-seatCameraPosition.y;
- return Math.atan2(dy,Math.abs(dx));
-}
-
-function applySeatCamera(){
- const cp=Math.cos(pitch);
- const direction=new THREE.Vector3(
-  Math.sin(yaw)*cp,
-  Math.sin(pitch),
-  -Math.cos(yaw)*cp
- );
- camera.position.copy(seatCameraPosition);
- camera.lookAt(seatCameraPosition.clone().add(direction));
-}
-
-function moveToSeat(id){
- if(!id)return;
- const r=ROWS.indexOf(id[0]);
- const c=parseInt(id.slice(1),10);
- if(r<0||!c)return;
-
- const x=(c-(COLS+1)/2)*GAP;
- const z=FRONT_Z+r*ROW_GAP;
- const platformY=.15+r*.29;
-
- // Human seated eye position, slightly behind the chair back.
- seatCameraPosition.set(x,platformY+EYE_HEIGHT,z+.82);
-
- // Aim at the full screen centre. This makes the screen visible
- // above the seat backs and front rows.
- yaw=0;
- pitch=getScreenPitch();
- targetYaw=yaw;
- targetPitch=pitch;
- zoomFov=65;
- camera.fov=zoomFov;
- camera.updateProjectionMatrix();
-
- controls.enabled=false;
- applySeatCamera();
- cameraReady=true;
-
- document.getElementById("viewLabel").textContent="YOUR SEAT · "+id+" · HUMAN EYE VIEW";
- document.getElementById("viewHint").textContent="Drag to look around · Pinch to zoom";
- document.getElementById("viewInfoTitle").textContent="Cinema view from seat "+id;
- document.getElementById("viewInfoText").textContent=
-  "The camera is at your selected seat's eye level and points toward the full screen. The view is tilted upward to look over the rows ahead. Turn around to see the rear, left and right sides of the auditorium.";
-}
-
-function set3DMode(mode){
- currentMode=mode;
- document.getElementById("hallTab").classList.toggle("active",mode==="hall");
- document.getElementById("seatTab").classList.toggle("active",mode==="seat");
- document.getElementById("directionControls").style.display=mode==="seat"?"flex":"none";
-
- if(mode==="hall"){
-  controls.enabled=true;
-  controls.target.set(0,3.4,-1);
-  camera.position.set(17,18,24);
-  camera.fov=55;
-  camera.updateProjectionMatrix();
-  controls.update();
-  document.getElementById("viewLabel").textContent="3D HALL · COMPLETE AUDITORIUM";
-  document.getElementById("viewHint").textContent="Drag to rotate · Pinch to zoom";
-  document.getElementById("viewInfoTitle").textContent="Full Auditorium View";
-  document.getElementById("viewInfoText").textContent="See the entire theatre, all seating rows, screen, floor, aisles and ceiling from an elevated angle.";
- }else{
-  controls.enabled=false;
-  if(selectedSeats.size)currentSeat=[...selectedSeats].at(-1);
-  moveToSeat(currentSeat);
+  hall.appendChild(row);
  }
 }
+function show3D(mode){
+ $("seat3dTab").classList.toggle("active",mode==="seat");
+ $("hall3dTab").classList.toggle("active",mode==="hall");
+ $("hall3d").style.transform=mode==="hall"?"rotateX(24deg) scale(.92)":"rotateX(8deg) scale(1)";
+}
 
-function lookDirection(dir){
- if(currentMode!=="seat")return;
- const front=getScreenPitch();
- const angles={
-  front:[0,front],
-  back:[Math.PI,0.05],
-  left:[-Math.PI/2,0.05],
-  right:[Math.PI/2,0.05],
-  up:[yaw,1.25],
-  down:[yaw,-1.15]
+function openPayment(){
+ if(!selectedSeats.size){alert("Please select at least one seat.");return}
+ $("paymentSummary").innerHTML=
+  escapeHTML(currentMovie.name)+"<br>"+
+  escapeHTML(currentTheatre.name)+"<br>"+
+  "Date: "+escapeHTML(selectedDate)+" · Time: "+escapeHTML(selectedTime)+
+  "<br>Seats: "+[...selectedSeats].join(", ");
+ $("paymentAmount").textContent="₹"+getTotal();
+ $("paymentStatus").textContent="";
+ showPage("paymentPage");
+}
+
+/*
+ BACKEND API CONTRACT
+
+ POST /api/create-order
+ Request JSON: { amount: 440, currency:"INR", booking:{...} }
+ Response JSON: { orderId:"order_...", amount:44000, currency:"INR" }
+
+ POST /api/verify-payment
+ Request JSON: { razorpay_order_id, razorpay_payment_id,
+                 razorpay_signature, booking:{...} }
+ Response JSON on verified success:
+ { verified:true, ticket:{ bookingId:"GS-...", ... } }
+
+ Backend must:
+ - Verify the Razorpay signature using Key Secret.
+ - Recheck show and seat availability.
+ - Lock seats safely to prevent double booking.
+ - Create confirmed booking only after verification.
+ - Generate a unique ticket/QR token.
+ - Return the confirmed ticket details.
+*/
+async function startRazorpay(){
+ if(!selectedSeats.size){alert("Select seats first.");return}
+ if(CONFIG.razorpayKeyId==="YOUR_RAZORPAY_KEY_ID"){
+  $("paymentStatus").textContent="Add your Razorpay Key ID and configure the secure backend endpoints before taking payments.";
+  alert("Razorpay is not configured yet. Add your Key ID and backend API first.");
+  return;
+ }
+ if(typeof Razorpay==="undefined"){
+  alert("Razorpay checkout could not load. Check your internet connection.");
+  return;
+ }
+ const booking={
+  theatreId:currentTheatre.id,
+  movieId:currentMovie.id,
+  date:selectedDate,
+  time:selectedTime,
+  seats:[...selectedSeats],
+  amount:getTotal(),
+  currency:"INR"
  };
- [targetYaw,targetPitch]=angles[dir];
- yaw=targetYaw;
- pitch=targetPitch;
- applySeatCamera();
-}
+ const payBtn=document.querySelector("#paymentPage .btn");
+ payBtn.disabled=true;
+ $("paymentStatus").textContent="Creating secure payment order...";
+ try{
+  const orderRes=await fetch(CONFIG.createOrderEndpoint,{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(booking)
+  });
+  if(!orderRes.ok)throw new Error("Could not create payment order.");
+  const order=await orderRes.json();
+  if(!order.orderId)throw new Error("Backend did not return Razorpay orderId.");
 
-function animate(){
- requestAnimationFrame(animate);
- if(controls?.enabled)controls.update();
- if(currentMode==="seat"&&cameraReady){
-  yaw+=(targetYaw-yaw)*.15;
-  pitch+=(targetPitch-pitch)*.15;
-  pitch=Math.max(-1.4,Math.min(1.4,pitch));
-  applySeatCamera();
+  const options={
+   key:CONFIG.razorpayKeyId,
+   amount:order.amount,
+   currency:order.currency||"INR",
+   name:"GOLDEN SCREEN",
+   description:currentMovie.name+" - Movie Ticket",
+   order_id:order.orderId,
+   handler:async function(response){
+    $("paymentStatus").textContent="Verifying payment securely...";
+    try{
+     const verifyRes=await fetch(CONFIG.verifyPaymentEndpoint,{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+       razorpay_order_id:response.razorpay_order_id,
+       razorpay_payment_id:response.razorpay_payment_id,
+       razorpay_signature:response.razorpay_signature,
+       booking:booking
+      })
+     });
+     const verified=await verifyRes.json();
+     if(!verifyRes.ok||verified.verified!==true||!verified.ticket){
+      throw new Error("Payment verification failed. Ticket not issued.");
+     }
+     ticketData=verified.ticket;
+     showTicket(ticketData);
+    }catch(e){
+     $("paymentStatus").textContent=e.message;
+     alert(e.message);
+    }finally{payBtn.disabled=false}
+   },
+   prefill:{},
+   theme:{color:"#8055e8"},
+   modal:{ondismiss:function(){payBtn.disabled=false;$("paymentStatus").textContent="Payment window closed.";}}
+  };
+  const rzp=new Razorpay(options);
+  rzp.on("payment.failed",function(response){
+   $("paymentStatus").textContent="Payment failed. "+(response.error.description||"Please try again.");
+   payBtn.disabled=false;
+  });
+  rzp.open();
+ }catch(e){
+  $("paymentStatus").textContent=e.message+" Configure the backend before live bookings.";
+  alert(e.message);
+  payBtn.disabled=false;
  }
- renderer.render(scene,camera);
 }
 
-// Drag to turn your head while staying in the same seat.
-canvas.addEventListener("pointerdown",e=>{
- if(currentMode!=="seat")return;
- dragging=true;lastX=e.clientX;lastY=e.clientY;
- canvas.setPointerCapture(e.pointerId);
+function showTicket(ticket){
+ const details=`
+  <p><b>Booking ID:</b> ${escapeHTML(ticket.bookingId||"")}</p>
+  <p><b>Movie:</b> ${escapeHTML(currentMovie.name)}</p>
+  <p><b>Theatre:</b> ${escapeHTML(currentTheatre.name)}</p>
+  <p><b>Address:</b> ${escapeHTML(currentTheatre.address)}</p>
+  <p><b>Date:</b> ${escapeHTML(selectedDate)}<br><b>Time:</b> ${escapeHTML(selectedTime)}</p>
+  <p><b>Seats:</b> ${[...selectedSeats].join(", ")}</p>
+  <p><b>Amount:</b> ₹${getTotal()}</p>
+  <p><b>Status:</b> CONFIRMED</p>`;
+ $("ticketDetails").innerHTML=details;
+ $("qr").innerHTML="";
+ const qrPayload=ticket.qrToken||ticket.bookingId;
+ if(!qrPayload){
+  $("qr").textContent="Ticket QR token was not returned by the server.";
+ }else{
+  new QRCode($("qr"),{text:String(qrPayload),width:170,height:170});
+ }
+ showPage("ticketPage");
+}
+
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+window.addEventListener("load",()=>{
+ renderTheatres();
+ $("locationModal").classList.add("show");
 });
-canvas.addEventListener("pointermove",e=>{
- if(!dragging||currentMode!=="seat")return;
- const dx=e.clientX-lastX,dy=e.clientY-lastY;
- lastX=e.clientX;lastY=e.clientY;
- targetYaw-=dx*.006;
- targetPitch-=dy*.005;
- targetPitch=Math.max(-1.4,Math.min(1.4,targetPitch));
-});
-function stopDrag(){dragging=false}
-canvas.addEventListener("pointerup",stopDrag);
-canvas.addEventListener("pointercancel",stopDrag);
-
-// Wheel zoom
-canvas.addEventListener("wheel",e=>{
- if(currentMode!=="seat")return;
- e.preventDefault();
- zoomFov=Math.max(35,Math.min(85,zoomFov+e.deltaY*.035));
- camera.fov=zoomFov;
- camera.updateProjectionMatrix();
-},{passive:false});
-
-// Two-finger pinch zoom
-canvas.addEventListener("touchstart",e=>{
- if(e.touches.length===2){
-  pinchStart=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
- }
-},{passive:true});
-canvas.addEventListener("touchmove",e=>{
- if(e.touches.length===2&&currentMode==="seat"){
-  const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-  if(pinchStart){
-   zoomFov=Math.max(35,Math.min(85,zoomFov-(d-pinchStart)*.08));
-   camera.fov=zoomFov;
-   camera.updateProjectionMatrix();
-  }
-  pinchStart=d;
- }
-},{passive:true});
-canvas.addEventListener("touchend",()=>pinchStart=0,{passive:true});
-
-window.set3DMode=set3DMode;
-window.lookDirection=lookDirection;
-window.moveToSeat=moveToSeat;
-
-createSeatMap();
-buildTheatre();
-set3DMode("seat");
-</script>
-
-<script>
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
- document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
-}
-function goHome(){showPage("homePage");document.getElementById("navHome").classList.add("active")}
-function showMovies(){showPage("moviesPage");document.getElementById("navMovies").classList.add("active")}
-function showProfile(){showPage("profilePage");document.getElementById("navProfile").classList.add("active")}
-function openMovie(name){
- currentMovie=name;
- document.getElementById("bookingMovie").textContent=name;
- showPage("bookingPage");
- document.getElementById("navMovies").classList.add("active");
- setTimeout(()=>window.dispatchEvent(new Event("resize")),200);
-}
-function searchMovies(){
- const q=document.getElementById("searchInput").value.toLowerCase();
- document.querySelectorAll("#movieGrid .movie").forEach(card=>{
-  card.style.display=card.dataset.name.toLowerCase().includes(q)?"":"none";
- });
-}
-function filterMoviePage(q){
- document.querySelectorAll("#movieGrid2 .movie").forEach(card=>{
-  card.style.display=card.dataset.name.toLowerCase().includes(q.toLowerCase())?"":"none";
- });
-}
-function copyMovies(){document.getElementById("movieGrid2").innerHTML=document.getElementById("movieGrid").innerHTML}
-function demoCategory(name){alert(name+" section will be available in the full platform.")}
-function changeLocation(){
- const v=prompt("Enter your city or area","Bengaluru");
- if(v)document.getElementById("locationText").textContent="📍 "+v;
-}
-function showBookings(){alert("Your bookings will appear here after booking.")}
-function open3D(){
- document.getElementById("threeWrap").scrollIntoView({behavior:"smooth",block:"center"});
- setTimeout(()=>window.dispatchEvent(new Event("resize")),250);
-}
-function checkout(){
- const ids=[...document.querySelectorAll(".seat.selected")].map(b=>{
-  const row=b.parentElement.querySelector(".row-name").textContent;
-  return row+b.textContent;
- });
- if(!ids.length){alert("Please select at least one seat.");return}
- const total=ids.reduce((sum,id)=>sum+[260,260,240,240,220,200,200,180,160,160]["ABCDEFGHIJ".indexOf(id[0])],0);
- document.getElementById("checkoutDetails").innerHTML=
-  "<b>"+document.getElementById("bookingMovie").textContent+"</b><br>DRC Cinemas · BM Habitat Mall<br>Seats: "+ids.join(", ")+"<br>Total: ₹"+total;
- document.getElementById("checkoutModal").classList.add("show");
-}
-function closeModal(){document.getElementById("checkoutModal").classList.remove("show")}
-function confirmDemo(){closeModal();alert("Demo booking completed! Real payment and ticketing are not connected yet.")}
-copyMovies();
 </script>
 </body>
 </html>
