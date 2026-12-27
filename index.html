@@ -99,13 +99,8 @@ header {
   font-size:52px;
   background:linear-gradient(135deg,#302719,#17191e);
 }
-.food-info {
-  padding:11px;
-}
-.food-name {
-  font-weight:bold;
-  font-size:14px;
-}
+.food-info {padding:11px}
+.food-name {font-weight:bold;font-size:14px}
 .food-desc {
   color:var(--muted);
   font-size:11px;
@@ -170,10 +165,7 @@ header {
   font-size:20px;
   font-weight:bold;
 }
-.small {
-  color:var(--muted);
-  font-size:11px;
-}
+.small {color:var(--muted);font-size:11px}
 .primary {
   background:linear-gradient(135deg,var(--gold2),var(--gold));
   color:#111;
@@ -203,10 +195,7 @@ header {
   max-height:90vh;
   overflow-y:auto;
 }
-.sheet h2 {
-  color:var(--gold2);
-  margin-top:0;
-}
+.sheet h2 {color:var(--gold2);margin-top:0}
 .close {
   float:right;
   background:#292d35;
@@ -225,12 +214,8 @@ header {
   margin:10px 0;
   cursor:pointer;
 }
-.option input {
-  accent-color:var(--gold);
-}
-.option strong {
-  display:block;
-}
+.option input {accent-color:var(--gold)}
+.option strong {display:block}
 .option span {
   display:block;
   color:var(--muted);
@@ -251,17 +236,9 @@ header {
   gap:10px;
 }
 .line b {color:var(--gold2)}
-.full {
-  width:100%;
-}
-.success {
-  text-align:center;
-  padding:15px 0;
-}
-.check {
-  color:var(--green);
-  font-size:55px;
-}
+.full {width:100%}
+.success {text-align:center;padding:15px 0}
+.check {color:var(--green);font-size:55px}
 .order-number {
   color:var(--gold2);
   font-size:27px;
@@ -291,6 +268,23 @@ header {
   color:var(--muted);
   line-height:1.5;
 }
+#loadingScreen {
+  max-width:500px;
+  margin:70px auto;
+  padding:25px;
+  text-align:center;
+  color:var(--gold2);
+}
+#errorScreen {
+  display:none;
+  max-width:500px;
+  margin:70px auto;
+  padding:25px;
+  text-align:center;
+  background:#15171c;
+  border:1px solid #51442b;
+  border-radius:16px;
+}
 @media(min-width:600px) {
   .food-grid {grid-template-columns:repeat(3,1fr)}
   .modal {align-items:center}
@@ -304,17 +298,28 @@ header {
 <header>
   <div class="brand">GOLDEN SCREEN</div>
   <div class="subtitle">FOOD DELIVERY</div>
-  <div class="theatre">
-    GOLDEN CINEMAS · SCREEN 2 · SHOW 6:30 PM
+  <div class="theatre" id="headerTheatre">
+    VERIFYING YOUR SEAT...
   </div>
 </header>
 
-<main class="container">
+<div id="loadingScreen">
+  <h2>GOLDEN SCREEN</h2>
+  <p>Verifying your seat. Please wait...</p>
+</div>
+
+<div id="errorScreen">
+  <h2 style="color:#f5dfa0">SEAT NOT FOUND</h2>
+  <p id="errorMessage" class="note"></p>
+  <p class="note">Please scan the QR code attached to your seat again or contact theatre staff.</p>
+</div>
+
+<main class="container" id="mainContent" style="display:none">
 
   <section class="hero">
     <h2>Enjoy Your Movie!</h2>
     <p>Order your favourite snacks without leaving your seat.</p>
-    <p class="seat">SCREEN 2 · ROW F · SEAT 08</p>
+    <p class="seat" id="seatInformation"></p>
   </section>
 
   <div class="heading">🍿 POPULAR FOOD & DRINKS</div>
@@ -328,9 +333,7 @@ header {
 
 </main>
 
-<!-- FIXED FOOTER -->
-
-<div class="footer">
+<div class="footer" id="mainFooter" style="display:none">
   <div class="footer-inner">
     <div>
       <div class="small">
@@ -345,23 +348,16 @@ header {
 </div>
 
 <!-- DELIVERY METHOD -->
-
 <div class="modal" id="deliveryModal">
   <div class="sheet">
-
-    <button class="close" onclick="closeModal('deliveryModal')">
-      CLOSE
-    </button>
-
+    <button class="close" onclick="closeModal('deliveryModal')">CLOSE</button>
     <h2>Choose Delivery Method</h2>
 
     <label class="option">
       <input type="radio" name="delivery" value="seat" checked>
       <div>
         <strong>🚶 Seat Delivery</strong>
-        <span>
-          Food will be delivered directly to your seat.
-        </span>
+        <span>Food will be delivered directly to your seat.</span>
       </div>
     </label>
 
@@ -369,32 +365,23 @@ header {
       <input type="radio" name="delivery" value="counter">
       <div>
         <strong>🏪 Counter Pickup</strong>
-        <span>
-          Visit the food counter and collect your order.
-        </span>
+        <span>Visit the food counter and collect your order.</span>
       </div>
     </label>
 
     <div class="summary" id="deliveryDetails"></div>
-
     <div class="summary" id="cartSummary"></div>
 
     <button class="primary full" onclick="goPayment()">
       CONTINUE TO PAYMENT
     </button>
-
   </div>
 </div>
 
 <!-- PAYMENT -->
-
 <div class="modal" id="paymentModal">
   <div class="sheet">
-
-    <button class="close" onclick="closeModal('paymentModal')">
-      CLOSE
-    </button>
-
+    <button class="close" onclick="closeModal('paymentModal')">CLOSE</button>
     <h2>Payment Options</h2>
 
     <div id="paymentSummary" class="summary"></div>
@@ -418,18 +405,13 @@ header {
     <button class="primary full" onclick="confirmOrder()">
       PAY & CONFIRM ORDER
     </button>
-
   </div>
 </div>
 
 <!-- ORDER CONFIRMATION -->
-
 <div class="modal" id="successModal">
   <div class="sheet">
-
-    <button class="close" onclick="closeModal('successModal')">
-      CLOSE
-    </button>
+    <button class="close" onclick="closeModal('successModal')">CLOSE</button>
 
     <div class="success">
       <div class="check">✓</div>
@@ -439,7 +421,6 @@ header {
     </div>
 
     <div class="summary" id="orderLocation"></div>
-
     <div class="total" id="finalAmount"></div>
 
     <div class="status">
@@ -458,16 +439,167 @@ header {
     </button>
 
     <p class="note">
-      Demo simulation only. Live delivery completion must be
-      confirmed by delivery staff, not automatically by a timer.
+      Demo only. Kitchen Live Order and delivery confirmation
+      will be connected in the next stage.
     </p>
-
   </div>
 </div>
 
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
 
-/* FOOD PRODUCTS */
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDUeq2m1tH5KfLPwcFYiKxEtPxaGl2IclY",
+  authDomain: "golden-screen-62021.firebaseapp.com",
+  projectId: "golden-screen-62021",
+  storageBucket: "golden-screen-62021.firebasestorage.app",
+  messagingSenderId: "968177098208",
+  appId: "1:968177098208:web:3a912b2768600b5d219f85"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const db = firebase.firestore();
+
+let seatInfo = null;
+let currentOrder = null;
+let timer = null;
+
+/* SAFE TEXT */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+/* VERIFY QR SEAT */
+
+async function loadSeatDetails() {
+
+  const token = new URLSearchParams(location.search).get("q");
+
+  if (!token) {
+    showSeatError("Seat QR token missing. Please scan the QR code attached to your seat.");
+    return;
+  }
+
+  try {
+
+    const tokenDoc = await db
+      .collection("food_qr_tokens")
+      .doc(token)
+      .get();
+
+    if (!tokenDoc.exists) {
+      showSeatError("Invalid Seat QR Code. Please contact theatre staff.");
+      return;
+    }
+
+    const data = tokenDoc.data();
+
+    if (data.active !== true) {
+      showSeatError("This seat is currently inactive.");
+      return;
+    }
+
+    let theatreName = data.theatreName || "";
+    let screenName = data.screenName || "";
+
+    // Fetch theatre name for older token records
+    if (!theatreName && data.theatreId) {
+
+      const theatreDoc = await db
+        .collection("theatres")
+        .doc(data.theatreId)
+        .get();
+
+      if (theatreDoc.exists) {
+        theatreName = theatreDoc.data().name || "";
+      }
+    }
+
+    // Fetch screen name for older token records
+    if (!screenName && data.theatreId && data.screenId) {
+
+      const screenDoc = await db
+        .collection("theatres")
+        .doc(data.theatreId)
+        .collection("screens")
+        .doc(data.screenId)
+        .get();
+
+      if (screenDoc.exists) {
+        screenName = screenDoc.data().name || "";
+      }
+    }
+
+    if (!theatreName || !screenName || !data.row ||
+        data.seatNumber == null) {
+      showSeatError("Seat information is incomplete. Please ask the admin to update this seat.");
+      return;
+    }
+
+    seatInfo = {
+      theatreId: data.theatreId,
+      screenId: data.screenId,
+      seatId: data.seatId || "",
+      token: token,
+      theatre: theatreName,
+      screen: screenName,
+      row: String(data.row),
+      seat: String(data.seatNumber),
+      seatLabel: data.seatLabel ||
+        (String(data.row) + String(data.seatNumber))
+    };
+
+    document.getElementById("headerTheatre").textContent =
+      seatInfo.theatre + " · " + seatInfo.screen;
+
+    document.getElementById("seatInformation").textContent =
+      seatInfo.screen + " · ROW " +
+      seatInfo.row + " · SEAT " + seatInfo.seatLabel;
+
+    document.getElementById("loadingScreen").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("mainFooter").style.display = "block";
+
+    renderMenu();
+    updateDeliveryDetails();
+
+  } catch (error) {
+
+    console.error("Seat verification error:", error);
+
+    showSeatError(
+      "Unable to verify your seat. Please check your internet connection or contact theatre staff. " +
+      error.message
+    );
+  }
+}
+
+function showSeatError(message) {
+
+  document.getElementById("loadingScreen").style.display = "none";
+  document.getElementById("mainContent").style.display = "none";
+  document.getElementById("mainFooter").style.display = "none";
+
+  document.getElementById("errorMessage").textContent = message;
+  document.getElementById("errorScreen").style.display = "block";
+}
+
+/* FOOD PRODUCTS - DEMO */
 
 const products = [
   {
@@ -516,10 +648,7 @@ const products = [
 
 const cart = {};
 
-let currentOrder = null;
-let timer = null;
-
-/* RENDER FOOD MENU */
+/* RENDER MENU */
 
 function renderMenu() {
 
@@ -531,27 +660,14 @@ function renderMenu() {
 
     return `
       <div class="food-card">
-
-        <div class="food-image">
-          ${product.emoji}
-        </div>
+        <div class="food-image">${product.emoji}</div>
 
         <div class="food-info">
-
-          <div class="food-name">
-            ${product.name}
-          </div>
-
-          <div class="food-desc">
-            ${product.description}
-          </div>
-
-          <div class="price">
-            ₹${product.price}
-          </div>
+          <div class="food-name">${product.name}</div>
+          <div class="food-desc">${product.description}</div>
+          <div class="price">₹${product.price}</div>
 
           <div class="controls">
-
             ${
               quantity === 0
               ?
@@ -562,23 +678,13 @@ function renderMenu() {
               :
               `
               <div class="quantity">
-
-                <button onclick="changeQuantity('${product.id}',-1)">
-                  −
-                </button>
-
+                <button onclick="changeQuantity('${product.id}',-1)">−</button>
                 <b>${quantity}</b>
-
-                <button onclick="changeQuantity('${product.id}',1)">
-                  +
-                </button>
-
+                <button onclick="changeQuantity('${product.id}',1)">+</button>
               </div>
               `
             }
-
           </div>
-
         </div>
       </div>
     `;
@@ -588,19 +694,14 @@ function renderMenu() {
   updateFooter();
 }
 
-/* QUANTITY */
+/* CART */
 
 function changeQuantity(id, amount) {
 
-  cart[id] = Math.max(
-    0,
-    (cart[id] || 0) + amount
-  );
+  cart[id] = Math.max(0, (cart[id] || 0) + amount);
 
   renderMenu();
 }
-
-/* TOTAL */
 
 function getCount() {
 
@@ -608,29 +709,21 @@ function getCount() {
     (sum, quantity) => sum + quantity,
     0
   );
-
 }
 
 function getTotal() {
 
   return products.reduce(
-    (sum, product) => {
-      return sum +
-        product.price * (cart[product.id] || 0);
-    },
+    (sum, product) =>
+      sum + product.price * (cart[product.id] || 0),
     0
   );
-
 }
 
 function updateFooter() {
 
-  document.getElementById("itemCount").textContent =
-    getCount();
-
-  document.getElementById("totalAmount").textContent =
-    "₹" + getTotal();
-
+  document.getElementById("itemCount").textContent = getCount();
+  document.getElementById("totalAmount").textContent = "₹" + getTotal();
 }
 
 /* CART SUMMARY */
@@ -647,22 +740,15 @@ function getSummaryHTML() {
 
       html += `
         <div class="line">
-          <span>
-            ${product.name} × ${quantity}
-          </span>
-          <b>
-            ₹${product.price * quantity}
-          </b>
+          <span>${product.name} × ${quantity}</span>
+          <b>₹${product.price * quantity}</b>
         </div>
       `;
-
     }
-
   });
 
   html += `
-    <div class="line"
-      style="border-top:1px solid #444;padding-top:10px">
+    <div class="line" style="border-top:1px solid #444;padding-top:10px">
       <strong>TOTAL AMOUNT</strong>
       <b>₹${getTotal()}</b>
     </div>
@@ -675,29 +761,34 @@ function getSummaryHTML() {
 
 function proceed() {
 
+  if (!seatInfo) {
+    alert("Seat verification is not complete.");
+    return;
+  }
+
   if (getCount() === 0) {
     alert("Please add food items first.");
     return;
   }
 
-  document.getElementById("cartSummary").innerHTML =
-    getSummaryHTML();
+  document.getElementById("cartSummary").innerHTML = getSummaryHTML();
 
   updateDeliveryDetails();
 
   openModal("deliveryModal");
-
 }
+
+/* DYNAMIC DELIVERY DETAILS */
 
 function updateDeliveryDetails() {
 
-  const method =
-    document.querySelector(
-      'input[name="delivery"]:checked'
-    ).value;
+  if (!seatInfo) return;
 
-  const details =
-    document.getElementById("deliveryDetails");
+  const method = document.querySelector(
+    'input[name="delivery"]:checked'
+  ).value;
+
+  const details = document.getElementById("deliveryDetails");
 
   if (method === "seat") {
 
@@ -706,22 +797,22 @@ function updateDeliveryDetails() {
 
       <div class="line">
         <span>Theatre</span>
-        <b>Golden Cinemas</b>
+        <b>${escapeHTML(seatInfo.theatre)}</b>
       </div>
 
       <div class="line">
         <span>Screen</span>
-        <b>Screen 2</b>
+        <b>${escapeHTML(seatInfo.screen)}</b>
       </div>
 
       <div class="line">
         <span>Row</span>
-        <b>F</b>
+        <b>${escapeHTML(seatInfo.row)}</b>
       </div>
 
       <div class="line">
         <span>Seat</span>
-        <b>08</b>
+        <b>${escapeHTML(seatInfo.seatLabel)}</b>
       </div>
     `;
 
@@ -731,26 +822,24 @@ function updateDeliveryDetails() {
       <strong>COUNTER PICKUP</strong>
 
       <div class="line">
-        <span>Collection Point</span>
-        <b>Food Counter 02</b>
+        <span>Theatre</span>
+        <b>${escapeHTML(seatInfo.theatre)}</b>
+      </div>
+
+      <div class="line">
+        <span>Screen</span>
+        <b>${escapeHTML(seatInfo.screen)}</b>
       </div>
 
       <p class="small">
-        Your order number and pickup code will appear
-        after order confirmation.
+        Your order number and pickup code will appear after confirmation.
       </p>
     `;
-
   }
-
 }
 
-document.querySelectorAll(
-  'input[name="delivery"]'
-).forEach(input => {
-
+document.querySelectorAll('input[name="delivery"]').forEach(input => {
   input.addEventListener("change", updateDeliveryDetails);
-
 });
 
 /* PAYMENT */
@@ -761,30 +850,31 @@ function goPayment() {
     getSummaryHTML();
 
   closeModal("deliveryModal");
-
   openModal("paymentModal");
-
 }
 
-/* CONFIRM ORDER */
+/* DEMO ORDER CONFIRMATION */
 
 function confirmOrder() {
 
-  const delivery =
-    document.querySelector(
-      'input[name="delivery"]:checked'
-    ).value;
+  if (!seatInfo) {
+    alert("Seat details are missing.");
+    return;
+  }
 
-  const payment =
-    document.querySelector(
-      'input[name="payment"]:checked'
-    ).value;
+  const delivery = document.querySelector(
+    'input[name="delivery"]:checked'
+  ).value;
 
-  const orderId =
-    "GS" + Math.floor(10000 + Math.random() * 89999);
+  const payment = document.querySelector(
+    'input[name="payment"]:checked'
+  ).value;
 
-  const pickupCode =
-    "C2-" + Math.floor(100 + Math.random() * 899);
+  const orderId = "GS" +
+    Date.now().toString().slice(-8);
+
+  const pickupCode = "GS-" +
+    Math.floor(100 + Math.random() * 900);
 
   currentOrder = {
     id:orderId,
@@ -794,65 +884,48 @@ function confirmOrder() {
     pickupCode:pickupCode
   };
 
-  document.getElementById("orderNumber").textContent =
-    orderId;
+  document.getElementById("orderNumber").textContent = orderId;
 
   document.getElementById("methodText").textContent =
-    delivery === "seat"
-    ? "SEAT DELIVERY"
-    : "COUNTER PICKUP";
+    delivery === "seat" ? "SEAT DELIVERY" : "COUNTER PICKUP";
 
   document.getElementById("finalAmount").textContent =
     "TOTAL: ₹" + currentOrder.total;
 
-  if (delivery === "seat") {
+  document.getElementById("orderLocation").innerHTML = `
+    <strong>${delivery === "seat" ? "DELIVERY LOCATION" : "ORDER PICKUP LOCATION"}</strong>
 
-    document.getElementById("orderLocation").innerHTML = `
-      <strong>DELIVERY LOCATION</strong>
+    <div class="line">
+      <span>Theatre</span>
+      <b>${escapeHTML(seatInfo.theatre)}</b>
+    </div>
 
-      <div class="line">
-        <span>Theatre</span>
-        <b>Golden Cinemas</b>
-      </div>
+    <div class="line">
+      <span>Screen</span>
+      <b>${escapeHTML(seatInfo.screen)}</b>
+    </div>
 
-      <div class="line">
-        <span>Screen</span>
-        <b>Screen 2</b>
-      </div>
+    <div class="line">
+      <span>Row</span>
+      <b>${escapeHTML(seatInfo.row)}</b>
+    </div>
 
-      <div class="line">
-        <span>Seat</span>
-        <b>F - 08</b>
-      </div>
-    `;
+    <div class="line">
+      <span>Seat</span>
+      <b>${escapeHTML(seatInfo.seatLabel)}</b>
+    </div>
 
-  } else {
-
-    document.getElementById("orderLocation").innerHTML = `
-      <strong>COLLECT YOUR ORDER</strong>
-
-      <div class="line">
-        <span>Counter</span>
-        <b>Counter 02</b>
-      </div>
-
-      <div class="line">
-        <span>Order Number</span>
-        <b>${orderId}</b>
-      </div>
-
-      <div class="line">
-        <span>Pickup Code</span>
-        <b>${pickupCode}</b>
-      </div>
-
-      <p class="small">
-        Tell your order number at the counter after
-        staff marks your order Ready.
-      </p>
-    `;
-
-  }
+    ${
+      delivery === "counter"
+      ? `
+        <div class="line">
+          <span>Pickup Code</span>
+          <b>${pickupCode}</b>
+        </div>
+      `
+      : ""
+    }
+  `;
 
   document.getElementById("paymentMessage").textContent =
     payment === "upi"
@@ -860,14 +933,12 @@ function confirmOrder() {
     : "Cash selected. This demo does not collect cash.";
 
   closeModal("paymentModal");
-
   openModal("successModal");
 
   startTimer();
-
 }
 
-/* DELIVERY TIMER */
+/* DEMO TIMER */
 
 function startTimer() {
 
@@ -880,58 +951,25 @@ function startTimer() {
     const elapsed = Date.now() - start;
 
     const minutes = Math.floor(elapsed / 60000);
+    const seconds = Math.floor(elapsed / 1000) % 60;
 
-    const seconds =
-      Math.floor(elapsed / 1000) % 60;
-
-    const percentage =
-      Math.min(100, elapsed / 600000 * 100);
+    const percentage = Math.min(100, elapsed / 600000 * 100);
 
     document.getElementById("progressFill").style.width =
       percentage + "%";
 
-    if (currentOrder.delivery === "counter") {
+    document.getElementById("statusText").textContent =
+      "Order Confirmed · Waiting for Kitchen";
 
-      document.getElementById("statusText").textContent =
-        "Order Confirmed · Waiting for Kitchen";
-
-      document.getElementById("timerText").textContent =
-        "Collect from Counter 02 after Ready notification. Pickup Code: " +
-        currentOrder.pickupCode;
-
-      return;
-
-    }
-
-    if (elapsed >= 600000) {
-
-      document.getElementById("statusText").textContent =
-        "10-Minute Delivery Target Reached";
-
-      document.getElementById("timerText").textContent =
-        "Awaiting actual delivery confirmation from staff.";
-
-      clearInterval(timer);
-
-    } else {
-
-      document.getElementById("statusText").textContent =
-        "Order Confirmed · Preparing / Delivery in Progress";
-
-      document.getElementById("timerText").textContent =
-        "Elapsed: " +
-        minutes + ":" +
-        String(seconds).padStart(2,"0") +
-        " · Target: 10 Minutes";
-
-    }
+    document.getElementById("timerText").textContent =
+      "Elapsed: " + minutes + ":" +
+      String(seconds).padStart(2,"0") +
+      " · Kitchen status connection coming next.";
 
   }
 
   updateTimer();
-
   timer = setInterval(updateTimer,1000);
-
 }
 
 /* NEW ORDER */
@@ -940,39 +978,29 @@ function newOrder() {
 
   clearInterval(timer);
 
-  Object.keys(cart).forEach(id => {
-    delete cart[id];
-  });
+  Object.keys(cart).forEach(id => delete cart[id]);
 
   currentOrder = null;
 
   closeModal("successModal");
 
   renderMenu();
-
 }
 
 /* MODALS */
 
 function openModal(id) {
-
-  document.getElementById(id)
-    .classList.add("show");
-
+  document.getElementById(id).classList.add("show");
 }
 
 function closeModal(id) {
-
-  document.getElementById(id)
-    .classList.remove("show");
-
+  document.getElementById(id).classList.remove("show");
 }
 
-/* INITIALIZE */
+/* START */
 
-renderMenu();
+loadSeatDetails();
 
 </script>
-
 </body>
 </html>
