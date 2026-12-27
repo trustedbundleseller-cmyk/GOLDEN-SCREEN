@@ -1,351 +1,502 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07070a">
+<meta name="theme-color" content="#090a0d">
 <title>GOLDEN SCREEN - Food Delivery</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
---bg:#07070a;--panel:rgba(22,23,28,.72);--panel2:rgba(34,36,44,.85);
---gold:#d9b968;--gold2:#f7e6b4;--gold3:#b8944a;
---text:#f4f1ea;--muted:#9a958c;--border:rgba(217,185,104,.16);
---green:#3ad39a;--red:#ff6b6b;
---serif:'Cormorant Garamond',Georgia,serif;
---sans:'Manrope',system-ui,sans-serif;
---ease:cubic-bezier(.22,1,.36,1);
+ --bg:#090a0d;--panel:#15171d;--panel2:#20232b;
+ --gold:#d9b968;--gold2:#f5dfa0;--text:#f5f5f5;
+ --muted:#a2a5ad;--border:#343640;--green:#35c98a;
+ --red:#ff6262;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
--webkit-font-smoothing:antialiased;
-background-image:
-  radial-gradient(900px 420px at 50% -12%,rgba(217,185,104,.10),transparent 70%),
-  radial-gradient(700px 500px at 100% 100%,rgba(217,185,104,.05),transparent 70%);
-background-attachment:fixed;
-}
-body::before{
-content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.045;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{text-align:center;padding:24px 15px 18px;border-bottom:1px solid #51452c;background:#0b0c10}
+.brand{color:var(--gold);font-weight:900;font-size:30px;letter-spacing:2px}
+.subtitle{color:white;font-weight:800;letter-spacing:5px;font-size:15px;margin-top:8px}
+.theatreBox{text-align:center;padding:15px 10px 12px;border-bottom:1px solid var(--border)}
+.theatreName{color:var(--gold2);font-size:17px;font-weight:800}
+.seatDetails{color:var(--muted);font-size:11px;margin-top:6px;letter-spacing:1px}
+.container{max-width:700px;margin:auto;padding:15px}
+.sectionTitle{color:var(--gold2);font-size:19px;font-weight:800;margin:12px 0 15px}
 
-/* ---------- HEADER ---------- */
-header{
-text-align:center;padding:38px 15px 26px;position:relative;
-border-bottom:1px solid transparent;
-border-image:linear-gradient(90deg,transparent,rgba(217,185,104,.5),transparent) 1;
-background:linear-gradient(180deg,rgba(12,13,17,.9),rgba(7,7,10,.4));
-animation:fadeDown .8s var(--ease) both;
+/* TWO PRODUCTS IN ONE ROW */
+#productList{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
 }
-.monogram{
-width:56px;height:56px;margin:0 auto 16px;border-radius:50%;
-display:flex;align-items:center;justify-content:center;
-font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:1px;
-color:var(--gold2);
-border:1px solid rgba(217,185,104,.45);
-background:radial-gradient(circle at 50% 0%,rgba(217,185,104,.16),transparent 70%);
-box-shadow:0 0 30px rgba(217,185,104,.18),inset 0 0 18px rgba(217,185,104,.08);
-animation:glow 4.5s ease-in-out infinite;
-}
-.brand{
-font-family:var(--serif);font-weight:700;font-size:38px;letter-spacing:.14em;
-background:linear-gradient(180deg,#fdf5df,var(--gold),#a8813a);
--webkit-background-clip:text;background-clip:text;color:transparent;
-text-transform:uppercase;line-height:1.05;
-}
-.subtitle{
-display:flex;align-items:center;justify-content:center;gap:12px;
-color:var(--muted);font-weight:600;letter-spacing:.42em;font-size:10px;
-margin-top:12px;text-transform:uppercase;
-}
-.subtitle::before,.subtitle::after{
-content:'';height:1px;width:38px;
-background:linear-gradient(90deg,transparent,rgba(217,185,104,.65));
-}
-.subtitle::after{transform:scaleX(-1)}
+.product{background:var(--panel);border:1px solid var(--border);border-radius:13px;overflow:hidden;min-width:0}
+.product img{display:block;width:100%;height:135px;object-fit:cover;background:#222}
+.productInfo{padding:10px}
+.productName{font-size:15px;font-weight:800;min-height:34px}
+.productDesc{color:var(--muted);font-size:11px;line-height:1.4;margin:6px 0;min-height:31px}
+.productBottom{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-top:10px}
+.price{color:var(--gold2);font-size:17px;font-weight:900}
+.addBtn{width:100%;background:var(--gold);color:#17130a;border:0;border-radius:8px;padding:10px;font-weight:900;font-size:13px}
+.qtyControl{display:flex;align-items:center;justify-content:space-between;gap:13px;background:#292d36;border-radius:9px;padding:5px 9px;width:100%}
+.qtyControl button{border:0;background:var(--gold);color:#111;width:30px;height:30px;border-radius:7px;font-size:20px;font-weight:bold}
+.qtyControl strong{min-width:18px;text-align:center}
 
-/* ---------- SEAT ---------- */
-.theatreBox{
-text-align:center;padding:18px 14px 16px;
-border-bottom:1px solid rgba(255,255,255,.05);
-animation:fadeUp .8s .1s var(--ease) both;
-}
-.theatreName{
-font-family:var(--serif);color:var(--gold2);font-size:19px;font-weight:600;
-letter-spacing:.06em;
-}
-.seatDetails{
-color:var(--muted);font-size:10px;margin-top:8px;letter-spacing:.24em;
-text-transform:uppercase;
-}
-
-.container{max-width:700px;margin:auto;padding:18px;position:relative;z-index:2}
-.sectionTitle{
-font-family:var(--serif);color:var(--gold2);font-size:22px;font-weight:600;
-letter-spacing:.1em;text-transform:uppercase;
-margin:14px 0 18px;display:flex;align-items:center;gap:14px;
-}
-.sectionTitle::after{
-content:'';flex:1;height:1px;
-background:linear-gradient(90deg,rgba(217,185,104,.45),transparent);
-}
-
-/* ---------- PRODUCTS ---------- */
-#productList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.product{
-position:relative;background:var(--panel);border:1px solid var(--border);
-border-radius:18px;overflow:hidden;min-width:0;
-backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-transition:transform .45s var(--ease),border-color .45s,box-shadow .45s;
-animation:fadeUp .7s var(--ease) both;
-}
-.product:nth-child(1){animation-delay:.08s}
-.product:nth-child(2){animation-delay:.16s}
-.product:nth-child(3){animation-delay:.24s}
-.product:nth-child(4){animation-delay:.32s}
-.product:nth-child(5){animation-delay:.40s}
-.product:nth-child(6){animation-delay:.48s}
-.product:hover{
-transform:translateY(-5px);border-color:rgba(217,185,104,.5);
-box-shadow:0 24px 45px -24px #000,0 0 0 1px rgba(217,185,104,.12);
-}
-.product::after{
-content:'';position:absolute;left:0;right:0;top:0;height:140px;pointer-events:none;
-background:linear-gradient(180deg,transparent 35%,rgba(22,23,28,.9) 100%);
-}
-.product img{
-display:block;width:100%;height:140px;object-fit:cover;background:#16171c;
-filter:saturate(.92) contrast(1.04);
-transition:transform .8s var(--ease),filter .5s;
-}
-.product:hover img{transform:scale(1.06);filter:saturate(1.05) contrast(1.06)}
-.productInfo{padding:12px;position:relative;z-index:1}
-.productName{
-font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.2;
-min-height:36px;letter-spacing:.01em;
-}
-.productDesc{color:var(--muted);font-size:11px;line-height:1.5;margin:7px 0;min-height:32px}
-.productBottom{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:10px}
-.price{
-font-family:var(--serif);font-size:21px;font-weight:700;
-background:linear-gradient(180deg,var(--gold2),var(--gold3));
--webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.addBtn{
-position:relative;overflow:hidden;width:100%;
-background:linear-gradient(180deg,var(--gold2),var(--gold));
-color:#17130a;border:0;border-radius:10px;padding:11px;
-font-weight:800;font-size:12px;letter-spacing:.12em;
-transition:filter .3s,transform .2s var(--ease);
-}
-.addBtn::before{
-content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;
-background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);
-transform:skewX(-20deg);animation:sweep 3.4s ease-in-out infinite;
-}
-.addBtn:hover{filter:brightness(1.08)}
-.addBtn:active{transform:scale(.97)}
-.qtyControl{
-display:flex;align-items:center;justify-content:space-between;gap:12px;
-background:rgba(41,45,54,.9);border:1px solid rgba(255,255,255,.07);
-border-radius:10px;padding:5px 9px;width:100%;
-}
-.qtyControl button{
-border:0;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;
-width:30px;height:30px;border-radius:8px;font-size:19px;font-weight:700;
-line-height:1;transition:transform .18s var(--ease),filter .2s;
-}
-.qtyControl button:hover{filter:brightness(1.1)}
-.qtyControl button:active{transform:scale(.9)}
-.qtyControl strong{min-width:18px;text-align:center;font-weight:700}
-
-/* ---------- CART ---------- */
-.cartBar{
-position:sticky;bottom:0;z-index:6;
-background:rgba(20,21,26,.82);border:1px solid rgba(217,185,104,.3);
-border-radius:18px;padding:15px;margin:20px 0 10px;
-backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-box-shadow:0 -8px 40px #000a,inset 0 1px 0 rgba(255,255,255,.05);
-animation:fadeUp .8s .3s var(--ease) both;
-}
+.cartBar{position:sticky;bottom:0;background:#171920;border:1px solid #5b4b2d;border-radius:13px;padding:13px;margin:18px 0 8px;box-shadow:0 -5px 25px #0008;z-index:5}
 .cartLine{display:flex;justify-content:space-between;align-items:center}
-.cartLine strong{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.total{
-font-family:var(--serif);font-size:27px;font-weight:700;
-background:linear-gradient(180deg,var(--gold2),var(--gold3));
--webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.proceedBtn{
-position:relative;overflow:hidden;width:100%;margin-top:13px;padding:16px;
-background:linear-gradient(180deg,var(--gold2),var(--gold));
-color:#17130a;border:0;border-radius:11px;font-size:13px;font-weight:800;
-letter-spacing:.16em;transition:filter .3s,transform .2s var(--ease);
-}
-.proceedBtn::before{
-content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;
-background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
-transform:skewX(-20deg);animation:sweep 3.4s ease-in-out infinite;
-}
-.proceedBtn:hover{filter:brightness(1.08)}
-.proceedBtn:active{transform:scale(.985)}
-button{cursor:pointer;font-family:var(--sans)}
+.total{color:var(--gold2);font-size:23px;font-weight:900}
+.proceedBtn{width:100%;margin-top:12px;padding:15px;background:var(--gold);color:#17130a;border:0;border-radius:9px;font-size:15px;font-weight:900}
+button{cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
 
-/* ---------- MODAL ---------- */
-.overlay{
-display:none;position:fixed;inset:0;z-index:30;overflow:auto;padding:18px 12px;
-background:rgba(4,4,7,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-}
-.overlay.show{display:block;animation:fade .3s ease both}
-.modal{
-max-width:500px;margin:34px auto;padding:24px;
-background:linear-gradient(180deg,#171921,#0f1014);
-border:1px solid rgba(217,185,104,.3);border-radius:20px;
-box-shadow:0 40px 80px -30px #000;
-animation:pop .45s var(--ease) both;
-}
-.modal h2{
-font-family:var(--serif);color:var(--gold2);margin:0 0 18px;font-size:24px;
-font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-}
-.option{
-display:flex;align-items:center;gap:13px;padding:16px;margin:10px 0;
-background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);
-border-radius:12px;transition:border-color .3s,background .3s;
-}
-.option:has(input:checked){border-color:rgba(217,185,104,.6);background:rgba(217,185,104,.07)}
-.option input{accent-color:var(--gold);width:18px;height:18px;flex-shrink:0}
-.option strong{display:block;font-size:14px;font-weight:700}
-.option small{display:block;color:var(--muted);margin-top:5px;font-size:11.5px;line-height:1.45}
-.modalActions{display:flex;gap:10px;margin-top:20px}
-.modalActions button{
-flex:1;padding:14px;border-radius:10px;font-weight:800;font-size:12px;letter-spacing:.12em;
-transition:transform .18s var(--ease),filter .2s;
-}
-.modalActions button:active{transform:scale(.97)}
-.backBtn{background:rgba(255,255,255,.06);color:var(--text);border:1px solid rgba(255,255,255,.1)}
-.nextBtn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#17130a;border:0}
-.nextBtn:hover{filter:brightness(1.08)}
-.summary{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.05);padding:14px;border-radius:12px;margin:12px 0}
-.summaryRow{
-display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:13px;
-border-bottom:1px solid rgba(255,255,255,.055);
-}
+.overlay{display:none;position:fixed;inset:0;background:#000c;z-index:20;overflow:auto;padding:18px 12px}
+.overlay.show{display:block}
+.modal{max-width:500px;margin:30px auto;background:var(--panel);border:1px solid #62512e;border-radius:16px;padding:20px}
+.modal h2{color:var(--gold2);margin:0 0 16px;font-size:21px}
+.option{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:15px;margin:10px 0;display:flex;align-items:center;gap:12px}
+.option input{accent-color:var(--gold);width:18px;height:18px}
+.option strong{display:block}
+.option small{display:block;color:var(--muted);margin-top:5px}
+.modalActions{display:flex;gap:9px;margin-top:18px}
+.modalActions button{flex:1;padding:13px;border-radius:8px;font-weight:bold}
+.backBtn{background:#30333c;color:white;border:1px solid #555}
+.nextBtn{background:var(--gold);color:#17130a;border:0}
+.summary{background:#0e1015;padding:13px;border-radius:10px;margin:12px 0}
+.summaryRow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:13px;border-bottom:1px solid #292c34}
 .summaryRow:last-child{border:0}
-.notice{color:var(--muted);font-size:12px;line-height:1.6;margin-top:12px}
+.notice{color:var(--muted);font-size:12px;line-height:1.5;margin-top:12px}
 
-/* ---------- TRACKING ---------- */
-#trackingBox{
-display:none;background:var(--panel);border:1px solid rgba(217,185,104,.3);
-border-radius:18px;padding:17px;margin:0 0 22px;
-backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-box-shadow:0 20px 50px -30px #000;
-animation:fadeUp .6s var(--ease) both;
-}
+/* TRACKING */
+#trackingBox{display:none;background:var(--panel);border:1px solid #66532e;border-radius:14px;padding:15px;margin:0 0 20px}
 .trackHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.trackHead strong{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-.trackId{
-font-family:var(--serif);color:var(--gold2);font-size:22px;font-weight:700;
-letter-spacing:.06em;margin-top:10px;
-}
-.trackStatus{
-background:rgba(58,211,154,.13);color:#9af0c9;
-border:1px solid rgba(58,211,154,.3);border-radius:8px;
-padding:7px 11px;font-size:10.5px;font-weight:800;letter-spacing:.12em;
-}
-.trackSteps{display:flex;flex-direction:column;margin:20px 0}
-.trackStep{display:flex;gap:13px;min-height:50px;position:relative}
-.trackDot{
-width:25px;height:25px;border-radius:50%;flex-shrink:0;z-index:1;
-display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;
-background:#2a2c34;border:2px solid #43464f;color:var(--muted);
-transition:all .4s var(--ease);
-}
-.trackStep.done .trackDot{background:#1a6b4d;border-color:var(--green);color:#fff}
-.trackStep.current .trackDot{
-background:var(--gold);border-color:var(--gold2);color:#111;
-box-shadow:0 0 0 0 rgba(217,185,104,.55);animation:pulse 1.9s ease-out infinite;
-}
-.trackStep:not(:last-child)::after{
-content:'';position:absolute;left:11.5px;top:25px;width:2px;height:25px;background:#3a3d45;
-transition:background .4s;
-}
-.trackStep.done:not(:last-child)::after{background:var(--green)}
-.trackStep strong{font-size:13px;font-weight:700}
+.trackId{color:var(--gold2);font-size:19px;font-weight:900;margin-top:8px}
+.trackStatus{background:#173b2d;color:#9af0c9;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:bold}
+.trackSteps{display:flex;flex-direction:column;gap:0;margin:18px 0}
+.trackStep{display:flex;gap:12px;min-height:48px;position:relative}
+.trackDot{width:24px;height:24px;border-radius:50%;background:#343640;border:2px solid #555;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;z-index:1}
+.trackStep.done .trackDot{background:#1e7855;border-color:#35c98a;color:white}
+.trackStep.current .trackDot{background:var(--gold);border-color:var(--gold2);color:#111}
+.trackStep:not(:last-child):after{content:"";position:absolute;left:11px;top:24px;width:2px;height:24px;background:#41444d}
+.trackStep.done:not(:last-child):after{background:#35c98a}
+.trackStep strong{font-size:13px}
 .trackStep small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.trackItems{background:rgba(0,0,0,.3);padding:13px;border-radius:11px;margin-top:13px}
+.trackItems{background:#0e1015;padding:12px;border-radius:10px;margin-top:12px}
 .trackItems .summaryRow{font-size:12px}
-.trackRefresh{
-background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
-color:var(--text);border-radius:8px;padding:8px 12px;font-size:10.5px;
-letter-spacing:.14em;font-weight:700;transition:border-color .3s;
-}
-.trackRefresh:hover{border-color:rgba(217,185,104,.5)}
-
-#loading{
-text-align:center;padding:56px 15px;color:var(--gold2);
-font-family:var(--serif);font-size:15px;letter-spacing:.3em;text-transform:uppercase;
-animation:breathe 2s ease-in-out infinite;
-}
-#errorBox{
-display:none;margin:34px 0;padding:34px 20px;text-align:center;
-background:var(--panel);border:1px solid var(--border);border-radius:18px;
-backdrop-filter:blur(14px);animation:pop .5s var(--ease) both;
-}
-#errorBox h2{font-family:var(--serif);color:var(--gold2);letter-spacing:.1em;font-size:22px}
-#errorBox p{color:var(--muted);font-size:13px;line-height:1.6}
-
-footer{
-text-align:center;color:#5d5a55;font-size:10px;letter-spacing:.28em;
-padding:30px 15px 34px;text-transform:uppercase;position:relative;z-index:2;
-}
-footer::before{
-content:'';display:block;width:60px;height:1px;margin:0 auto 18px;
-background:linear-gradient(90deg,transparent,rgba(217,185,104,.5),transparent);
-}
-
-/* ---------- KEYFRAMES ---------- */
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes sweep{0%,62%{left:-120%}100%{left:130%}}
-@keyframes pulse{
-0%{box-shadow:0 0 0 0 rgba(217,185,104,.55)}
-70%{box-shadow:0 0 0 12px rgba(217,185,104,0)}
-100%{box-shadow:0 0 0 0 rgba(217,185,104,0)}
-}
-@keyframes glow{0%,100%{box-shadow:0 0 26px rgba(217,185,104,.15),inset 0 0 18px rgba(217,185,104,.06)}
-50%{box-shadow:0 0 40px rgba(217,185,104,.32),inset 0 0 22px rgba(217,185,104,.14)}}
-@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+.trackRefresh{background:#292d36;border:1px solid #555;color:white;border-radius:8px;padding:9px 12px;font-size:12px}
+#loading{text-align:center;padding:40px 15px;color:var(--gold2)}
+#errorBox{display:none;margin:30px 0;padding:25px 15px;background:var(--panel);border:1px solid var(--border);border-radius:14px;text-align:center}
+#errorBox h2{color:var(--gold2)}
+footer{text-align:center;color:#686b74;font-size:11px;padding:25px}
 
 @media(max-width:380px){
-.brand{font-size:29px;letter-spacing:.1em}
-.monogram{width:46px;height:46px;font-size:18px;margin-bottom:13px}
-.product img,.product::after{height:118px}
-.productInfo{padding:10px}
-.productName{font-size:15px;min-height:34px}
-.productDesc{font-size:10px;min-height:30px}
-.price{font-size:18px}
-.container{padding:13px}
-.sectionTitle{font-size:19px}
-.total{font-size:23px}
-}
-
-@media(prefers-reduced-motion:reduce){
-*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .brand{font-size:24px}
+ .product img{height:115px}
+ .productInfo{padding:8px}
+ .productName{font-size:13px}
+ .productDesc{font-size:10px}
+ .price{font-size:15px}
+ .container{padding:10px}
 }
 </style>
 </head>
 
 <body>
 <header>
-<div class="monogram">GS</div>
-<div class="brand">GOLDEN SCREEN</div>
-<div class="subtitle">FOOD DELIVERY</div>
+ <div class="brand">GOLDEN SCREEN</div>
+ <div class="subtitle">FOOD DELIVERY</div>
 </header>
+
+<div class="theatreBox">
+ <div class="theatreName" id="theatreName">VERIFYING YOUR SEAT...</div>
+ <div class="seatDetails" id="seatDetails"></div>
+</div>
+
+<div id="loading">VERIFYING YOUR SEAT...</div>
+
+<div id="errorBox">
+ <h2>SEAT NOT FOUND</h2>
+ <p id="errorText">Please scan the QR code attached to your seat again.</p>
+</div>
+
+<main class="container" id="mainContent" style="display:none">
+
+ <!-- SAVED ORDER TRACKING -->
+ <section id="trackingBox">
+  <div class="trackHead">
+   <strong style="color:var(--gold2)">YOUR ORDER STATUS</strong>
+   <button class="trackRefresh" onclick="refreshTracking()">REFRESH</button>
+  </div>
+  <div class="trackId" id="trackOrderId">ORDER ID</div>
+  <div style="color:var(--muted);font-size:11px;margin:5px 0 12px" id="trackDelivery"></div>
+  <div class="trackHead">
+   <span style="font-size:12px;color:var(--muted)">LIVE ORDER STATUS</span>
+   <span class="trackStatus" id="trackStatus">NEW</span>
+  </div>
+  <div class="trackSteps" id="trackSteps"></div>
+  <div class="trackItems" id="trackItems"></div>
+  <p class="notice" id="trackMessage">Your order status will update automatically.</p>
+ </section>
+
+ <div class="sectionTitle">FOOD MENU</div>
+ <div id="productList"></div>
+
+ <div class="cartBar">
+  <div class="cartLine">
+   <div>
+    <strong id="cartCount">0 ITEMS</strong>
+    <div style="color:var(--muted);font-size:11px;margin-top:4px">Total amount</div>
+   </div>
+   <div class="total" id="cartTotal">₹0</div>
+  </div>
+  <button class="proceedBtn" onclick="openCheckout()">PROCEED →</button>
+ </div>
+</main>
+
+<footer>GOLDEN SCREEN • FOOD DELIVERY</footer>
+
+<div class="overlay" id="checkoutOverlay">
+ <div class="modal">
+  <h2 id="checkoutTitle">ORDER SUMMARY</h2>
+  <div id="checkoutContent"></div>
+  <div class="modalActions">
+   <button class="backBtn" onclick="closeCheckout()">CLOSE</button>
+   <button class="nextBtn" id="nextBtn" onclick="nextStep()">NEXT →</button>
+  </div>
+ </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig={
+ apiKey:"AIzaSyDUeq2m1tH5KfLPwcFYiKxEtPxaGl2IclY",
+ authDomain:"golden-screen-62021.firebaseapp.com",
+ projectId:"golden-screen-62021",
+ storageBucket:"golden-screen-62021.firebasestorage.app",
+ messagingSenderId:"968177098208",
+ appId:"1:968177098208:web:3a912b2768600b5d219f85"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+
+const products=[
+ {id:"popcorn",name:"Classic Popcorn",description:"Freshly prepared salted cinema popcorn.",price:120,image:"https://images.unsplash.com/photo-1578849278619-e73505e9610f?w=900"},
+ {id:"nachos",name:"Cheese Nachos",description:"Crispy nachos served with creamy cheese.",price:150,image:"https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=900"},
+ {id:"drink",name:"Cold Drink",description:"Chilled refreshing soft drink.",price:80,image:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=900"},
+ {id:"burger",name:"Veg Burger",description:"Fresh vegetable burger with delicious sauce.",price:140,image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900"},
+ {id:"fries",name:"French Fries",description:"Golden crispy potato fries.",price:110,image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=900"},
+ {id:"pizza",name:"Pizza Slice",description:"Hot cheesy pizza slice.",price:180,image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900"}
+];
+
+let seatInfo=null,cart={},checkoutStep=0;
+let deliveryChoice="",paymentChoice="";
+let activeOrderId="";
+let trackingUnsubscribe=null;
+let currentToken="";
+
+const money=n=>"₹"+Number(n||0).toFixed(0);
+
+function showError(message){
+ document.getElementById("loading").style.display="none";
+ document.getElementById("mainContent").style.display="none";
+ document.getElementById("errorBox").style.display="block";
+ document.getElementById("errorText").textContent=message;
+}
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+async function loadSeat(){
+ const params=new URLSearchParams(location.search);
+ const token=params.get("q");
+ currentToken=token||"";
+
+ if(!token){
+  showError("Seat QR token missing. Please scan the QR code attached to your seat.");
+  return;
+ }
+
+ try{
+  const snap=await db.collection("food_qr_tokens").doc(token).get();
+  if(!snap.exists){showError("This seat QR code is not registered.");return}
+  const data=snap.data();
+  if(data.active!==true){showError("This seat QR code is inactive. Please contact theatre staff.");return}
+
+  seatInfo={
+   theatreName:data.theatreName||"GOLDEN SCREEN THEATRE",
+   screenName:data.screenName||"SCREEN",
+   row:data.row||"",
+   seatNumber:data.seatNumber||"",
+   seatLabel:data.seatLabel||"",
+   theatreId:data.theatreId||"",
+   screenId:data.screenId||"",
+   seatId:data.seatId||""
+  };
+
+  document.getElementById("theatreName").textContent=seatInfo.theatreName;
+  document.getElementById("seatDetails").textContent=
+   seatInfo.screenName+" · ROW "+seatInfo.row+" · SEAT "+seatInfo.seatNumber;
+
+  document.getElementById("loading").style.display="none";
+  document.getElementById("mainContent").style.display="block";
+  renderProducts();
+
+  // Restore latest order after refresh or returning to this QR page
+  const savedOrder=localStorage.getItem("gs_order_"+token);
+  const urlOrder=new URLSearchParams(location.search).get("order");
+  const restoreOrder=urlOrder||savedOrder;
+  if(restoreOrder) startTracking(restoreOrder);
+
+ }catch(error){
+  console.error(error);
+  showError("Unable to verify this seat. Please check your internet connection.");
+ }
+}
+
+/* MENU */
+function renderProducts(){
+ const box=document.getElementById("productList");
+ box.innerHTML=products.map(p=>{
+  const qty=cart[p.id]||0;
+  return `
+   <div class="product">
+    <img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy">
+    <div class="productInfo">
+     <div class="productName">${escapeHTML(p.name)}</div>
+     <div class="productDesc">${escapeHTML(p.description)}</div>
+     <div class="productBottom">
+      <div class="price">${money(p.price)}</div>
+      <div id="control-${p.id}" style="width:100%">
+       ${qty===0?`<button class="addBtn" onclick="changeQty('${p.id}',1)">+ ADD</button>`:quantityControl(p.id,qty)}
+      </div>
+     </div>
+    </div>
+   </div>`;
+ }).join("");
+ updateCart();
+}
+function quantityControl(id,qty){
+ return `<div class="qtyControl">
+  <button onclick="changeQty('${id}',-1)">−</button>
+  <strong>${qty}</strong>
+  <button onclick="changeQty('${id}',1)">+</button>
+ </div>`;
+}
+function changeQty(id,change){
+ const next=Math.max(0,(cart[id]||0)+change);
+ if(next===0)delete cart[id];else cart[id]=next;
+ document.getElementById("control-"+id).innerHTML=
+  next===0?`<button class="addBtn" onclick="changeQty('${id}',1)">+ ADD</button>`:quantityControl(id,next);
+ updateCart();
+}
+function getCartItems(){
+ return products.filter(p=>(cart[p.id]||0)>0).map(p=>({...p,qty:cart[p.id],lineTotal:p.price*cart[p.id]}));
+}
+function getTotal(){return getCartItems().reduce((s,p)=>s+p.lineTotal,0)}
+function getCount(){return getCartItems().reduce((s,p)=>s+p.qty,0)}
+function updateCart(){
+ document.getElementById("cartCount").textContent=getCount()+" ITEMS";
+ document.getElementById("cartTotal").textContent=money(getTotal());
+}
+
+/* CHECKOUT */
+function openCheckout(){
+ if(!getCount()){alert("Please add at least one food item.");return}
+ checkoutStep=0;deliveryChoice="";paymentChoice="";
+ document.getElementById("checkoutOverlay").classList.add("show");
+ renderCheckout();
+}
+function closeCheckout(){document.getElementById("checkoutOverlay").classList.remove("show")}
+
+function renderCheckout(){
+ const title=document.getElementById("checkoutTitle");
+ const content=document.getElementById("checkoutContent");
+ const next=document.getElementById("nextBtn");
+
+ if(checkoutStep===0){
+  title.textContent="ORDER SUMMARY";
+  content.innerHTML=`<div class="summary">
+   ${getCartItems().map(p=>`<div class="summaryRow"><span>${escapeHTML(p.name)} × ${p.qty}</span><strong>${money(p.lineTotal)}</strong></div>`).join("")}
+   <div class="summaryRow"><strong>TOTAL</strong><strong>${money(getTotal())}</strong></div>
+  </div><p class="notice">Please check your selected items and quantity.</p>`;
+  next.textContent="CONTINUE →";
+ }
+ if(checkoutStep===1){
+  title.textContent="DELIVERY METHOD";
+  content.innerHTML=`
+   <label class="option"><input type="radio" name="delivery" value="seat" ${deliveryChoice==="seat"?"checked":""}>
+    <span><strong>Seat Delivery</strong><small>Theatre crew will deliver your order to your seat.</small></span></label>
+   <label class="option"><input type="radio" name="delivery" value="counter" ${deliveryChoice==="counter"?"checked":""}>
+    <span><strong>Counter Pickup</strong><small>Visit the food counter and collect using your Order ID.</small></span></label>`;
+  next.textContent="CONTINUE →";
+ }
+ if(checkoutStep===2){
+  title.textContent="PAYMENT METHOD";
+  content.innerHTML=`<div class="summary">
+   <div class="summaryRow"><span>Order Total</span><strong>${money(getTotal())}</strong></div>
+   <div class="summaryRow"><span>Delivery</span><strong>${deliveryChoice==="seat"?"Seat Delivery":"Counter Pickup"}</strong></div>
+  </div>
+  <label class="option"><input type="radio" name="payment" value="upi" ${paymentChoice==="upi"?"checked":""}>
+   <span><strong>UPI Payment</strong><small>Online payment through a payment gateway.</small></span></label>
+  <label class="option"><input type="radio" name="payment" value="cash" ${paymentChoice==="cash"?"checked":""}>
+   <span><strong>Cash Payment</strong><small>Pay cash at the theatre counter.</small></span></label>
+  <p class="notice">UPI gateway is not connected yet. Cash orders can be submitted.</p>`;
+  next.textContent="PLACE ORDER →";
+ }
+}
+
+async function nextStep(){
+ if(checkoutStep===0){checkoutStep=1;renderCheckout();return}
+ if(checkoutStep===1){
+  const selected=document.querySelector('input[name="delivery"]:checked');
+  if(!selected){alert("Please select a delivery method.");return}
+  deliveryChoice=selected.value;checkoutStep=2;renderCheckout();return;
+ }
+ if(checkoutStep===2){
+  const selected=document.querySelector('input[name="payment"]:checked');
+  if(!selected){alert("Please select a payment method.");return}
+  paymentChoice=selected.value;
+  if(paymentChoice==="upi"){
+   alert("UPI Gateway is not connected yet. Please select Cash for this test.");
+   return;
+  }
+  await submitOrder();
+ }
+}
+
+/* CREATE REAL FIRESTORE ORDER */
+function makeOrderId(){
+ const bytes=new Uint8Array(16);
+ crypto.getRandomValues(bytes);
+ return "GS-"+Array.from(bytes).map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+}
+
+async function submitOrder(){
+ const next=document.getElementById("nextBtn");
+ next.disabled=true;next.textContent="SUBMITTING...";
+
+ try{
+  const id=makeOrderId();
+  const items=getCartItems().map(p=>({
+   productId:p.id,name:p.name,price:p.price,qty:p.qty,lineTotal:p.lineTotal
+  }));
+
+  const order={
+   orderId:id,
+   theatreId:seatInfo.theatreId,
+   theatreName:seatInfo.theatreName,
+   screenId:seatInfo.screenId,
+   screenName:seatInfo.screenName,
+   seatId:seatInfo.seatId,
+   row:seatInfo.row,
+   seatNumber:seatInfo.seatNumber,
+   seatLabel:seatInfo.seatLabel,
+   items:items,
+   total:getTotal(),
+   itemCount:getCount(),
+   deliveryMethod:deliveryChoice,
+   paymentMethod:"cash",
+   paymentStatus:"pending",
+   status:"New",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  await db.collection("food_orders").doc(id).set(order);
+
+  activeOrderId=id;
+  localStorage.setItem("gs_order_"+currentToken,id);
+
+  // Put the order ID in the URL so it can be reopened
+  const newUrl=new URL(location.href);
+  newUrl.searchParams.set("order",id);
+  history.replaceState({orderId:id},"",newUrl.toString());
+
+  cart={};updateCart();renderProducts();
+  closeCheckout();
+  startTracking(id);
+  window.scrollTo({top:0,behavior:"smooth"});
+
+ }catch(error){
+  console.error(error);
+  alert("Order could not be submitted. Please try again. "+(error.message||""));
+ }finally{
+  next.disabled=false;next.textContent="PLACE ORDER →";
+ }
+}
+
+/* LIVE ORDER TRACKING */
+const stages=["New","Accepted","Preparing","Ready","Delivered"];
+
+function startTracking(id){
+ if(!id)return;
+ activeOrderId=id;
+ if(trackingUnsubscribe){trackingUnsubscribe();trackingUnsubscribe=null}
+
+ document.getElementById("trackingBox").style.display="block";
+ document.getElementById("trackOrderId").textContent=id;
+ document.getElementById("trackStatus").textContent="LOADING...";
+
+ trackingUnsubscribe=db.collection("food_orders").doc(id).onSnapshot(doc=>{
+  if(!doc.exists){
+   document.getElementById("trackStatus").textContent="NOT FOUND";
+   document.getElementById("trackMessage").textContent="Order record was not found.";
+   return;
+  }
+  renderTracking(doc.data());
+ },error=>{
+  console.error(error);
+  document.getElementById("trackMessage").textContent="Unable to load live status. Please refresh.";
+ });
+}
+
+function renderTracking(order){
+ const status=order.status||"New";
+ const index=stages.indexOf(status);
+ document.getElementById("trackStatus").textContent=status.toUpperCase();
+ document.getElementById("trackDelivery").textContent=
+  (order.deliveryMethod==="seat"?"Seat Delivery":"Counter Pickup")+" · "+(order.screenName||"")+" · Row "+(order.row||"")+" · Seat "+(order.seatNumber||"");
+
+ document.getElementById("trackSteps").innerHTML=stages.map((s,i)=>{
+  const cls=i<index?"done":i===index?"current":"";
+  const symbol=i<index?"✓":(i+1);
+  return `<div class="trackStep ${cls}">
+   <div class="trackDot">${symbol}</div>
+   <div><strong>${s}</strong><small>${i===index?"Current status":i<index?"Completed":"Waiting"}</small></div>
+  </div>`;
+ }).join("");
+
+ const items=Array.isArray(order.items)?order.items:[];
+ document.getElementById("trackItems").innerHTML=
+  `<strong style="color:var(--gold2);font-size:13px">ORDER DETAILS</strong>`+
+  items.map(p=>`<div class="summaryRow"><span>${escapeHTML(p.name)} × ${p.qty}</span><strong>${money(p.lineTotal)}</strong></div>`).join("")+
+  `<div class="summaryRow"><strong>TOTAL</strong><strong>${money(order.total)}</strong></div>`+
+  `<div class="summaryRow"><span>Payment</span><strong>${escapeHTML(order.paymentMethod||"Cash")} · ${escapeHTML(order.paymentStatus||"pending")}</strong></div>`;
+
+ let message="Your order status will update automatically.";
+ if(status==="Ready"){
+  message=order.deliveryMethod==="counter"?
+   "Your food is ready. Please collect it from the counter using your Order ID.":
+   "Your food is ready. Theatre staff will deliver it to your seat.";
+ }
+ if(status==="Delivered")message="Your order has been delivered. Thank you!";
+ if(status==="Cancelled")message="This order has been cancelled. Please contact theatre staff.";
+ document.getElementById("trackMessage").textContent=message;
+}
+
+function refreshTracking(){
+ if(activeOrderId)startTracking(activeOrderId);
+}
+
+/* Keep tracking order when page is refreshed or QR is scanned again */
+window.addEventListener("beforeunload",()=>{
+ if(trackingUnsubscribe)trackingUnsubscribe();
+});
+
+loadSeat();
+</script>
+</body>
+</html>
