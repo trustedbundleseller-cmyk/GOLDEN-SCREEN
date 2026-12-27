@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,48 +9,30 @@
 
 <style>
 :root {
-  --bg:#090a0d;
-  --panel:#14161c;
-  --panel2:#1b1e26;
-  --gold:#d9b968;
-  --gold2:#f5dfa0;
-  --text:#f4f4f4;
-  --muted:#9da2ad;
-  --green:#35c98a;
-  --red:#ff6262;
+  --bg:#090a0d;--panel:#14161c;--panel2:#1b1e26;
+  --gold:#d9b968;--gold2:#f5dfa0;--text:#f4f4f4;
+  --muted:#9da2ad;--green:#35c98a;--red:#ff6262;
   --border:#30333c;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 header{
-  padding:18px 16px;background:#101116;
-  border-bottom:1px solid var(--border);
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;flex-wrap:wrap;
+  padding:18px 16px;background:#101116;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
 }
 .logo{font-size:20px;font-weight:900;color:var(--gold2)}
 .logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}
 .container{max-width:1100px;margin:auto;padding:18px}
-.card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:14px;padding:18px;margin-bottom:16px;
-}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px}
 h2{font-size:18px;margin:0 0 15px;color:var(--gold2)}
 h3{font-size:15px;margin:0 0 12px}
 p{color:var(--muted);font-size:13px;line-height:1.6}
 input,select{
-  width:100%;padding:13px;margin:6px 0 12px;
-  background:#0d0f14;border:1px solid var(--border);
-  color:white;border-radius:9px;font-size:14px;
+  width:100%;padding:13px;margin:6px 0 12px;background:#0d0f14;
+  border:1px solid var(--border);color:white;border-radius:9px;font-size:14px
 }
 label{font-size:12px;color:var(--muted)}
-button{
-  border:0;border-radius:9px;padding:12px 15px;
-  font-weight:700;cursor:pointer;font-size:13px;
-}
+button{border:0;border-radius:9px;padding:12px 15px;font-weight:700;cursor:pointer;font-size:13px}
 .primary{background:var(--gold);color:#17130a}
 .secondary{background:#292d37;color:white;border:1px solid #414653}
 .danger{background:#512326;color:#ffb9b9}
@@ -61,9 +44,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .stat strong{font-size:22px;color:var(--gold2);display:block}
 .stat span{font-size:11px;color:var(--muted)}
 .rowline{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;flex-wrap:wrap;padding:13px 0;
-  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  flex-wrap:wrap;padding:13px 0;border-bottom:1px solid var(--border)
 }
 .rowline:last-child{border:0}
 .small{font-size:11px;color:var(--muted)}
@@ -74,22 +56,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #message.ok{display:block;background:#153b2d;color:#9af0c9}
 #message.err{display:block;background:#512326;color:#ffb9b9}
 .urlbox{
-  background:#0b0d12;border:1px dashed var(--gold);
-  padding:10px;border-radius:8px;word-break:break-all;
-  font-size:12px;color:var(--gold2);margin:8px 0;
+  background:#0b0d12;border:1px dashed var(--gold);padding:10px;
+  border-radius:8px;word-break:break-all;font-size:12px;color:var(--gold2);margin:8px 0
 }
 .actions{display:flex;gap:7px;flex-wrap:wrap}
-.seatitem{
-  background:#20232b;border:1px solid var(--border);
-  padding:12px;border-radius:10px;margin:8px 0;
-}
+.seatitem{background:#20232b;border:1px solid var(--border);padding:12px;border-radius:10px;margin:8px 0}
 .seatitem strong{color:var(--gold2)}
 #loginBox{max-width:420px;margin:50px auto}
 footer{text-align:center;color:#666;font-size:11px;padding:25px}
 @media(max-width:600px){
- .grid,.stats{grid-template-columns:1fr}
- .container{padding:12px}
- .card{padding:14px}
+  .grid,.stats{grid-template-columns:1fr}
+  .container{padding:12px}
+  .card{padding:14px}
 }
 </style>
 </head>
@@ -105,10 +83,8 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
 </header>
 
 <div class="container">
-
   <div id="message"></div>
 
-  <!-- LOGIN -->
   <section id="loginBox" class="card">
     <h2>Admin Login</h2>
     <p>Super Admin account ಮೂಲಕ Login ಮಾಡಿ.</p>
@@ -119,7 +95,6 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
     <button class="primary" style="width:100%" onclick="login()">LOGIN</button>
   </section>
 
-  <!-- ADMIN APP -->
   <main id="app" class="hidden">
 
     <div class="stats">
@@ -128,10 +103,8 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
       <div class="stat"><strong id="totalSeats">0</strong><span>Registered Seats</span></div>
     </div>
 
-    <!-- ADD THEATRE -->
     <section class="card" style="margin-top:16px">
       <h2 id="theatreFormTitle">Add New Theatre</h2>
-
       <input type="hidden" id="editTheatreId">
 
       <div class="grid">
@@ -159,13 +132,11 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
       </div>
     </section>
 
-    <!-- THEATRE LIST -->
     <section class="card">
       <h2>Registered Theatres</h2>
       <div id="theatreList"><p>Loading theatres...</p></div>
     </section>
 
-    <!-- SCREEN & SEAT MANAGEMENT -->
     <section id="management" class="card hidden">
       <h2>Screen & Seat Management</h2>
       <p id="selectedTheatreText"></p>
@@ -181,7 +152,8 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
         </div>
       </div>
 
-      <div class="divider"></div>
+      <div style="border-top:1px solid var(--border);margin:20px 0"></div>
+
       <h3>Select Screen</h3>
       <select id="screenSelect" onchange="loadSeats()">
         <option value="">Select Screen</option>
@@ -197,8 +169,8 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
             <input id="rowName" placeholder="Example: B">
           </div>
           <div>
-            <label>Number of Seats in this Row</label>
-            <input id="seatCount" type="number" min="1" max="400" placeholder="Example: 10">
+            <label>Number of Seats in this Row (Max 240)</label>
+            <input id="seatCount" type="number" min="1" max="240" placeholder="Example: 10">
           </div>
         </div>
 
@@ -226,13 +198,11 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
         <div id="seatList"><p>Select a screen to see seats.</p></div>
       </div>
     </section>
-
   </main>
 </div>
 
 <footer>GOLDEN SCREEN • SUPER ADMIN</footer>
 
-<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -248,12 +218,16 @@ const firebaseConfig = {
   appId: "1:968177098208:web:3a912b2768600b5d219f85"
 };
 
-firebase.initializeApp(firebaseConfig);
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 const db = firebase.firestore();
 
 const ADMIN_UID = "CZWt9YYU84Q1upwxkDwIvQHQoR92";
+
+/* IMPORTANT: CUSTOMER WEBSITE URL */
+const CUSTOMER_BASE_URL =
+  "https://trustedbundleseller-cmyk.github.io/GOLDEN-SCREEN/index.html";
 
 let currentUser = null;
 let theatreCache = [];
@@ -264,17 +238,17 @@ let theatreUnsubscribe = null;
 let screenUnsubscribe = null;
 let seatUnsubscribe = null;
 
-function showMessage(message, type="ok") {
+function showMessage(message,type="ok") {
   const el = document.getElementById("message");
   el.textContent = message;
   el.className = type;
   el.style.display = "block";
   window.scrollTo({top:0,behavior:"smooth"});
-  setTimeout(() => { el.style.display="none"; }, 5000);
+  setTimeout(() => {el.style.display="none";},5000);
 }
 
 function safeText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
+  return String(value ?? "").replace(/[&<>"']/g,c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
 }
@@ -285,7 +259,7 @@ async function login() {
   const password = document.getElementById("password").value;
 
   if (!email || !password) {
-    showMessage("Email ಮತ್ತು Password ನಮೂದಿಸಿ.", "err");
+    showMessage("Email ಮತ್ತು Password ನಮೂದಿಸಿ.","err");
     return;
   }
 
@@ -321,12 +295,10 @@ function startTheatreListener() {
   if (theatreUnsubscribe) theatreUnsubscribe();
 
   theatreUnsubscribe = db.collection("theatres").onSnapshot(snapshot => {
-    theatreCache = snapshot.docs.map(doc => ({
-      id:doc.id, ...doc.data()
-    }));
+    theatreCache = snapshot.docs.map(doc => ({id:doc.id,...doc.data()}));
     renderTheatres();
     updateStats();
-  }, error => showMessage(error.message,"err"));
+  },error => showMessage(error.message,"err"));
 }
 
 function updateStats() {
@@ -371,7 +343,7 @@ async function saveTheatre() {
   const address = document.getElementById("theatreAddress").value.trim();
 
   if (!name || !city) {
-    showMessage("Theatre Name ಮತ್ತು City ಕಡ್ಡಾಯ.", "err");
+    showMessage("Theatre Name ಮತ್ತು City ಕಡ್ಡಾಯ.","err");
     return;
   }
 
@@ -385,11 +357,8 @@ async function saveTheatre() {
       showMessage("Theatre details updated.");
     } else {
       const ref = await db.collection("theatres").add({
-        name,city,phone,address,
-        active:true,
-        seatCount:0,
-        createdAt:now,
-        updatedAt:now
+        name,city,phone,address,active:true,seatCount:0,
+        createdAt:now,updatedAt:now
       });
       showMessage("Theatre added successfully. ID: " + ref.id);
     }
@@ -435,12 +404,11 @@ async function deleteTheatre(id) {
   const t = theatreCache.find(x => x.id === id);
   if (!t) return;
 
-  const confirmDelete = confirm(
-    "ಈ Theatre ಅನ್ನು Delete ಮಾಡಬೇಕೇ?\n" +
-    "Theatre document ಮಾತ್ರ delete ಆಗುತ್ತದೆ. ಅದರ Screens, Seats ಮತ್ತು Token ದಾಖಲೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ delete ಆಗುವುದಿಲ್ಲ.\n\n" +
+  if (!confirm(
+    "ಈ Theatre document ಅನ್ನು Delete ಮಾಡಬೇಕೇ?\n" +
+    "Screens, Seats ಮತ್ತು Token ದಾಖಲೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ delete ಆಗುವುದಿಲ್ಲ.\n\n" +
     "ಮೊದಲು Deactivate ಮಾಡುವುದು ಉತ್ತಮ."
-  );
-  if (!confirmDelete) return;
+  )) return;
 
   try {
     await db.collection("theatres").doc(id).delete();
@@ -462,12 +430,12 @@ async function selectTheatre(id) {
   document.getElementById("management").classList.remove("hidden");
   document.getElementById("selectedTheatreText").textContent =
     "Selected Theatre: " + selectedTheatreName;
-
   document.getElementById("screenSelect").innerHTML =
     '<option value="">Loading screens...</option>';
   document.getElementById("seatTools").classList.add("hidden");
 
   if (screenUnsubscribe) screenUnsubscribe();
+  if (seatUnsubscribe) seatUnsubscribe();
 
   screenUnsubscribe = db.collection("theatres").doc(id)
     .collection("screens").onSnapshot(snapshot => {
@@ -505,40 +473,42 @@ async function addScreen() {
   }
 
   try {
-    const ref = await db.collection("theatres").doc(selectedTheatreId)
+    await db.collection("theatres").doc(selectedTheatreId)
       .collection("screens").add({
-        name,
-        active:true,
+        name,active:true,
         createdAt:firebase.firestore.FieldValue.serverTimestamp()
       });
 
     document.getElementById("screenName").value = "";
     showMessage("Screen added: " + name);
-    document.getElementById("screenSelect").value = ref.id;
-    document.getElementById("seatTools").classList.remove("hidden");
-    loadSeats();
   } catch(error) {
     showMessage(error.message,"err");
   }
 }
 
-/* TOKEN + URL */
+/* TOKEN + CUSTOMER URL */
 function makeToken() {
   const bytes = new Uint8Array(24);
   crypto.getRandomValues(bytes);
-  return Array.from(bytes).map(b => b.toString(16).padStart(2,"0")).join("");
+  return Array.from(bytes)
+    .map(b => b.toString(16).padStart(2,"0")).join("");
 }
 
+/* FIXED: ALWAYS OPEN CUSTOMER index.html */
 function getMenuUrl(token) {
-  const path = location.pathname.replace(/admin\.html?$/i,"menu.html");
-  return location.origin + path + "?q=" + encodeURIComponent(token);
+  return CUSTOMER_BASE_URL + "?q=" + encodeURIComponent(token);
 }
 
 function getSelectedScreen() {
   return document.getElementById("screenSelect").value;
 }
 
-/* CREATE A ROW OF SEATS */
+function getSelectedScreenName() {
+  const select = document.getElementById("screenSelect");
+  return select.selectedOptions[0]?.textContent || "";
+}
+
+/* CREATE ROW SEATS */
 async function generateRowSeats() {
   const screenId = getSelectedScreen();
   const row = document.getElementById("rowName").value.trim().toUpperCase();
@@ -548,24 +518,24 @@ async function generateRowSeats() {
     showMessage("Theatre ಮತ್ತು Screen ಆಯ್ಕೆ ಮಾಡಿ.","err");
     return;
   }
-  if (!row || !Number.isInteger(count) || count < 1 || count > 400) {
-    showMessage("ಸರಿಯಾದ Row Name ಮತ್ತು Seat Count ನಮೂದಿಸಿ. ಗರಿಷ್ಠ 400.","err");
+
+  if (!row || !Number.isInteger(count) || count < 1 || count > 240) {
+    showMessage("ಸರಿಯಾದ Row Name ಮತ್ತು Seat Count ನಮೂದಿಸಿ. ಗರಿಷ್ಠ 240.","err");
     return;
   }
 
-  const screenName = document.getElementById("screenSelect")
-    .selectedOptions[0].textContent;
-
+  const screenName = getSelectedScreenName();
   const seatsRef = db.collection("theatres").doc(selectedTheatreId)
     .collection("screens").doc(screenId).collection("seats");
 
-  const existing = await seatsRef.where("row","==",row).get();
-  if (!existing.empty) {
-    showMessage("ಈ Row ಈಗಾಗಲೇ ಇದೆ. Duplicate seats ಸೃಷ್ಟಿಯಾಗುವುದನ್ನು ತಡೆಯಲಾಗಿದೆ.","err");
-    return;
-  }
-
   try {
+    const existing = await seatsRef.where("row","==",row).get();
+
+    if (!existing.empty) {
+      showMessage("ಈ Row ಈಗಾಗಲೇ ಇದೆ. Duplicate seats ಸೃಷ್ಟಿಯಾಗುವುದನ್ನು ತಡೆಯಲಾಗಿದೆ.","err");
+      return;
+    }
+
     const batch = db.batch();
     const createdSeats = [];
 
@@ -577,24 +547,28 @@ async function generateRowSeats() {
       const seatData = {
         theatreId:selectedTheatreId,
         theatreName:selectedTheatreName,
-        screenId,
-        screenName,
-        row,
+        screenId:screenId,
+        screenName:screenName,
+        row:row,
         seatNumber:n,
-        seatLabel:row + n,
-        token,
+        seatLabel:row+n,
+        token:token,
         active:true,
         createdAt:firebase.firestore.FieldValue.serverTimestamp()
       };
 
       batch.set(seatRef,seatData);
+
+      /* FIXED: Token now also stores theatre and screen names */
       batch.set(tokenRef,{
         theatreId:selectedTheatreId,
-        screenId,
+        theatreName:selectedTheatreName,
+        screenId:screenId,
+        screenName:screenName,
         seatId:seatRef.id,
-        row,
+        row:row,
         seatNumber:n,
-        seatLabel:row + n,
+        seatLabel:row+n,
         active:true,
         createdAt:firebase.firestore.FieldValue.serverTimestamp()
       });
@@ -611,14 +585,15 @@ async function generateRowSeats() {
     document.getElementById("rowName").value = "";
     document.getElementById("seatCount").value = "";
 
-    showMessage("Created " + count + " seats: " + createdSeats[0] +
-      " to " + createdSeats[createdSeats.length-1]);
+    showMessage("Created " + count + " seats: " +
+      createdSeats[0] + " to " + createdSeats[createdSeats.length-1]);
+
   } catch(error) {
     showMessage(error.message,"err");
   }
 }
 
-/* CREATE ONE SEAT */
+/* CREATE SINGLE SEAT */
 async function createSingleSeat() {
   const screenId = getSelectedScreen();
   const row = document.getElementById("singleRow").value.trim().toUpperCase();
@@ -633,19 +608,17 @@ async function createSingleSeat() {
   const seatsRef = db.collection("theatres").doc(selectedTheatreId)
     .collection("screens").doc(screenId).collection("seats");
 
-  const duplicate = await seatsRef
-    .where("row","==",row)
-    .where("seatNumber","==",seatNumber).get();
-
-  if (!duplicate.empty) {
-    showMessage("ಈ Seat ಈಗಾಗಲೇ ಇದೆ.","err");
-    return;
-  }
-
-  const screenName = document.getElementById("screenSelect")
-    .selectedOptions[0].textContent;
-
   try {
+    const duplicate = await seatsRef
+      .where("row","==",row)
+      .where("seatNumber","==",seatNumber).get();
+
+    if (!duplicate.empty) {
+      showMessage("ಈ Seat ಈಗಾಗಲೇ ಇದೆ.","err");
+      return;
+    }
+
+    const screenName = getSelectedScreenName();
     const seatRef = seatsRef.doc();
     const token = makeToken();
     const batch = db.batch();
@@ -653,22 +626,25 @@ async function createSingleSeat() {
     batch.set(seatRef,{
       theatreId:selectedTheatreId,
       theatreName:selectedTheatreName,
-      screenId,
-      screenName,
-      row,
-      seatNumber,
+      screenId:screenId,
+      screenName:screenName,
+      row:row,
+      seatNumber:seatNumber,
       seatLabel:row+seatNumber,
-      token,
+      token:token,
       active:true,
       createdAt:firebase.firestore.FieldValue.serverTimestamp()
     });
 
+    /* FIXED: Include theatreName and screenName */
     batch.set(db.collection("food_qr_tokens").doc(token),{
       theatreId:selectedTheatreId,
-      screenId,
+      theatreName:selectedTheatreName,
+      screenId:screenId,
+      screenName:screenName,
       seatId:seatRef.id,
-      row,
-      seatNumber,
+      row:row,
+      seatNumber:seatNumber,
       seatLabel:row+seatNumber,
       active:true,
       createdAt:firebase.firestore.FieldValue.serverTimestamp()
@@ -682,7 +658,9 @@ async function createSingleSeat() {
 
     document.getElementById("singleRow").value = "";
     document.getElementById("singleSeat").value = "";
+
     showMessage("Seat " + row + seatNumber + " URL created.");
+
   } catch(error) {
     showMessage(error.message,"err");
   }
@@ -691,8 +669,10 @@ async function createSingleSeat() {
 /* DISPLAY SEATS */
 function loadSeats() {
   const screenId = getSelectedScreen();
+
   if (!screenId || !selectedTheatreId) {
     document.getElementById("seatTools").classList.add("hidden");
+    if (seatUnsubscribe) seatUnsubscribe();
     return;
   }
 
@@ -704,11 +684,13 @@ function loadSeats() {
     .collection("screens").doc(screenId).collection("seats")
     .onSnapshot(snapshot => {
       seatCache = snapshot.docs.map(d => ({id:d.id,...d.data()}));
+
       seatCache.sort((a,b) =>
         String(a.row).localeCompare(String(b.row)) ||
         Number(a.seatNumber)-Number(b.seatNumber)
       );
-      renderSeats(seatCache);
+
+      filterSeats();
     },error => showMessage(error.message,"err"));
 }
 
@@ -716,12 +698,13 @@ function renderSeats(seats) {
   const box = document.getElementById("seatList");
 
   if (!seats.length) {
-    box.innerHTML = "<p>No seats created for this screen.</p>";
+    box.innerHTML = "<p>No matching seats found.</p>";
     return;
   }
 
   box.innerHTML = seats.map(s => {
     const url = getMenuUrl(s.token);
+
     return `
       <div class="seatitem">
         <div class="rowline">
@@ -729,12 +712,17 @@ function renderSeats(seats) {
             <strong>Row ${safeText(s.row)} • Seat ${safeText(s.seatNumber)}</strong>
             <div class="small">${safeText(s.screenName || "")}</div>
           </div>
-          <span class="tag ${s.active ? "" : "off"}">${s.active ? "ACTIVE" : "INACTIVE"}</span>
+          <span class="tag ${s.active ? "" : "off"}">
+            ${s.active ? "ACTIVE" : "INACTIVE"}
+          </span>
         </div>
+
         <div class="urlbox">${safeText(url)}</div>
+
         <div class="actions">
           <button class="primary" onclick="copyUrl('${s.token}')">COPY URL</button>
-          <button class="secondary" onclick="toggleSeat('${s.id}','${s.token}',${!s.active})">
+          <button class="secondary"
+            onclick="toggleSeat('${s.id}','${s.token}',${!s.active})">
             ${s.active ? "DEACTIVATE" : "ACTIVATE"}
           </button>
         </div>
@@ -745,38 +733,48 @@ function renderSeats(seats) {
 
 function filterSeats() {
   const q = document.getElementById("seatSearch").value.trim().toUpperCase();
+
   const filtered = seatCache.filter(s =>
     String(s.row).toUpperCase().includes(q) ||
     String(s.seatNumber).includes(q) ||
     String(s.seatLabel).toUpperCase().includes(q)
   );
+
   renderSeats(filtered);
 }
 
+/* COPY URL */
 async function copyUrl(token) {
   const url = getMenuUrl(token);
+
   try {
     await navigator.clipboard.writeText(url);
-    showMessage("Menu URL copied. ಈಗ external QR Generator ನಲ್ಲಿ paste ಮಾಡಿ.");
+    showMessage("Customer URL copied. External QR Generator ನಲ್ಲಿ paste ಮಾಡಿ.");
   } catch(error) {
     prompt("Copy this URL:",url);
   }
 }
 
+/* ACTIVATE / DEACTIVATE SEAT */
 async function toggleSeat(seatId,token,active) {
   const screenId = getSelectedScreen();
 
   try {
     const batch = db.batch();
+
     const seatRef = db.collection("theatres").doc(selectedTheatreId)
-      .collection("screens").doc(screenId).collection("seats").doc(seatId);
+      .collection("screens").doc(screenId)
+      .collection("seats").doc(seatId);
+
     const tokenRef = db.collection("food_qr_tokens").doc(token);
 
     batch.update(seatRef,{active});
     batch.update(tokenRef,{active});
+
     await batch.commit();
 
     showMessage(active ? "Seat activated." : "Seat deactivated.");
+
   } catch(error) {
     showMessage(error.message,"err");
   }
