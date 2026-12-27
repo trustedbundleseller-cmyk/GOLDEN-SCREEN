@@ -5,260 +5,191 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090a0d">
-<title>GOLDEN SCREEN - Seat QR Admin</title>
+<title>GOLDEN SCREEN | Seat QR Admin</title>
 
 <style>
-:root{
+:root {
   --bg:#090a0d;
   --panel:#14161b;
   --gold:#d9b968;
   --gold2:#f5dfa0;
   --text:#f5f5f5;
-  --muted:#a4a4a4;
-  --border:#34312a;
-  --green:#2ecc71;
+  --muted:#9b9da5;
+  --border:#30323a;
+  --green:#45c58a;
   --red:#ff6262;
 }
-*{box-sizing:border-box}
-body{
+* {box-sizing:border-box}
+body {
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
 }
-header{
-  padding:20px 15px;
-  text-align:center;
-  background:#101115;
+header {
+  padding:20px;
   border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
 }
-.logo{
-  color:var(--gold);
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-.subtitle{
-  color:#aaa;
-  font-size:11px;
-  letter-spacing:3px;
-  margin-top:5px;
-}
-.container{
-  width:min(1100px,94%);
-  margin:20px auto 50px;
-}
-.card{
+.brand {font-size:21px;font-weight:800;letter-spacing:1px}
+.brand span {color:var(--gold)}
+header small {color:var(--muted)}
+main {max-width:1100px;margin:auto;padding:18px}
+.panel {
   background:var(--panel);
   border:1px solid var(--border);
   border-radius:15px;
   padding:18px;
   margin-bottom:18px;
 }
-h2{
-  color:var(--gold2);
-  font-size:18px;
-  margin:0 0 15px;
-}
-h3{
-  color:var(--gold);
-  font-size:15px;
-}
-label{
+h2 {font-size:18px;margin:0 0 16px;color:var(--gold2)}
+h3 {font-size:15px;color:var(--gold2)}
+label {
   display:block;
-  color:#ccc;
   font-size:13px;
-  margin:13px 0 6px;
+  color:#c9c9ce;
+  margin:12px 0 6px;
 }
-input,select{
+input,select {
   width:100%;
-  padding:13px;
+  padding:12px;
   border-radius:9px;
-  border:1px solid #444;
-  background:#090a0d;
+  border:1px solid var(--border);
+  background:#090b10;
   color:white;
   outline:none;
   font-size:14px;
 }
-input:focus,select:focus{
-  border-color:var(--gold);
-}
-button{
-  border:0;
-  border-radius:9px;
-  padding:13px 17px;
-  font-weight:bold;
-  cursor:pointer;
-  font-size:14px;
-}
-.btn-gold{
-  background:linear-gradient(135deg,var(--gold),var(--gold2));
-  color:#17130a;
-}
-.btn-dark{
-  background:#292a2e;
-  color:white;
-  border:1px solid #555;
-}
-.btn-green{
-  background:#1c8c52;
-  color:white;
-}
-.btn-red{
-  background:#8e2929;
-  color:white;
-}
-button:disabled{
-  opacity:.5;
-  cursor:not-allowed;
-}
-.full{width:100%;margin-top:15px}
-.grid{
+input:focus,select:focus {border-color:var(--gold)}
+.grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
 }
-.mode-button{
-  background:#24252a;
-  color:#ddd;
-  border:1px solid #555;
-}
-.mode-button.active{
-  background:var(--gold);
-  color:#111;
-  border-color:var(--gold);
-}
-.mode-content{display:none}
-.mode-content.active{display:block}
-.help{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-  margin-top:8px;
-}
-.status{
-  padding:12px;
-  background:#202126;
-  border:1px solid #444;
+button {
+  border:0;
   border-radius:9px;
-  color:#ddd;
-  font-size:13px;
-  margin-top:12px;
-  white-space:pre-wrap;
+  padding:12px 16px;
+  font-weight:700;
+  cursor:pointer;
+  background:var(--gold);
+  color:#17130a;
 }
-.status.success{border-color:#287d4c;color:#8ff0b3}
-.status.error{border-color:#9b3333;color:#ff9b9b}
-.hidden{display:none!important}
-.top-actions{
+button.secondary {
+  background:#292c34;
+  color:white;
+  border:1px solid #41434b;
+}
+button.danger {background:#642c31;color:white}
+button:disabled {opacity:.5;cursor:not-allowed}
+.actions {
   display:flex;
   flex-wrap:wrap;
-  gap:9px;
-  margin-top:15px;
+  gap:10px;
+  margin-top:16px;
 }
-.top-actions button{flex:1;min-width:130px}
-#qrGrid{
+.tabs {display:flex;gap:8px;margin-bottom:15px}
+.tabs button {flex:1}
+.tabs button.active {background:var(--gold2)}
+.hidden {display:none!important}
+.status {
+  margin-top:12px;
+  font-size:13px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.status.good {color:var(--green)}
+.status.error {color:var(--red)}
+#qrGrid {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-  margin-top:15px;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:14px;
 }
-.qr-card{
+.qr-card {
   background:white;
   color:#111;
-  padding:12px;
-  border-radius:8px;
+  border-radius:12px;
+  padding:14px;
   text-align:center;
   break-inside:avoid;
   page-break-inside:avoid;
-  border:1px solid #ddd;
 }
-.qr-card .brand{
-  color:#8b6a20;
-  font-weight:900;
-  font-size:12px;
-  letter-spacing:1px;
-}
-.qr-card .seat-name{
-  font-size:18px;
-  font-weight:900;
-  margin:7px 0;
-}
-.qr-card .details{
-  font-size:10px;
-  line-height:1.5;
-  color:#444;
-}
-.qr-image{
-  width:145px;
-  height:145px;
-  margin:8px auto;
+.qr-card h3 {color:#111;margin:4px 0 8px}
+.qr-card .seat-info {font-size:12px;line-height:1.5}
+.qr-holder {
   display:flex;
-  align-items:center;
   justify-content:center;
+  align-items:center;
+  background:#fff;
+  padding:14px;
+  margin:8px auto;
+  width:max-content;
+  max-width:100%;
 }
-.qr-image img,.qr-image canvas{
-  width:145px!important;
-  height:145px!important;
+.qr-holder canvas,.qr-holder img {
+  display:block;
+  width:200px!important;
+  height:200px!important;
+  max-width:100%;
 }
-.qr-card .scan{
+.qr-url {
   font-size:9px;
-  color:#777;
-  margin-top:5px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+  word-break:break-all;
+  color:#222;
+  margin-top:8px;
+  border-top:1px solid #ddd;
+  padding-top:7px;
 }
-#loginPanel{
-  max-width:430px;
-  margin:35px auto;
-}
-#adminPanel{display:none}
-.small{
+.scan-label {
   font-size:11px;
-  color:#aaa;
+  font-weight:800;
+  letter-spacing:1px;
+  margin-top:7px;
 }
-#progressBar{
-  height:7px;
-  background:#333;
-  border-radius:10px;
-  overflow:hidden;
-  margin-top:10px;
+#loginBox {max-width:420px;margin:45px auto}
+footer {text-align:center;color:#777;padding:25px;font-size:12px}
+@media(max-width:600px) {
+  .grid {grid-template-columns:1fr}
+  main {padding:12px}
+  .panel {padding:14px}
+  header {padding:15px}
 }
-#progressFill{
-  width:0;
-  height:100%;
-  background:var(--gold);
-}
-@media(max-width:650px){
-  .grid{grid-template-columns:1fr}
-  #qrGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .qr-card{padding:8px}
-  .qr-image,.qr-image img,.qr-image canvas{
-    width:115px!important;
-    height:115px!important;
+@media print {
+  body {background:white!important}
+  body * {visibility:hidden!important}
+  #printArea,#printArea * {visibility:visible!important}
+  #printArea {
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    background:white;
+    padding:8px;
   }
-}
-@media print{
-  @page{size:A4;margin:8mm}
-  body{background:white!important;color:black!important}
-  header,.no-print,#loginPanel{display:none!important}
-  .container{width:100%;margin:0}
-  #adminPanel{display:block!important}
-  #adminPanel > .card:not(#printArea){display:none!important}
-  #printArea{
-    display:block!important;
-    background:white!important;
-    border:0!important;
-    padding:0!important;
-    margin:0!important;
-  }
-  #qrGrid{
+  #qrGrid {
     display:grid!important;
     grid-template-columns:repeat(3,1fr)!important;
     gap:8px!important;
   }
-  .qr-card{
-    border:1px solid #bbb!important;
-    color:#111!important;
-    min-height:230px;
+  .qr-card {
+    border:1px solid #bbb;
+    border-radius:4px;
+    padding:8px;
+    margin:0;
   }
+  .qr-holder {padding:8px}
+  .qr-holder canvas,.qr-holder img {
+    width:145px!important;
+    height:145px!important;
+  }
+  .qr-url {font-size:7px}
+  @page {size:A4;margin:8mm}
 }
 </style>
 </head>
@@ -266,179 +197,125 @@ button:disabled{
 <body>
 
 <header>
-  <div class="logo">GOLDEN SCREEN</div>
-  <div class="subtitle">SEAT QR ADMIN PANEL</div>
+  <div>
+    <div class="brand">GOLDEN <span>SCREEN</span></div>
+    <small>SEAT QR MANAGEMENT</small>
+  </div>
+  <button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button>
 </header>
 
-<div class="container">
+<div id="loginBox" class="panel">
+  <h2>Admin Login</h2>
+  <label>Email</label>
+  <input id="email" type="email" placeholder="Admin email">
+  <label>Password</label>
+  <input id="password" type="password" placeholder="Password">
+  <div class="actions">
+    <button id="loginBtn" onclick="login()">Login</button>
+  </div>
+  <div id="loginStatus" class="status"></div>
+</div>
 
-  <!-- LOGIN -->
-  <section class="card" id="loginPanel">
-    <h2>Admin Login</h2>
+<main id="adminApp" class="hidden">
 
-    <label>Email Address</label>
-    <input type="email" id="email" placeholder="Admin email">
-
-    <label>Password</label>
-    <input type="password" id="password" placeholder="Admin password">
-
-    <button class="btn-gold full" id="loginBtn" onclick="loginAdmin()">
-      LOGIN
-    </button>
-
-    <div id="loginStatus" class="status">
-      Login using your Firebase admin account.
+  <section class="panel">
+    <h2>QR Website Settings</h2>
+    <label>Customer Food Website URL</label>
+    <input id="foodUrl"
+      type="url"
+      value="https://trustedbundleseller-cmyk.github.io/GOLDEN-SCREEN/"
+      placeholder="https://yourwebsite.com/food.html">
+    <div class="status">
+      QR URL automatically becomes:
+      <br>YOUR-WEBSITE-URL/?q=UNIQUE-TOKEN
     </div>
   </section>
 
-  <!-- ADMIN -->
-  <main id="adminPanel">
+  <section class="panel">
+    <h2>Generate Seat QR</h2>
 
-    <section class="card no-print">
-      <h2>Admin Account</h2>
-      <div class="small" id="adminEmail"></div>
-      <div class="small" id="adminUid"></div>
-      <button class="btn-dark full" onclick="logoutAdmin()">LOGOUT</button>
-    </section>
+    <div class="tabs">
+      <button id="singleTab" class="active" onclick="showMode('single')">Single QR</button>
+      <button id="bulkTab" class="secondary" onclick="showMode('bulk')">Bulk QR</button>
+    </div>
 
-    <section class="card no-print">
-      <h2>1. Theatre Details</h2>
+    <label>Theatre Name</label>
+    <input id="theatreName" placeholder="Example: Golden Screen Cinema">
 
-      <label>Theatre Name</label>
-      <input id="theatreName" value="Golden Cinemas"
-        placeholder="Example: Golden Cinemas">
+    <label>Screen Name / Number</label>
+    <input id="screenName" placeholder="Example: Screen 1">
 
-      <label>Customer Food Website URL</label>
-      <input id="foodUrl"
-        value="https://trustedbundleseller-cmyk.github.io/GOLDEN-SCREEN/"
-        placeholder="https://yourwebsite.com/food/">
-
-      <div class="help">
-        QR scan ಮಾಡಿದಾಗ customer food ordering page open ಆಗಬೇಕು.
-        ಈ URL ನಿಮ್ಮ customer food page URL ಆಗಿರಬೇಕು.
-        Admin page URL ಹಾಕಬೇಡಿ.
-      </div>
-
-      <label>Screen Name</label>
-      <input id="screenName" value="Screen 2"
-        placeholder="Example: Screen 2">
-    </section>
-
-    <section class="card no-print">
-      <h2>2. QR Generation Type</h2>
-
+    <div id="singleMode">
       <div class="grid">
-        <button class="mode-button active" id="singleTab"
-          onclick="setMode('single')">
-          SINGLE QR
-        </button>
-
-        <button class="mode-button" id="bulkTab"
-          onclick="setMode('bulk')">
-          BULK QR
-        </button>
-      </div>
-
-      <!-- SINGLE -->
-      <div id="singleMode" class="mode-content active">
-        <h3>Generate One Seat QR</h3>
-
-        <label>Row</label>
-        <input id="singleRow" value="F"
-          placeholder="Example: F">
-
-        <label>Seat Number</label>
-        <input id="singleSeat" type="number" min="1"
-          value="8" placeholder="Example: 8">
-
-        <div class="help">
-          Example: Row F + Seat 8 = F08.
-          ಒಂದೇ ಸೀಟ್‌ಗೆ ಒಂದೇ QR generate ಆಗುತ್ತದೆ.
+        <div>
+          <label>Row</label>
+          <input id="singleRow" placeholder="Example: A">
         </div>
-
-        <button class="btn-gold full" onclick="generateSingle()">
-          GENERATE SINGLE QR
-        </button>
-      </div>
-
-      <!-- BULK -->
-      <div id="bulkMode" class="mode-content">
-        <h3>Generate Multiple Seat QR Codes</h3>
-
-        <label>Starting Row</label>
-        <input id="startRow" value="F"
-          placeholder="Example: F">
-
-        <label>Ending Row</label>
-        <input id="endRow" value="J"
-          placeholder="Example: J">
-
-        <label>Seats Per Row</label>
-        <input id="seatsPerRow" type="number"
-          min="1" max="300" value="20">
-
-        <label>Starting Seat Number</label>
-        <input id="firstSeat" type="number"
-          min="1" value="1">
-
-        <label>Seat Number Format</label>
-        <select id="seatFormat">
-          <option value="2">01, 02, 03...</option>
-          <option value="1">1, 2, 3...</option>
-        </select>
-
-        <div class="help">
-          Example: F to J, 20 seats per row.
-          ಒಟ್ಟು 100 QR codes generate ಆಗುತ್ತವೆ.
-          A-Z ಮತ್ತು AA, AB ಮುಂತಾದ Row names ಕೂಡ ಬಳಸಬಹುದು.
+        <div>
+          <label>Seat Number</label>
+          <input id="singleSeat" type="number" min="1" placeholder="Example: 1">
         </div>
-
-        <button class="btn-gold full" onclick="generateBulk()">
-          GENERATE BULK QR
-        </button>
       </div>
-
-      <div id="mainStatus" class="status">
-        Enter theatre and seat details to generate QR.
+      <div class="actions">
+        <button id="singleGenerateBtn" onclick="generateSingle()">Generate Single QR</button>
       </div>
+    </div>
 
-      <div id="progressBar" class="hidden">
-        <div id="progressFill"></div>
-      </div>
-    </section>
-
-    <!-- PREVIEW -->
-    <section class="card" id="printArea">
-      <div class="no-print">
-        <h2>3. QR Code Preview</h2>
-        <div id="previewCount" class="help">No QR generated yet.</div>
-
-        <div class="top-actions">
-          <button class="btn-green" onclick="saveToFirebase()">
-            SAVE TO FIREBASE
-          </button>
-
-          <button class="btn-gold" onclick="downloadPDF()">
-            DOWNLOAD PDF
-          </button>
-
-          <button class="btn-dark" onclick="printQR()">
-            PRINT QR
-          </button>
+    <div id="bulkMode" class="hidden">
+      <div class="grid">
+        <div>
+          <label>Starting Row</label>
+          <input id="startRow" placeholder="A">
         </div>
-
-        <div id="saveStatus" class="status">
-          Generate QR codes first.
+        <div>
+          <label>Ending Row</label>
+          <input id="endRow" placeholder="J">
+        </div>
+        <div>
+          <label>Seats Per Row</label>
+          <input id="seatsPerRow" type="number" min="1" max="300" placeholder="10">
+        </div>
+        <div>
+          <label>Starting Seat Number</label>
+          <input id="firstSeat" type="number" min="0" value="1">
         </div>
       </div>
 
-      <div id="qrGrid"></div>
-    </section>
+      <label>Seat Number Format</label>
+      <select id="seatFormat">
+        <option value="plain">1, 2, 3, 4</option>
+        <option value="zero">01, 02, 03, 04</option>
+      </select>
 
-  </main>
-</div>
+      <div class="actions">
+        <button id="bulkGenerateBtn" onclick="generateBulk()">Generate Bulk QR</button>
+      </div>
+    </div>
 
-<!-- LIBRARIES -->
+    <div id="generateStatus" class="status"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Generated QR Codes</h2>
+    <div id="summary" class="status">No QR generated yet.</div>
+    <div class="actions">
+      <button id="saveBtn" onclick="saveToFirebase()" disabled>Save to Firebase</button>
+      <button class="secondary" onclick="downloadPDF()">Download PDF</button>
+      <button class="secondary" onclick="printQR()">Print QR</button>
+      <button class="secondary" onclick="copyAllLinks()">Copy All URLs</button>
+    </div>
+    <div id="saveStatus" class="status"></div>
+  </section>
+
+  <section class="panel" id="printArea">
+    <h2>QR Preview</h2>
+    <div id="qrGrid"></div>
+  </section>
+
+</main>
+
+<footer>GOLDEN SCREEN · ADMIN PANEL</footer>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -446,10 +323,7 @@ button:disabled{
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script>
-/* =========================================
-   FIREBASE CONFIGURATION
-========================================= */
-
+/* FIREBASE CONFIG */
 const firebaseConfig = {
   apiKey: "AIzaSyDUeq2m1tH5KfLPwcFYiKxEtPxaGl2IclY",
   authDomain: "golden-screen-62021.firebaseapp.com",
@@ -459,773 +333,634 @@ const firebaseConfig = {
   appId: "1:968177098208:web:3a912b2768600b5d219f85"
 };
 
-firebase.initializeApp(firebaseConfig);
+/* ONLY THIS UID CAN USE THE ADMIN PANEL */
+const ADMIN_UID = "CZWt9YYU84Q1upwxkDwIvQHQoR92";
 
+firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-const ADMIN_UID = "CZWt9YYU84Q1upwxkDwIvQHQoR92";
-
-/*
-  Current QR records are held here.
-  Each item:
-  {
-    theatreName, screenName, row, seat,
-    seatLabel, docId, token, url, qrData,
-    existing
-  }
-*/
-
 let generatedSeats = [];
 let currentMode = "single";
-let isAdmin = false;
 
-
-/* =========================================
-   COMMON HELPERS
-========================================= */
-
-function el(id){
+/* BASIC HELPERS */
+function el(id) {
   return document.getElementById(id);
 }
 
-function showStatus(id,message,type=""){
-  const box = el(id);
-  box.textContent = message;
-  box.className = "status " + type;
+function setStatus(id, message, type="") {
+  const node = el(id);
+  node.textContent = message;
+  node.className = "status " + type;
 }
 
-function setProgress(value){
-  el("progressBar").classList.remove("hidden");
-  el("progressFill").style.width =
-    Math.max(0,Math.min(100,value)) + "%";
+function safePart(value) {
+  return String(value)
+    .trim()
+    .replace(/[^a-zA-Z0-9_-]/g, "_")
+    .replace(/_+/g, "_");
 }
 
-function hideProgress(){
-  el("progressBar").classList.add("hidden");
-  el("progressFill").style.width = "0%";
-}
-
-function cleanText(value){
-  return String(value || "").trim();
-}
-
-function safeDocPart(value){
-  return encodeURIComponent(cleanText(value));
-}
-
-function createSeatDocId(theatre,screen,row,seat){
+function makeDocId(theatre, screen, row, seat) {
   return [
-    safeDocPart(theatre),
-    safeDocPart(screen),
-    safeDocPart(row),
-    safeDocPart(seat)
+    safePart(theatre),
+    safePart(screen),
+    safePart(row),
+    safePart(seat)
   ].join("__");
 }
 
-function createToken(){
+function makeToken() {
   const bytes = new Uint8Array(24);
   crypto.getRandomValues(bytes);
   return Array.from(bytes)
-    .map(b=>b.toString(16).padStart(2,"0"))
+    .map(x => x.toString(16).padStart(2, "0"))
     .join("");
 }
 
-function getBaseDetails(){
-  const theatreName = cleanText(el("theatreName").value);
-  const screenName = cleanText(el("screenName").value);
-  const foodUrl = cleanText(el("foodUrl").value);
+/* IMPORTANT: QR ALWAYS CONTAINS A FULL HTTPS URL */
+function buildSeatUrl(token) {
+  const base = el("foodUrl").value.trim();
 
-  if(!theatreName || !screenName || !foodUrl){
-    throw new Error("Theatre name, screen name and customer food URL are required.");
+  if (!base) throw new Error("Enter customer website URL.");
+
+  let url;
+  try {
+    url = new URL(base);
+  } catch {
+    throw new Error("Invalid website URL. Enter a complete URL.");
   }
 
-  let parsed;
-  try{
-    parsed = new URL(foodUrl);
-  }catch(e){
-    throw new Error("Please enter a valid customer food website URL.");
+  if (url.protocol !== "https:") {
+    throw new Error("Website URL must start with https://");
   }
 
-  if(parsed.protocol !== "https:"){
-    throw new Error("Customer food URL must start with HTTPS.");
-  }
-
-  return {theatreName,screenName,foodUrl};
+  url.searchParams.set("q", token);
+  return url.toString();
 }
 
-function formatSeatNumber(number,format){
-  return format === "2"
-    ? String(number).padStart(2,"0")
-    : String(number);
-}
+function rowToNumber(row) {
+  const value = String(row).trim().toUpperCase();
 
-
-/* =========================================
-   ROW CONVERSION
-   A = 1, Z = 26, AA = 27...
-========================================= */
-
-function rowToNumber(row){
-  row = cleanText(row).toUpperCase();
-
-  if(!/^[A-Z]+$/.test(row)){
-    throw new Error("Row name should contain English letters only. Example: A, F, AA.");
+  if (!/^[A-Z]+$/.test(value)) {
+    throw new Error("Row must contain letters only, such as A, B, AA.");
   }
 
   let number = 0;
-
-  for(const char of row){
+  for (const char of value) {
     number = number * 26 + char.charCodeAt(0) - 64;
   }
-
   return number;
 }
 
-function numberToRow(number){
+function numberToRow(number) {
   let result = "";
-
-  while(number > 0){
-    let remainder = (number - 1) % 26;
-    result = String.fromCharCode(65 + remainder) + result;
-    number = Math.floor((number - 1) / 26);
+  while (number > 0) {
+    number--;
+    result = String.fromCharCode(65 + (number % 26)) + result;
+    number = Math.floor(number / 26);
   }
-
   return result;
 }
 
-
-/* =========================================
-   LOGIN / LOGOUT
-========================================= */
-
-async function loginAdmin(){
-  const email = cleanText(el("email").value);
-  const password = el("password").value;
-
-  if(!email || !password){
-    showStatus("loginStatus","Enter email and password.","error");
-    return;
-  }
-
-  el("loginBtn").disabled = true;
-
-  try{
-    const result = await auth.signInWithEmailAndPassword(email,password);
-
-    if(result.user.uid !== ADMIN_UID){
-      await auth.signOut();
-      throw new Error("This account is not authorized as the admin.");
-    }
-
-    showStatus("loginStatus","Login successful.","success");
-  }catch(error){
-    showStatus("loginStatus",error.message,"error");
-  }finally{
-    el("loginBtn").disabled = false;
-  }
-}
-
-async function logoutAdmin(){
-  await auth.signOut();
-}
-
-auth.onAuthStateChanged(user=>{
-  if(user && user.uid === ADMIN_UID){
-    isAdmin = true;
-
-    el("loginPanel").style.display = "none";
-    el("adminPanel").style.display = "block";
-
-    el("adminEmail").textContent = "Email: " + (user.email || "");
-    el("adminUid").textContent = "UID: " + user.uid;
-  }else{
-    isAdmin = false;
-
-    el("loginPanel").style.display = "block";
-    el("adminPanel").style.display = "none";
-
-    if(user){
-      auth.signOut();
-    }
-  }
-});
-
-
-/* =========================================
-   MODE SWITCH
-========================================= */
-
-function setMode(mode){
-  currentMode = mode;
-
-  el("singleTab").classList.toggle("active",mode==="single");
-  el("bulkTab").classList.toggle("active",mode==="bulk");
-
-  el("singleMode").classList.toggle("active",mode==="single");
-  el("bulkMode").classList.toggle("active",mode==="bulk");
-}
-
-
-/* =========================================
-   FETCH EXISTING SEAT AND TOKEN
-   Existing tokens are preserved.
-========================================= */
-
-async function prepareSeat(theatreName,screenName,row,seat){
-  const docId = createSeatDocId(
-    theatreName,screenName,row,seat
-  );
-
+/* PRESERVE EXISTING SEAT TOKEN */
+async function prepareSeat(theatre, screen, row, seat) {
+  const docId = makeDocId(theatre, screen, row, seat);
   const seatRef = db.collection("food_seats").doc(docId);
-  const oldSeatSnap = await seatRef.get();
+  const oldSnap = await seatRef.get();
 
-  let token = "";
+  let token = null;
 
-  if(oldSeatSnap.exists){
-    const oldData = oldSeatSnap.data() || {};
-    token = cleanText(oldData.token);
+  if (oldSnap.exists) {
+    const oldData = oldSnap.data() || {};
+    token = oldData.token || null;
   }
 
-  if(!token){
-    token = createToken();
-  }
+  if (!token) token = makeToken();
 
-  const foodUrl = cleanText(el("foodUrl").value);
-  const url = new URL(foodUrl);
-  url.searchParams.set("q",token);
-
-  return {
-    theatreName,
-    screenName,
-    row,
-    seat,
-    seatLabel: row + seat,
+  const item = {
     docId,
     token,
-    url: url.toString(),
-    existing: oldSeatSnap.exists,
-    qrData: ""
+    theatre,
+    screen,
+    row: String(row).toUpperCase(),
+    seat: String(seat),
+    url: buildSeatUrl(token)
   };
+
+  return item;
 }
 
-
-/* =========================================
-   GENERATE SINGLE QR
-========================================= */
-
-async function generateSingle(){
-  if(!isAdmin){
-    showStatus("mainStatus","Admin login required.","error");
-    return;
-  }
-
-  try{
-    const base = getBaseDetails();
-
-    const row = cleanText(el("singleRow").value).toUpperCase();
-    const seatNumber = Number(el("singleSeat").value);
-
-    rowToNumber(row);
-
-    if(!Number.isInteger(seatNumber) || seatNumber < 1){
-      throw new Error("Enter a valid seat number.");
-    }
-
-    const format = el("seatFormat").value;
-    const seat = formatSeatNumber(seatNumber,format);
-
-    showStatus("mainStatus","Checking existing seat and preparing QR...");
-
-    const item = await prepareSeat(
-      base.theatreName,
-      base.screenName,
-      row,
-      seat
-    );
-
-    generatedSeats = [item];
-
-    await renderCards();
-
-    showStatus(
-      "mainStatus",
-      "Single QR generated successfully: " + item.seatLabel,
-      "success"
-    );
-
-    updatePreviewCount();
-
-  }catch(error){
-    showStatus("mainStatus",error.message,"error");
-  }
-}
-
-
-/* =========================================
-   GENERATE BULK QR
-========================================= */
-
-async function generateBulk(){
-  if(!isAdmin){
-    showStatus("mainStatus","Admin login required.","error");
-    return;
-  }
-
-  try{
-    const base = getBaseDetails();
-
-    const startRow = cleanText(el("startRow").value).toUpperCase();
-    const endRow = cleanText(el("endRow").value).toUpperCase();
-
-    const start = rowToNumber(startRow);
-    const end = rowToNumber(endRow);
-
-    const seatsPerRow = Number(el("seatsPerRow").value);
-    const firstSeat = Number(el("firstSeat").value);
-    const format = el("seatFormat").value;
-
-    if(end < start){
-      throw new Error("Ending Row must be equal to or after Starting Row.");
-    }
-
-    if(!Number.isInteger(seatsPerRow) || seatsPerRow < 1 || seatsPerRow > 300){
-      throw new Error("Seats per row must be between 1 and 300.");
-    }
-
-    if(!Number.isInteger(firstSeat) || firstSeat < 1){
-      throw new Error("Starting seat number must be 1 or higher.");
-    }
-
-    const totalRows = end - start + 1;
-    const totalSeats = totalRows * seatsPerRow;
-
-    if(totalSeats > 1000){
-      throw new Error("Maximum 1000 seats per generation. Generate in smaller groups.");
-    }
-
-    generatedSeats = [];
-
-    el("qrGrid").innerHTML = "";
-    updatePreviewCount();
-
-    showStatus(
-      "mainStatus",
-      "Preparing " + totalSeats + " seat records. Please wait..."
-    );
-
-    let completed = 0;
-
-    for(let rowNo=start;rowNo<=end;rowNo++){
-      const row = numberToRow(rowNo);
-
-      for(let seatNo=firstSeat;seatNo<firstSeat+seatsPerRow;seatNo++){
-        const seat = formatSeatNumber(seatNo,format);
-
-        const item = await prepareSeat(
-          base.theatreName,
-          base.screenName,
-          row,
-          seat
-        );
-
-        generatedSeats.push(item);
-
-        completed++;
-        setProgress((completed/totalSeats)*100);
-      }
-    }
-
-    await renderCards();
-
-    showStatus(
-      "mainStatus",
-      "Successfully generated " + generatedSeats.length +
-      " QR codes.\nRows: " + startRow + " to " + endRow,
-      "success"
-    );
-
-    updatePreviewCount();
-    hideProgress();
-
-  }catch(error){
-    hideProgress();
-    showStatus("mainStatus",error.message,"error");
-  }
-}
-
-
-/* =========================================
-   QR CODE DATA URL
-========================================= */
-
-function makeQrData(text){
-  return new Promise((resolve,reject)=>{
-    if(typeof QRCode === "undefined"){
-      reject(new Error("QR library not loaded. Refresh the page and try again."));
+/* QR GENERATION */
+function makeQrData(text) {
+  return new Promise((resolve, reject) => {
+    if (typeof QRCode === "undefined") {
+      reject(new Error("QR library did not load. Refresh the page."));
       return;
     }
 
-    const holder = document.createElement("div");
+    const temp = document.createElement("div");
+    temp.style.position = "absolute";
+    temp.style.left = "-10000px";
+    temp.style.top = "-10000px";
+    temp.style.background = "#ffffff";
+    temp.style.padding = "14px";
+    document.body.appendChild(temp);
 
-    holder.style.position = "absolute";
-    holder.style.left = "-99999px";
-    holder.style.top = "-99999px";
-
-    document.body.appendChild(holder);
-
-    try{
-      new QRCode(holder,{
-        text:text,
-        width:300,
-        height:300,
-        colorDark:"#000000",
-        colorLight:"#ffffff",
-        correctLevel:QRCode.CorrectLevel.M
+    try {
+      new QRCode(temp, {
+        text: text,
+        width: 400,
+        height: 400,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
       });
 
-      setTimeout(()=>{
-        try{
-          const canvas = holder.querySelector("canvas");
-          const img = holder.querySelector("img");
+      setTimeout(() => {
+        try {
+          const canvas = temp.querySelector("canvas");
+          const img = temp.querySelector("img");
 
           let data = "";
 
-          if(canvas){
+          if (canvas) {
             data = canvas.toDataURL("image/png");
-          }else if(img && img.src){
+          } else if (img && img.src) {
             data = img.src;
           }
 
-          holder.remove();
+          temp.remove();
 
-          if(!data){
-            reject(new Error("Could not create QR image."));
-          }else{
+          if (!data || !data.startsWith("data:image/")) {
+            reject(new Error("QR image could not be created."));
+          } else {
             resolve(data);
           }
-        }catch(error){
-          holder.remove();
+        } catch (error) {
+          temp.remove();
           reject(error);
         }
-      },100);
+      }, 150);
 
-    }catch(error){
-      holder.remove();
+    } catch (error) {
+      temp.remove();
       reject(error);
     }
   });
 }
 
+async function addQrImage(item) {
+  /* Rebuild the URL before encoding to avoid token-only QR codes */
+  item.url = buildSeatUrl(item.token);
 
-/* =========================================
-   RENDER QR PREVIEW
-========================================= */
+  if (!item.url.startsWith("https://")) {
+    throw new Error("QR URL is not a valid HTTPS link.");
+  }
 
-async function renderCards(){
+  item.qrData = await makeQrData(item.url);
+  return item;
+}
+
+/* MODE SWITCH */
+function showMode(mode) {
+  currentMode = mode;
+
+  el("singleMode").classList.toggle("hidden", mode !== "single");
+  el("bulkMode").classList.toggle("hidden", mode !== "bulk");
+
+  el("singleTab").classList.toggle("active", mode === "single");
+  el("bulkTab").classList.toggle("active", mode === "bulk");
+
+  el("singleTab").classList.toggle("secondary", mode !== "single");
+  el("bulkTab").classList.toggle("secondary", mode !== "bulk");
+}
+
+/* VALIDATE COMMON DETAILS */
+function getCommonDetails() {
+  const theatre = el("theatreName").value.trim();
+  const screen = el("screenName").value.trim();
+
+  if (!theatre || !screen) {
+    throw new Error("Enter theatre name and screen name.");
+  }
+
+  /* Validate URL before starting generation */
+  buildSeatUrl("TESTTOKEN");
+
+  return {theatre, screen};
+}
+
+/* SINGLE QR */
+async function generateSingle() {
+  const btn = el("singleGenerateBtn");
+  btn.disabled = true;
+
+  try {
+    setStatus("generateStatus", "Generating QR...");
+
+    const {theatre, screen} = getCommonDetails();
+    const row = el("singleRow").value.trim().toUpperCase();
+    const seat = el("singleSeat").value.trim();
+
+    if (!row || !/^[A-Z]+$/.test(row)) {
+      throw new Error("Enter a valid row, such as A or AA.");
+    }
+
+    if (!seat || Number(seat) < 0) {
+      throw new Error("Enter a valid seat number.");
+    }
+
+    const item = await prepareSeat(theatre, screen, row, seat);
+    await addQrImage(item);
+
+    generatedSeats = [item];
+    renderCards();
+
+    el("saveBtn").disabled = false;
+    setStatus("generateStatus", "Single QR generated successfully.", "good");
+
+  } catch (error) {
+    setStatus("generateStatus", error.message, "error");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* BULK QR */
+async function generateBulk() {
+  const btn = el("bulkGenerateBtn");
+  btn.disabled = true;
+
+  try {
+    setStatus("generateStatus", "Preparing seats and QR codes...");
+
+    const {theatre, screen} = getCommonDetails();
+
+    const startRowText = el("startRow").value.trim().toUpperCase();
+    const endRowText = el("endRow").value.trim().toUpperCase();
+    const seatsPerRow = Number(el("seatsPerRow").value);
+    const firstSeat = Number(el("firstSeat").value);
+    const format = el("seatFormat").value;
+
+    const start = rowToNumber(startRowText);
+    const end = rowToNumber(endRowText);
+
+    if (end < start) {
+      throw new Error("Ending row must be after starting row.");
+    }
+
+    if (!Number.isInteger(seatsPerRow) || seatsPerRow < 1 || seatsPerRow > 300) {
+      throw new Error("Seats per row must be between 1 and 300.");
+    }
+
+    if (!Number.isInteger(firstSeat) || firstSeat < 0) {
+      throw new Error("Enter a valid starting seat number.");
+    }
+
+    const total = (end - start + 1) * seatsPerRow;
+
+    if (total > 500) {
+      throw new Error("Maximum 500 seats per generation. Generate in smaller groups.");
+    }
+
+    const items = [];
+
+    for (let rowNum = start; rowNum <= end; rowNum++) {
+      const row = numberToRow(rowNum);
+
+      for (let i = 0; i < seatsPerRow; i++) {
+        const seatNum = firstSeat + i;
+        const seat = format === "zero"
+          ? String(seatNum).padStart(2, "0")
+          : String(seatNum);
+
+        const item = await prepareSeat(theatre, screen, row, seat);
+        items.push(item);
+      }
+    }
+
+    for (let i = 0; i < items.length; i++) {
+      await addQrImage(items[i]);
+
+      if ((i + 1) % 10 === 0 || i === items.length - 1) {
+        setStatus(
+          "generateStatus",
+          "Creating QR images: " + (i + 1) + " / " + items.length
+        );
+      }
+    }
+
+    generatedSeats = items;
+    renderCards();
+
+    el("saveBtn").disabled = false;
+    setStatus(
+      "generateStatus",
+      "Generated " + items.length + " seat QR codes successfully.",
+      "good"
+    );
+
+  } catch (error) {
+    setStatus("generateStatus", error.message, "error");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* DISPLAY QR CARDS AND ACTUAL URL */
+function renderCards() {
   const grid = el("qrGrid");
   grid.innerHTML = "";
 
-  for(let i=0;i<generatedSeats.length;i++){
-    const item = generatedSeats[i];
+  el("summary").textContent =
+    generatedSeats.length + " QR code(s) generated.";
 
-    item.qrData = await makeQrData(item.url);
-
+  generatedSeats.forEach((item, index) => {
     const card = document.createElement("div");
     card.className = "qr-card";
 
-    const brand = document.createElement("div");
-    brand.className = "brand";
-    brand.textContent = "GOLDEN SCREEN";
+    const heading = document.createElement("h3");
+    heading.textContent = "GOLDEN SCREEN";
 
-    const seatName = document.createElement("div");
-    seatName.className = "seat-name";
-    seatName.textContent = item.seatLabel;
+    const info = document.createElement("div");
+    info.className = "seat-info";
+    info.textContent =
+      item.theatre + " | " + item.screen +
+      " | ROW " + item.row +
+      " | SEAT " + item.seat;
 
-    const details = document.createElement("div");
-    details.className = "details";
-    details.textContent =
-      item.theatreName + " | " + item.screenName;
+    const holder = document.createElement("div");
+    holder.className = "qr-holder";
 
-    const qr = document.createElement("div");
-    qr.className = "qr-image";
-
-    const img = document.createElement("img");
-    img.src = item.qrData;
-    img.alt = "QR " + item.seatLabel;
-
-    qr.appendChild(img);
+    const image = document.createElement("img");
+    image.src = item.qrData;
+    image.alt = "Seat QR " + item.row + "-" + item.seat;
+    image.width = 200;
+    image.height = 200;
+    holder.appendChild(image);
 
     const scan = document.createElement("div");
-    scan.className = "scan";
+    scan.className = "scan-label";
     scan.textContent = "SCAN TO ORDER FOOD";
 
-    card.appendChild(brand);
-    card.appendChild(seatName);
-    card.appendChild(details);
-    card.appendChild(qr);
+    const url = document.createElement("div");
+    url.className = "qr-url";
+    url.textContent = item.url;
+
+    const copyButton = document.createElement("button");
+    copyButton.className = "secondary";
+    copyButton.style.marginTop = "8px";
+    copyButton.style.fontSize = "10px";
+    copyButton.textContent = "Copy Website Link";
+    copyButton.onclick = () => copyText(item.url);
+
+    card.appendChild(heading);
+    card.appendChild(info);
+    card.appendChild(holder);
     card.appendChild(scan);
+    card.appendChild(url);
+    card.appendChild(copyButton);
 
     grid.appendChild(card);
-  }
-
-  updatePreviewCount();
+  });
 }
 
-function updatePreviewCount(){
-  el("previewCount").textContent =
-    generatedSeats.length + " QR code(s) ready.";
-}
-
-
-/* =========================================
-   SAVE TO FIREBASE
-   Writes:
-   food_seats/{docId}
-   food_qr_tokens/{token}
-========================================= */
-
-async function saveToFirebase(){
-  if(!isAdmin){
-    showStatus("saveStatus","Admin login required.","error");
+/* SAVE SEATS AND TOKEN MAPPING TO FIRESTORE */
+async function saveToFirebase() {
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+    setStatus("saveStatus", "Admin login required.", "error");
     return;
   }
 
-  if(generatedSeats.length === 0){
-    showStatus("saveStatus","Generate QR codes first.","error");
+  if (!generatedSeats.length) {
+    setStatus("saveStatus", "Generate QR codes first.", "error");
     return;
   }
 
-  const button = document.querySelector(
-    'button[onclick="saveToFirebase()"]'
-  );
+  const btn = el("saveBtn");
+  btn.disabled = true;
 
-  button.disabled = true;
+  try {
+    setStatus("saveStatus", "Saving QR records to Firebase...");
 
-  try{
-    showStatus(
-      "saveStatus",
-      "Saving " + generatedSeats.length + " seats to Firebase..."
-    );
-
-    /*
-      Each seat needs 2 writes:
-      1. food_seats
-      2. food_qr_tokens
-
-      200 seats = 400 writes, below Firestore 500 limit.
-    */
-
-    const chunkSize = 200;
-
-    for(let start=0;start<generatedSeats.length;start+=chunkSize){
-      const chunk = generatedSeats.slice(start,start+chunkSize);
+    /* 200 seats = 400 writes per batch, below Firestore's 500 limit */
+    for (let start = 0; start < generatedSeats.length; start += 200) {
+      const group = generatedSeats.slice(start, start + 200);
       const batch = db.batch();
 
-      for(const item of chunk){
+      group.forEach(item => {
         const seatRef = db.collection("food_seats").doc(item.docId);
         const tokenRef = db.collection("food_qr_tokens").doc(item.token);
 
-        const seatData = {
-          theatreName:item.theatreName,
-          screenName:item.screenName,
-          row:item.row,
-          seat:item.seat,
-          seatLabel:item.seatLabel,
-          token:item.token,
-          active:true,
-          updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-        };
+        batch.set(seatRef, {
+          theatre: item.theatre,
+          screen: item.screen,
+          row: item.row,
+          seat: item.seat,
+          token: item.token,
+          active: true,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, {merge:true});
 
-        const tokenData = {
-          theatreName:item.theatreName,
-          screenName:item.screenName,
-          row:item.row,
-          seat:item.seat,
-          seatLabel:item.seatLabel,
-          active:true,
-          updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-        };
-
-        batch.set(seatRef,seatData,{merge:true});
-        batch.set(tokenRef,tokenData,{merge:true});
-      }
+        batch.set(tokenRef, {
+          seatId: item.docId,
+          theatre: item.theatre,
+          screen: item.screen,
+          row: item.row,
+          seat: item.seat,
+          active: true,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, {merge:true});
+      });
 
       await batch.commit();
 
-      const saved = Math.min(
-        start + chunk.length,
-        generatedSeats.length
+      setStatus(
+        "saveStatus",
+        "Saved " + Math.min(start + group.length, generatedSeats.length) +
+        " / " + generatedSeats.length
       );
-
-      setProgress((saved/generatedSeats.length)*100);
     }
 
-    hideProgress();
-
-    showStatus(
+    setStatus(
       "saveStatus",
-      "SUCCESS! " + generatedSeats.length +
-      " seat(s) and QR token mappings saved to Firebase.",
-      "success"
+      "All " + generatedSeats.length + " QR records saved successfully.",
+      "good"
     );
 
-  }catch(error){
-    hideProgress();
-
-    showStatus(
-      "saveStatus",
-      "Firebase save failed: " + error.message,
-      "error"
-    );
-  }finally{
-    button.disabled = false;
+  } catch (error) {
+    console.error(error);
+    setStatus("saveStatus", "Firebase save failed: " + error.message, "error");
+  } finally {
+    btn.disabled = false;
   }
 }
 
-
-/* =========================================
-   DOWNLOAD PDF
-========================================= */
-
-async function downloadPDF(){
-  if(generatedSeats.length === 0){
-    showStatus("saveStatus","Generate QR codes first.","error");
+/* PDF DOWNLOAD */
+async function downloadPDF() {
+  if (!generatedSeats.length) {
+    setStatus("saveStatus", "Generate QR codes first.", "error");
     return;
   }
 
-  if(!window.jspdf || !window.jspdf.jsPDF){
-    showStatus("saveStatus","PDF library not loaded. Refresh and try again.","error");
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    setStatus("saveStatus", "PDF library did not load. Refresh the page.", "error");
     return;
   }
 
-  try{
-    showStatus("saveStatus","Creating PDF. Please wait...");
-
+  try {
     const {jsPDF} = window.jspdf;
-
-    const pdf = new jsPDF({
-      orientation:"portrait",
-      unit:"mm",
-      format:"a4"
-    });
+    const pdf = new jsPDF("p", "mm", "a4");
 
     const pageWidth = 210;
-    const pageHeight = 297;
-
     const margin = 8;
-    const columns = 3;
+    const cols = 3;
     const rows = 4;
+    const gap = 3;
 
-    const gapX = 4;
-    const gapY = 4;
+    const cardW = (pageWidth - margin * 2 - gap * (cols - 1)) / cols;
+    const cardH = 68;
 
-    const cardWidth =
-      (pageWidth - margin*2 - gapX*(columns-1))/columns;
-
-    const cardHeight =
-      (pageHeight - margin*2 - gapY*(rows-1))/rows;
-
-    const perPage = columns * rows;
-
-    for(let i=0;i<generatedSeats.length;i++){
-      if(i>0 && i%perPage===0){
+    for (let i = 0; i < generatedSeats.length; i++) {
+      if (i > 0 && i % (cols * rows) === 0) {
         pdf.addPage();
       }
 
-      const indexOnPage = i%perPage;
+      const pageIndex = i % (cols * rows);
+      const col = pageIndex % cols;
+      const rowIndex = Math.floor(pageIndex / cols);
 
-      const col = indexOnPage%columns;
-      const rowIndex = Math.floor(indexOnPage/columns);
-
-      const x = margin + col*(cardWidth+gapX);
-      const y = margin + rowIndex*(cardHeight+gapY);
-
+      const x = margin + col * (cardW + gap);
+      const y = 8 + rowIndex * (cardH + gap);
       const item = generatedSeats[i];
 
-      pdf.setDrawColor(170,170,170);
-      pdf.roundedRect(x,y,cardWidth,cardHeight,2,2,"S");
+      pdf.setDrawColor(180);
+      pdf.roundedRect(x, y, cardW, cardH, 2, 2);
 
-      pdf.setTextColor(130,95,25);
-      pdf.setFont("helvetica","bold");
-      pdf.setFontSize(10);
-      pdf.text("GOLDEN SCREEN",x+cardWidth/2,y+9,{align:"center"});
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(9);
+      pdf.text("GOLDEN SCREEN", x + cardW / 2, y + 6, {align:"center"});
 
-      pdf.setTextColor(20,20,20);
-      pdf.setFontSize(16);
-      pdf.text(item.seatLabel,x+cardWidth/2,y+19,{align:"center"});
-
-      pdf.setFont("helvetica","normal");
+      pdf.setFont("helvetica", "normal");
       pdf.setFontSize(7);
       pdf.text(
-        item.theatreName + " | " + item.screenName,
-        x+cardWidth/2,y+25,{align:"center",maxWidth:cardWidth-4}
+        item.theatre + " | " + item.screen,
+        x + cardW / 2,
+        y + 11,
+        {align:"center", maxWidth:cardW - 4}
       );
 
-      const qrSize = 39;
-      const qrX = x+(cardWidth-qrSize)/2;
-      const qrY = y+30;
+      pdf.text(
+        "ROW " + item.row + " | SEAT " + item.seat,
+        x + cardW / 2,
+        y + 15,
+        {align:"center"}
+      );
 
       pdf.addImage(
         item.qrData,
         "PNG",
-        qrX,
-        qrY,
-        qrSize,
-        qrSize
+        x + (cardW - 39) / 2,
+        y + 17,
+        39,
+        39
       );
 
-      pdf.setFontSize(7);
+      pdf.setFontSize(5);
+      const urlLines = pdf.splitTextToSize(item.url, cardW - 5);
+      pdf.text(urlLines.slice(0, 2), x + 2.5, y + 59);
+
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(6);
       pdf.text(
         "SCAN TO ORDER FOOD",
-        x+cardWidth/2,
-        y+cardHeight-5,
+        x + cardW / 2,
+        y + 66,
         {align:"center"}
       );
     }
 
-    const filename =
-      "Golden-Screen-QR-" +
-      new Date().toISOString().slice(0,10) +
-      ".pdf";
+    pdf.save("GOLDEN-SCREEN-SEAT-QR.pdf");
+    setStatus("saveStatus", "PDF downloaded successfully.", "good");
 
-    pdf.save(filename);
-
-    showStatus("saveStatus","PDF downloaded successfully.","success");
-
-  }catch(error){
-    showStatus("saveStatus","PDF error: " + error.message,"error");
+  } catch (error) {
+    setStatus("saveStatus", "PDF error: " + error.message, "error");
   }
 }
 
-
-/* =========================================
-   PRINT
-========================================= */
-
-function printQR(){
-  if(generatedSeats.length === 0){
-    showStatus("saveStatus","Generate QR codes first.","error");
+/* PRINT */
+function printQR() {
+  if (!generatedSeats.length) {
+    setStatus("saveStatus", "Generate QR codes first.", "error");
     return;
   }
-
   window.print();
 }
 
+/* COPY HELPERS */
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    setStatus("saveStatus", "Website link copied.", "good");
+  } catch {
+    setStatus("saveStatus", "Copy failed. Select and copy the URL manually.", "error");
+  }
+}
 
-/* =========================================
-   PAGE START
-========================================= */
+async function copyAllLinks() {
+  if (!generatedSeats.length) {
+    setStatus("saveStatus", "Generate QR codes first.", "error");
+    return;
+  }
 
-window.addEventListener("load",()=>{
-  if(typeof QRCode === "undefined"){
-    showStatus(
-      "mainStatus",
-      "QR library could not load. Check internet connection and refresh."
-    );
+  const all = generatedSeats.map(x => x.url).join("\n");
+
+  try {
+    await navigator.clipboard.writeText(all);
+    setStatus("saveStatus", "All " + generatedSeats.length + " URLs copied.", "good");
+  } catch {
+    setStatus("saveStatus", "Could not copy URLs.", "error");
+  }
+}
+
+/* LOGIN */
+async function login() {
+  const email = el("email").value.trim();
+  const password = el("password").value;
+
+  if (!email || !password) {
+    setStatus("loginStatus", "Enter email and password.", "error");
+    return;
+  }
+
+  el("loginBtn").disabled = true;
+
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+  } catch (error) {
+    setStatus("loginStatus", error.message, "error");
+  } finally {
+    el("loginBtn").disabled = false;
+  }
+}
+
+async function logout() {
+  await auth.signOut();
+}
+
+auth.onAuthStateChanged(user => {
+  const allowed = !!user && user.uid === ADMIN_UID;
+
+  el("loginBox").classList.toggle("hidden", allowed);
+  el("adminApp").classList.toggle("hidden", !allowed);
+  el("logoutBtn").classList.toggle("hidden", !user);
+
+  if (user && !allowed) {
+    auth.signOut();
+    setStatus("loginStatus", "This account is not authorized as admin.", "error");
   }
 });
 </script>
-
 </body>
 </html>
