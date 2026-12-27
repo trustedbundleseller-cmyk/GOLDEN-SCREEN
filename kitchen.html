@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a0d">
 <title>GOLDEN SCREEN - Kitchen Dashboard</title>
-
 <style>
 :root{
  --bg:#090a0d;--panel:#15171d;--panel2:#20232b;
@@ -15,10 +14,7 @@
  --green:#35c98a;--red:#ff6262;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 header{
  background:#101116;border-bottom:1px solid var(--border);
  padding:18px;display:flex;justify-content:space-between;
@@ -27,10 +23,7 @@ header{
 .logo{font-size:20px;font-weight:900;color:var(--gold2)}
 .logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:5px}
 .container{max-width:1050px;margin:auto;padding:16px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:14px;padding:17px;margin-bottom:15px
-}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:17px;margin-bottom:15px}
 h2{font-size:18px;color:var(--gold2);margin:0 0 15px}
 h3{font-size:15px;margin:0 0 12px}
 p{font-size:13px;color:var(--muted);line-height:1.5}
@@ -41,72 +34,53 @@ input,select,textarea{
  color:white;border-radius:9px;font-size:14px
 }
 textarea{min-height:75px;resize:vertical}
-button{
- border:0;border-radius:9px;padding:12px 15px;
- font-size:12px;font-weight:800;cursor:pointer
-}
+button{border:0;border-radius:9px;padding:12px 15px;font-size:12px;font-weight:800;cursor:pointer}
 button:disabled{opacity:.5}
 .primary{background:var(--gold);color:#17130a}
 .secondary{background:#292d37;color:white;border:1px solid #414653}
 .danger{background:#512326;color:#ffb9b9}
-.success{background:#153b2d;color:#9af0c9}
 .hidden{display:none!important}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .actions{display:flex;gap:7px;flex-wrap:wrap}
-#message{
- display:none;padding:12px;border-radius:9px;
- margin-bottom:13px;font-size:13px
-}
+#message{display:none;padding:12px;border-radius:9px;margin-bottom:13px;font-size:13px}
 #message.ok{display:block;background:#153b2d;color:#9af0c9}
 #message.err{display:block;background:#512326;color:#ffb9b9}
-.item{
- display:flex;gap:13px;align-items:center;
- padding:12px 0;border-bottom:1px solid var(--border)
-}
+.screenGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:12px}
+.screenTile{background:#20232b;border:1px solid #414653;border-radius:10px;padding:12px}
+.screenTile strong{display:block;color:var(--gold2);font-size:13px}
+.screenTile small{display:block;color:var(--green);font-size:10px;margin-top:6px}
+.item{display:flex;gap:13px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
 .item:last-child{border:0}
-.item img{
- width:85px;height:75px;object-fit:cover;
- border-radius:9px;background:#292d37
-}
+.item img{width:85px;height:75px;object-fit:cover;border-radius:9px;background:#292d37}
 .itemInfo{flex:1;min-width:0}
 .itemInfo strong{color:var(--gold2);font-size:14px}
 .itemInfo small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
 .price{font-weight:900;color:var(--gold2);margin-top:6px}
-.tag{
- display:inline-block;padding:5px 8px;border-radius:20px;
- background:#153b2d;color:#9af0c9;font-size:10px;margin-top:5px
-}
+.tag{display:inline-block;padding:5px 8px;border-radius:20px;background:#153b2d;color:#9af0c9;font-size:10px;margin-top:5px}
 .tag.off{background:#412527;color:#ffaaaa}
-.preview{
- width:100%;max-height:180px;object-fit:contain;
- background:#0d0f14;border-radius:9px;margin:8px 0
-}
+.preview{width:100%;max-height:180px;object-fit:contain;background:#0d0f14;border-radius:9px;margin:8px 0}
 footer{text-align:center;color:#666;font-size:11px;padding:25px}
 @media(max-width:600px){
  .grid{grid-template-columns:1fr}
  .container{padding:11px}
  .card{padding:13px}
- .item{align-items:flex-start}
+ .item{align-items:flex-start;flex-wrap:wrap}
  .item img{width:72px;height:72px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">
-  GS GOLDEN SCREEN
+ <div class="logo">GS GOLDEN SCREEN
   <small>KITCHEN DASHBOARD</small>
  </div>
  <button id="logoutBtn" class="secondary hidden" onclick="logout()">LOGOUT</button>
 </header>
 
 <div class="container">
-
  <div id="message"></div>
 
- <!-- LOGIN -->
  <section id="loginBox" class="card">
   <h2>Kitchen Access</h2>
   <p>Kitchen Dashboard ತೆರೆಯಲು Admin account ಮೂಲಕ login ಮಾಡಿ.</p>
@@ -119,16 +93,24 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
 
  <main id="app" class="hidden">
 
-  <!-- THEATRE AND COUNTER -->
   <section class="card">
    <h2>Select Kitchen</h2>
 
    <label>Theatre</label>
    <select id="theatreSelect" onchange="selectTheatre()">
-    <option value="">Loading theatres...</option>
+    <option value="">Select Theatre</option>
    </select>
 
-   <label>Counter</label>
+   <div id="screenArea" class="hidden">
+    <div style="border-top:1px solid #343640;margin:12px 0"></div>
+    <h3>THEATRE SCREENS</h3>
+    <p>ಈ Theatreನ ಎಲ್ಲಾ Screensಗೂ ಒಂದೇ Food Menu ಮತ್ತು Counters ಇರುತ್ತವೆ.</p>
+    <div id="screenList" class="screenGrid"></div>
+   </div>
+
+   <div style="border-top:1px solid #343640;margin:15px 0"></div>
+
+   <label>Select Counter</label>
    <select id="counterSelect" onchange="selectCounter()">
     <option value="">Select Counter</option>
    </select>
@@ -136,10 +118,8 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
    <p id="selectionInfo">ಮೊದಲು Theatre ಮತ್ತು Counter ಆಯ್ಕೆ ಮಾಡಿ.</p>
   </section>
 
-  <!-- ADD ITEM -->
   <section id="itemFormCard" class="card hidden">
    <h2 id="formTitle">Add Food Item</h2>
-
    <input type="hidden" id="editItemId">
 
    <label>Item Name</label>
@@ -153,7 +133,6 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
      <label>Price (₹)</label>
      <input id="itemPrice" type="number" min="1" step="1" placeholder="Example: 40">
     </div>
-
     <div>
      <label>Availability</label>
      <select id="itemActive">
@@ -165,31 +144,23 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
 
    <label>Food Photo</label>
    <input id="itemImage" type="file" accept="image/*" onchange="previewImage()">
-
    <img id="imagePreview" class="preview hidden" alt="Food preview">
 
    <div class="actions">
     <button id="saveBtn" class="primary" onclick="saveItem()">SAVE ITEM</button>
     <button id="cancelBtn" class="secondary hidden" onclick="resetForm()">CANCEL</button>
    </div>
-
-   <p>Item ಉಳಿಸಿದ ತಕ್ಷಣ ಈ Counterನ Menuಗೆ ಸೇರಿಸಲಾಗುತ್ತದೆ.</p>
+   <p>ಈ Counterಗೆ Item ಸೇರಿಸಿದರೆ ಅದೇ Theatreನ ಎಲ್ಲಾ Screens Menuನಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</p>
   </section>
 
-  <!-- ITEMS -->
   <section id="itemsCard" class="card hidden">
    <h2 id="itemsTitle">Counter Food Items</h2>
    <div id="itemList"><p>Loading items...</p></div>
   </section>
 
-  <!-- ORDERS PLACEHOLDER -->
   <section class="card">
    <h2>Kitchen Orders</h2>
-   <p>
-    Counter-wise live orders ಅನ್ನು ಮುಂದಿನ ಹಂತದಲ್ಲಿ Customer Websiteಗೆ
-    ಸಂಪರ್ಕಿಸುತ್ತೇವೆ. ಈಗಿನ Customer index.html ಇನ್ನೂ Demo Order Preview
-    ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ; ಅದು Firestoreಗೆ ನಿಜವಾದ Order ಕಳುಹಿಸುತ್ತಿಲ್ಲ.
-   </p>
+   <p>ಈಗ ಈ Dashboardನಲ್ಲಿ Menu ಮತ್ತು Counter Management ಸಿದ್ಧವಾಗಿದೆ. Live Order Management ಅನ್ನು ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸಂಪರ್ಕಿಸುತ್ತೇವೆ.</p>
   </section>
 
  </main>
@@ -221,12 +192,16 @@ const storage=firebase.storage();
 const ADMIN_UID="CZWt9YYU84Q1upwxkDwIvQHQoR92";
 
 let theatreList=[];
+let screenList=[];
 let counterList=[];
 let itemList=[];
+
 let selectedTheatreId="";
 let selectedTheatreName="";
 let selectedCounterId="";
 let selectedCounterName="";
+
+let screenListener=null;
 let itemListener=null;
 let counterListener=null;
 let currentImageUrl="";
@@ -248,19 +223,15 @@ function safe(value){
 function login(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
-
  if(!email||!password){
   msg("Email ಮತ್ತು Password ನಮೂದಿಸಿ.","err");
   return;
  }
-
  auth.signInWithEmailAndPassword(email,password)
  .catch(e=>msg(e.message,"err"));
 }
 
-function logout(){
- auth.signOut();
-}
+function logout(){auth.signOut()}
 
 auth.onAuthStateChanged(async user=>{
  if(user && user.uid===ADMIN_UID){
@@ -270,9 +241,7 @@ auth.onAuthStateChanged(async user=>{
   loadTheatres();
  }else{
   if(user) await auth.signOut();
-
   stopListeners();
-
   document.getElementById("loginBox").classList.remove("hidden");
   document.getElementById("app").classList.add("hidden");
   document.getElementById("logoutBtn").classList.add("hidden");
@@ -280,31 +249,22 @@ auth.onAuthStateChanged(async user=>{
 });
 
 function stopListeners(){
- if(counterListener){
-  counterListener();
-  counterListener=null;
- }
- if(itemListener){
-  itemListener();
-  itemListener=null;
- }
+ if(screenListener){screenListener();screenListener=null}
+ if(counterListener){counterListener();counterListener=null}
+ if(itemListener){itemListener();itemListener=null}
 }
 
 async function loadTheatres(){
  try{
   const snap=await db.collection("theatres").get();
-
-  theatreList=snap.docs.map(d=>({
-   id:d.id,...d.data()
-  })).filter(t=>t.active!==false);
+  theatreList=snap.docs.map(d=>({id:d.id,...d.data()}))
+   .filter(t=>t.active!==false);
 
   const select=document.getElementById("theatreSelect");
-
   select.innerHTML='<option value="">Select Theatre</option>'+
    theatreList.map(t=>
     `<option value="${safe(t.id)}">${safe(t.name||t.id)}</option>`
    ).join("");
-
  }catch(e){
   msg("Theatre load error: "+e.message,"err");
  }
@@ -316,29 +276,66 @@ function selectTheatre(){
  selectedTheatreId=document.getElementById("theatreSelect").value;
  selectedCounterId="";
  selectedCounterName="";
+ screenList=[];
+ counterList=[];
+ itemList=[];
 
  document.getElementById("counterSelect").innerHTML=
-  '<option value="">Loading counters...</option>';
-
+  '<option value="">Select Counter</option>';
+ document.getElementById("screenArea").classList.add("hidden");
  document.getElementById("itemFormCard").classList.add("hidden");
  document.getElementById("itemsCard").classList.add("hidden");
 
  if(!selectedTheatreId){
-  document.getElementById("counterSelect").innerHTML=
-   '<option value="">Select Counter</option>';
+  document.getElementById("selectionInfo").textContent=
+   "ಮೊದಲು Theatre ಮತ್ತು Counter ಆಯ್ಕೆ ಮಾಡಿ.";
   return;
  }
 
  const theatre=theatreList.find(t=>t.id===selectedTheatreId);
  selectedTheatreName=theatre?.name||"";
 
+ loadScreens();
+ loadCounters();
+}
+
+function loadScreens(){
+ document.getElementById("screenArea").classList.remove("hidden");
+ document.getElementById("screenList").innerHTML="<p>Loading screens...</p>";
+
+ screenListener=db.collection("theatres")
+  .doc(selectedTheatreId)
+  .collection("screens")
+  .onSnapshot(snap=>{
+   screenList=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+   const box=document.getElementById("screenList");
+
+   if(!screenList.length){
+    box.innerHTML="<p>ಈ Theatreನಲ್ಲಿ ಇನ್ನೂ Screens ಸೇರಿಸಿಲ್ಲ. Admin Panelನಲ್ಲಿ Screen Add ಮಾಡಿ.</p>";
+    return;
+   }
+
+   box.innerHTML=screenList.map(s=>`
+    <div class="screenTile">
+     <strong>${safe(s.name||"Screen")}</strong>
+     <small>● ${s.active===false?"INACTIVE":"ACTIVE"}</small>
+    </div>
+   `).join("");
+
+  },e=>msg("Screen load error: "+e.message,"err"));
+}
+
+function loadCounters(){
+ document.getElementById("counterSelect").innerHTML=
+  '<option value="">Loading counters...</option>';
+
  counterListener=db.collection("theatres")
   .doc(selectedTheatreId)
   .collection("counters")
   .onSnapshot(snap=>{
-   counterList=snap.docs.map(d=>({
-    id:d.id,...d.data()
-   })).filter(c=>c.active===true);
+   counterList=snap.docs.map(d=>({id:d.id,...d.data()}))
+    .filter(c=>c.active===true);
 
    const select=document.getElementById("counterSelect");
 
@@ -351,28 +348,19 @@ function selectTheatre(){
 }
 
 function selectCounter(){
- if(itemListener){
-  itemListener();
-  itemListener=null;
- }
+ if(itemListener){itemListener();itemListener=null}
 
  selectedCounterId=document.getElementById("counterSelect").value;
-
  const counter=counterList.find(c=>c.id===selectedCounterId);
  selectedCounterName=counter?.name||"";
 
- document.getElementById("itemFormCard").classList.toggle(
-  "hidden",!selectedCounterId
- );
-
- document.getElementById("itemsCard").classList.toggle(
-  "hidden",!selectedCounterId
- );
+ document.getElementById("itemFormCard").classList.toggle("hidden",!selectedCounterId);
+ document.getElementById("itemsCard").classList.toggle("hidden",!selectedCounterId);
 
  if(!selectedCounterId)return;
 
  document.getElementById("selectionInfo").textContent=
-  selectedTheatreName+" • "+selectedCounterName;
+  selectedTheatreName+" • "+selectedCounterName+" • All Screens";
 
  document.getElementById("itemsTitle").textContent=
   selectedCounterName+" - Food Items";
@@ -382,20 +370,14 @@ function selectCounter(){
 }
 
 function loadItems(){
- if(itemListener){
-  itemListener();
-  itemListener=null;
- }
+ if(itemListener){itemListener();itemListener=null}
 
  itemListener=db.collection("theatres")
   .doc(selectedTheatreId)
   .collection("food_items")
   .where("counterId","==",selectedCounterId)
   .onSnapshot(snap=>{
-   itemList=snap.docs.map(d=>({
-    id:d.id,...d.data()
-   }));
-
+   itemList=snap.docs.map(d=>({id:d.id,...d.data()}));
    renderItems();
   },e=>msg("Food items load error: "+e.message,"err"));
 }
@@ -412,7 +394,6 @@ function renderItems(){
   <div class="item">
    <img src="${safe(p.imageUrl||"")}" alt="Food"
     onerror="this.style.display='none'">
-
    <div class="itemInfo">
     <strong>${safe(p.name)}</strong>
     <small>${safe(p.description||"")}</small>
@@ -421,12 +402,9 @@ function renderItems(){
      ${p.active?"AVAILABLE":"OUT OF STOCK"}
     </span>
    </div>
-
    <div class="actions">
-    <button class="secondary"
-     onclick="editItem('${safe(p.id)}')">EDIT</button>
-    <button class="danger"
-     onclick="deleteItem('${safe(p.id)}')">DELETE</button>
+    <button class="secondary" onclick="editItem('${safe(p.id)}')">EDIT</button>
+    <button class="danger" onclick="deleteItem('${safe(p.id)}')">DELETE</button>
    </div>
   </div>
  `).join("");
@@ -488,7 +466,6 @@ async function saveItem(){
    }
 
    const fileName=Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-
    const imageRef=storage.ref()
     .child("theatreFood/"+selectedTheatreId+"/"+fileName);
 
@@ -497,11 +474,7 @@ async function saveItem(){
   }
 
   const data={
-   name,
-   description,
-   price,
-   active,
-   imageUrl,
+   name,description,price,active,imageUrl,
    counterId:selectedCounterId,
    counterName:selectedCounterName,
    theatreId:selectedTheatreId,
@@ -543,7 +516,6 @@ function editItem(id){
  document.getElementById("itemActive").value=String(p.active===true);
 
  currentImageUrl=p.imageUrl||"";
-
  const preview=document.getElementById("imagePreview");
 
  if(currentImageUrl){
@@ -555,15 +527,12 @@ function editItem(id){
 
  document.getElementById("formTitle").textContent="Edit Food Item";
  document.getElementById("cancelBtn").classList.remove("hidden");
-
- document.getElementById("itemFormCard")
-  .scrollIntoView({behavior:"smooth"});
+ document.getElementById("itemFormCard").scrollIntoView({behavior:"smooth"});
 }
 
 async function deleteItem(id){
  const p=itemList.find(x=>x.id===id);
  if(!p)return;
-
  if(!confirm(p.name+" Delete ಮಾಡಬೇಕೇ?"))return;
 
  try{
@@ -585,14 +554,11 @@ function resetForm(){
  document.getElementById("itemPrice").value="";
  document.getElementById("itemActive").value="true";
  document.getElementById("itemImage").value="";
-
  document.getElementById("imagePreview").classList.add("hidden");
  document.getElementById("formTitle").textContent="Add Food Item";
  document.getElementById("cancelBtn").classList.add("hidden");
-
  currentImageUrl="";
 }
-
 </script>
 </body>
 </html>
