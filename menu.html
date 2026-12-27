@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<title>GOLDEN SCREEN - Food Menu</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090a0d;color:#f5f5f5;
+ font-family:Arial,sans-serif;padding:18px
+}
+.container{max-width:550px;margin:25px auto}
+.card{
+ background:#15171e;border:1px solid #34343a;
+ border-radius:16px;padding:22px;margin-bottom:16px
+}
+.logo{color:#f5dfa0;font-size:23px;font-weight:900}
+.sub{color:#aaa;font-size:10px;letter-spacing:3px;margin-top:5px}
+h2{color:#f5dfa0;font-size:19px}
+.info{
+ background:#20232b;border-radius:10px;
+ padding:13px;margin:10px 0
+}
+.label{color:#aaa;font-size:11px}
+.value{font-size:17px;font-weight:bold;margin-top:5px}
+.status{color:#65dfa6;font-size:13px}
+.error{color:#ff8585}
+.note{color:#aaa;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="card">
+  <div class="logo">GS GOLDEN SCREEN</div>
+  <div class="sub">FOOD ORDERING</div>
+ </div>
+
+ <div class="card">
+  <h2 id="heading">Checking your seat...</h2>
+  <p class="note" id="message">Please wait.</p>
+
+  <div id="seatDetails" hidden>
+   <div class="info">
+    <div class="label">THEATRE</div>
+    <div class="value" id="theatre"></div>
+   </div>
+   <div class="info">
+    <div class="label">SCREEN</div>
+    <div class="value" id="screen"></div>
+   </div>
+   <div class="info">
+    <div class="label">ROW</div>
+    <div class="value" id="row"></div>
+   </div>
+   <div class="info">
+    <div class="label">SEAT NUMBER</div>
+    <div class="value" id="seat"></div>
+   </div>
+   <p class="status">✓ Seat successfully identified</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Food Menu</h2>
+  <p class="note" id="menuMessage">
+   Food menu will be connected in the next development step.
+  </p>
+ </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+ apiKey: "AIzaSyDUeq2m1tH5KfLPwcFYiKxEtPxaGl2IclY",
+ authDomain: "golden-screen-62021.firebaseapp.com",
+ projectId: "golden-screen-62021",
+ storageBucket: "golden-screen-62021.firebasestorage.app",
+ messagingSenderId: "968177098208",
+ appId: "1:968177098208:web:3a912b2768600b5d219f85"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+function showError(message){
+ document.getElementById("heading").textContent="Unable to open seat";
+ document.getElementById("message").textContent=message;
+ document.getElementById("message").className="error";
+}
+
+async function loadSeat(){
+ const token = new URLSearchParams(location.search).get("q");
+
+ if(!token){
+  showError("QR URL ನಲ್ಲಿ seat token ಇಲ್ಲ. ಸರಿಯಾದ seat QR scan ಮಾಡಿ.");
+  return;
+ }
+
+ try{
+  const doc = await db.collection("food_qr_tokens").doc(token).get();
+
+  if(!doc.exists){
+   showError("ಈ Seat URL ಸರಿಯಾಗಿಲ್ಲ ಅಥವಾ seat ದಾಖಲೆ ಲಭ್ಯವಿಲ್ಲ.");
+   return;
+  }
+
+  const data = doc.data();
+
+  if(data.active !== true){
+   showError("ಈ Seat ಪ್ರಸ್ತುತ inactive ಆಗಿದೆ. Theatre staff ಅನ್ನು ಸಂಪರ್ಕಿಸಿ.");
+   return;
+  }
+
+  document.getElementById("theatre").textContent =
+   data.theatreName || "Theatre";
+
+  document.getElementById("screen").textContent =
+   data.screenName || "Screen";
+
+  document.getElementById("row").textContent =
+   data.row || "-";
+
+  document.getElementById("seat").textContent =
+   data.seatLabel || (String(data.row || "") + String(data.seatNumber || ""));
+
+  document.getElementById("heading").textContent="Your Seat Confirmed";
+  document.getElementById("message").textContent=
+   "Please check your theatre and seat details below.";
+
+  document.getElementById("seatDetails").hidden=false;
+
+ }catch(error){
+  console.error(error);
+  showError("Connection ಅಥವಾ Firestore permission ಸಮಸ್ಯೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
+ }
+}
+
+loadSeat();
+</script>
+</body>
+</html>
