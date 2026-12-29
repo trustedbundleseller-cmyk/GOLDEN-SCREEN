@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<title>GOLDEN SCREEN - Owner Dashboard</title>
+<style>
+:root{
+ --bg:#090a0d;--panel:#15171d;--panel2:#20232b;
+ --gold:#d9b968;--gold2:#f5dfa0;--text:#f5f5f5;
+ --muted:#a2a5ad;--border:#343640;
+ --green:#35c98a;--red:#ff6262;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:#101116;border-bottom:1px solid var(--border);padding:17px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:900;color:var(--gold2)}
+.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:5px}
+.container{max-width:1100px;margin:auto;padding:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:17px;margin-bottom:15px}
+h2{font-size:18px;color:var(--gold2);margin:0 0 14px}
+h3{font-size:14px;color:var(--gold2)}
+p{font-size:13px;color:var(--muted);line-height:1.6}
+label{font-size:12px;color:var(--muted)}
+input,select{width:100%;padding:12px;margin:7px 0 13px;background:#0d0f14;border:1px solid var(--border);color:white;border-radius:9px}
+button{border:0;border-radius:9px;padding:12px 16px;font-size:12px;font-weight:800;cursor:pointer}
+.primary{background:var(--gold);color:#17130a}
+.secondary{background:#292d37;color:white;border:1px solid #414653}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:13px;padding:16px}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:25px;color:var(--gold2);margin-top:9px;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.line{border-bottom:1px solid var(--border);padding:12px 0;font-size:13px}
+.line strong{color:var(--gold2)}
+.tag{background:#153b2d;color:#9af0c9;padding:5px 9px;border-radius:20px;font-size:10px}
+.err{color:#ffaaaa;background:#512326;padding:12px;border-radius:9px;font-size:13px}
+.ok{color:#9af0c9}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:650px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">GS GOLDEN SCREEN
+  <small>THEATRE OWNER DASHBOARD</small>
+ </div>
+ <button id="logoutBtn" class="secondary hidden" onclick="logout()">LOGOUT</button>
+</header>
+
+<div class="container">
+
+<div id="message"></div>
+
+<section id="loginPage" class="card">
+ <h2>Owner Login</h2>
+ <p>Theatre Owner Email ಮತ್ತು Password ಬಳಸಿ Login ಮಾಡಿ.</p>
+ <label>Email Address</label>
+ <input id="email" type="email" placeholder="Owner Email">
+ <label>Password</label>
+ <input id="password" type="password" placeholder="Password">
+ <button class="primary" style="width:100%" onclick="login()">LOGIN</button>
+</section>
+
+<section id="adminPage" class="card hidden">
+ <h2>Admin - Select Theatre</h2>
+ <label>Theatre</label>
+ <select id="theatreSelect" onchange="selectTheatre()">
+  <option value="">Select Theatre</option>
+ </select>
+</section>
+
+<section id="dashboard" class="hidden">
+
+ <div class="card">
+  <div class="row">
+   <div>
+    <h2 id="theatreName">THEATRE</h2>
+    <p>ನಿಮ್ಮ Theatre Food Sales Report</p>
+   </div>
+   <span class="tag">OWNER REPORT</span>
+  </div>
+
+  <label>Report Period</label>
+  <select id="period" onchange="renderReport()">
+   <option value="today">Today</option>
+   <option value="yesterday">Yesterday</option>
+   <option value="7">Last 7 Days</option>
+   <option value="30">Last 30 Days</option>
+   <option value="month">This Month</option>
+   <option value="all">All Records</option>
+   <option value="custom">Custom Date Range</option>
+  </select>
+
+  <div id="customDates" class="grid hidden">
+   <div>
+    <label>From Date</label>
+    <input type="date" id="fromDate" onchange="renderReport()">
+   </div>
+   <div>
+    <label>To Date</label>
+    <input type="date" id="toDate" onchange="renderReport()">
+   </div>
+  </div>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <small>TOTAL FOOD SALES</small>
+   <strong id="totalSales">₹0</strong>
+  </div>
+  <div class="stat">
+   <small>TOTAL ORDERS</small>
+   <strong id="totalOrders">0</strong>
+  </div>
+  <div class="stat">
+   <small>COLLECTED AMOUNT</small>
+   <strong id="collected">₹0</strong>
+  </div>
+  <div class="stat">
+   <small>PENDING PAYMENT</small>
+   <strong id="pending">₹0</strong>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Payment Summary</h2>
+  <div class="line row">
+   <span>Collected</span><strong id="paidOrders">₹0</strong>
+  </div>
+  <div class="line row">
+   <span>Pending</span><strong id="pendingOrders">₹0</strong>
+  </div>
+  <p>Payment Status ಆಧರಿಸಿ ಮೊತ್ತವನ್ನು ವಿಂಗಡಿಸಲಾಗಿದೆ. Pending ಮೊತ್ತವನ್ನು Collected ಎಂದು ಪರಿಗಣಿಸುವುದಿಲ್ಲ.</p>
+ </div>
+
+ <div class="card">
+  <h2>Food Item Sales</h2>
+  <div id="foodReport"><p>Loading...</p></div>
+ </div>
+
+ <div class="card">
+  <h2>Counter-wise Sales</h2>
+  <div id="counterReport"><p>Loading...</p></div>
+ </div>
+
+ <div class="card">
+  <h2>Order Details</h2>
+  <div id="orderReport"><p>Loading...</p></div>
+ </div>
+
+ <button class="secondary" onclick="window.print()">PRINT / SAVE PDF</button>
+
+</section>
+</div>
+
+<footer>GOLDEN SCREEN • OWNER BUSINESS REPORT</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig={
+ apiKey:"AIzaSyDUeq2m1tH5KfLPwcFYiKxEtPxaGl2IclY",
+ authDomain:"golden-screen-62021.firebaseapp.com",
+ projectId:"golden-screen-62021",
+ storageBucket:"golden-screen-62021.firebasestorage.app",
+ messagingSenderId:"968177098208",
+ appId:"1:968177098208:web:3a912b2768600b5d219f85"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth=firebase.auth();
+const db=firebase.firestore();
+const ADMIN_UID="CZWt9YYU84Q1upwxkDwIvQHQoR92";
+
+let currentUser=null;
+let userRole="";
+let selectedTheatreId="";
+let selectedTheatreName="";
+let allOrders=[];
+let orderListener=null;
+let theatres=[];
+
+const $=id=>document.getElementById(id);
+
+function money(n){
+ return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+}
+
+function msg(t,error=false){
+ $("message").innerHTML=
+  '<div class="'+(error?"err":"ok")+'">'+escapeHtml(t)+'</div>';
+}
+
+function escapeHtml(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function login(){
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!email||!password){msg("Email ಮತ್ತು Password ನಮೂದಿಸಿ.",true);return;}
+ auth.signInWithEmailAndPassword(email,password)
+  .catch(e=>msg(e.message,true));
+}
+
+function logout(){
+ if(orderListener)orderListener();
+ auth.signOut();
+}
+
+function showLogin(){
+ $("loginPage").classList.remove("hidden");
+ $("dashboard").classList.add("hidden");
+ $("adminPage").classList.add("hidden");
+ $("logoutBtn").classList.add("hidden");
+}
+
+auth.onAuthStateChanged(async user=>{
+ if(orderListener){orderListener();orderListener=null;}
+ allOrders=[];
+ currentUser=user;
+
+ if(!user){
+  userRole="";
+  selectedTheatreId="";
+  showLogin();
+  return;
+ }
+
+ $("logoutBtn").classList.remove("hidden");
+
+ try{
+  if(user.uid===ADMIN_UID){
+   userRole="admin";
+   await loadAdminTheatres();
+   $("adminPage").classList.remove("hidden");
+   $("dashboard").classList.add("hidden");
+   $("loginPage").classList.add("hidden");
+   return;
+  }
+
+  userRole="theatre";
+
+  const snap=await db.collection("theatres")
+   .where("ownerUid","==",user.uid)
+   .limit(1).get();
+
+  if(snap.empty){
+   msg("ಈ Owner Loginಗೆ Theatre link ಆಗಿಲ್ಲ. Adminರನ್ನು ಸಂಪರ್ಕಿಸಿ.",true);
+   await auth.signOut();
+   return;
+  }
+
+  const d=snap.docs[0];
+  const t=d.data();
+
+  if(t.active===false){
+   msg("Theatre account inactive ಆಗಿದೆ.",true);
+   await auth.signOut();
+   return;
+  }
+
+  selectedTheatreId=d.id;
+  selectedTheatreName=t.name||"Theatre";
+  startDashboard();
+
+ }catch(e){
+  msg("Login error: "+e.message,true);
+ }
+});
+
+async function loadAdminTheatres(){
+ const snap=await db.collection("theatres").get();
+ theatres=snap.docs.map(d=>({id:d.id,...d.data()}));
+ $("theatreSelect").innerHTML=
+  '<option value="">Select Theatre</option>'+
+  theatres.filter(t=>t.active!==false).map(t=>
+   `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name||t.id)}</option>`
+  ).join("");
+}
+
+function selectTheatre(){
+ const id=$("theatreSelect").value;
+ const t=theatres.find(x=>x.id===id);
+ if(!t)return;
+ selectedTheatreId=id;
+ selectedTheatreName=t.name||"Theatre";
+ startDashboard();
+}
+
+function startDashboard(){
+ $("loginPage").classList.add("hidden");
+ $("adminPage").classList.toggle("hidden",userRole!=="admin");
+ $("dashboard").classList.remove("hidden");
+ $("theatreName").textContent=selectedTheatreName;
+ $("period").value="today";
+
+ if(orderListener)orderListener();
+
+ $("orderReport").innerHTML="<p>Loading orders...</p>";
+
+ orderListener=db.collection("food_orders")
+  .where("theatreId","==",selectedTheatreId)
+  .onSnapshot(snap=>{
+   allOrders=snap.docs.map(d=>({id:d.id,...d.data()}));
+   renderReport();
+  },e=>{
+   msg("Sales Report load error: "+e.message,true);
+  });
+}
+
+function getDate(o){
+ const v=o.createdAt;
+ if(v&&typeof v.toDate==="function")return v.toDate();
+ if(v&&v.seconds)return new Date(v.seconds*1000);
+ return null;
+}
+
+function dateStart(d){
+ return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+}
+
+function isPaid(o){
+ return ["paid","success","completed","collected"].includes(
+  String(o.paymentStatus||"").toLowerCase()
+ );
+}
+
+function renderReport(){
+
+ const period=$("period").value;
+ $("customDates").classList.toggle("hidden",period!=="custom");
+
+ const now=new Date();
+ const today=dateStart(now);
+ let from=0;
+ let to=Date.now()+86400000;
+
+ if(period==="today")from=today;
+ if(period==="yesterday"){
+  from=today-86400000;
+  to=today;
+ }
+ if(period==="7")from=today-6*86400000;
+ if(period==="30")from=today-29*86400000;
+ if(period==="month")from=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+
+ if(period==="custom"){
+  const a=$("fromDate").value;
+  const b=$("toDate").value;
+  if(!a||!b){
+   $("orderReport").innerHTML="<p>From Date ಮತ್ತು To Date ಆಯ್ಕೆ ಮಾಡಿ.</p>";
+   return;
+  }
+  from=new Date(a+"T00:00:00").getTime();
+  to=new Date(b+"T23:59:59").getTime()+1;
+  if(from>to){
+   msg("ಸರಿಯಾದ Date Range ಆಯ್ಕೆ ಮಾಡಿ.",true);
+   return;
+  }
+ }
+
+ let orders=allOrders.filter(o=>{
+  const d=getDate(o);
+  if(!d)return false;
+  const t=d.getTime();
+  const validDate=period==="all"||(t>=from&&t<to);
+  const status=String(o.status||"").toLowerCase();
+  return validDate&&!["cancelled","canceled","rejected"].includes(status);
+ });
+
+ let total=0,paid=0,pending=0;
+ const foods={},counters={};
+
+ orders.forEach(o=>{
+  const amount=Number(o.total||0);
+  total+=amount;
+
+  if(isPaid(o))paid+=amount;
+  else pending+=amount;
+
+  const counter=o.counterName||"Other Counter";
+  counters[counter]=(counters[counter]||0)+amount;
+
+  (Array.isArray(o.items)?o.items:[]).forEach(i=>{
+   const name=i.name||i.itemName||"Food Item";
+   const qty=Number(i.quantity||i.qty||1);
+   const value=Number(i.price||0)*qty;
+
+   if(!foods[name])foods[name]={qty:0,sales:0};
+   foods[name].qty+=qty;
+   foods[name].sales+=value;
+  });
+ });
+
+ $("totalSales").textContent=money(total);
+ $("totalOrders").textContent=orders.length;
+ $("collected").textContent=money(paid);
+ $("pending").textContent=money(pending);
+ $("paidOrders").textContent=money(paid);
+ $("pendingOrders").textContent=money(pending);
+
+ const foodRows=Object.entries(foods).sort((a,b)=>b[1].sales-a[1].sales);
+ $("foodReport").innerHTML=foodRows.length
+  ?foodRows.map(([name,v])=>`
+   <div class="line row">
+    <span>${escapeHtml(name)}<br><small>${v.qty} Items Sold</small></span>
+    <strong>${money(v.sales)}</strong>
+   </div>`).join("")
+  :"<p>No food sales in this period.</p>";
+
+ const counterRows=Object.entries(counters).sort((a,b)=>b[1]-a[1]);
+ $("counterReport").innerHTML=counterRows.length
+  ?counterRows.map(([name,value])=>`
+   <div class="line row">
+    <span>${escapeHtml(name)}</span><strong>${money(value)}</strong>
+   </div>`).join("")
+  :"<p>No counter sales.</p>";
+
+ orders.sort((a,b)=>(getDate(b)?.getTime()||0)-(getDate(a)?.getTime()||0));
+
+ $("orderReport").innerHTML=orders.length
+  ?orders.map(o=>`
+   <div class="line">
+    <div class="row">
+     <strong>${escapeHtml(o.orderId||o.id)}</strong>
+     <strong>${money(o.total)}</strong>
+    </div>
+    <small>
+     ${escapeHtml(o.counterName||"Counter")} •
+     ${escapeHtml(o.status||"")} •
+     ${escapeHtml(o.paymentStatus||"Pending")}<br>
+     ${getDate(o)?.toLocaleString("en-IN")||""}
+    </small>
+   </div>`).join("")
+  :"<p>No orders found for this period.</p>";
+}
+</script>
+</body>
+</html>
