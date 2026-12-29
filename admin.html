@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -93,6 +92,8 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
    <div class="grid">
     <div><label>Theatre Name</label><input id="theatreName" placeholder="Golden Cinema"></div>
     <div><label>City</label><input id="theatreCity" placeholder="Bengaluru"></div>
+    <div><label>Theatre Email</label><input id="theatreEmail" type="email" placeholder="theatre@gmail.com" autocomplete="username"></div>
+    <div><label>Theatre Password</label><input id="theatrePassword" type="password" placeholder="Minimum 6 characters" autocomplete="new-password"></div>
     <div><label>Contact Number</label><input id="theatrePhone" type="tel"></div>
     <div><label>Address</label><input id="theatreAddress"></div>
    </div>
@@ -111,7 +112,6 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
    <h2>Management</h2>
    <p id="selectedTheatreText"></p>
 
-   <!-- COUNTER MANAGEMENT -->
    <div class="divider"></div>
    <h2>Counter Management</h2>
    <p>ಈ Theatre‌ಗೆ ಬೇಕಾದಷ್ಟು Counters Add ಮಾಡಬಹುದು. Counter Login ಅಥವಾ Password ಅಗತ್ಯವಿಲ್ಲ.</p>
@@ -125,7 +125,6 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
    <h3>Registered Counters</h3>
    <div id="counterList"><p>Select a theatre.</p></div>
 
-   <!-- SCREEN MANAGEMENT -->
    <div class="divider"></div>
    <h2>Screen & Seat Management</h2>
 
@@ -189,6 +188,11 @@ const firebaseConfig={
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth();
 const db=firebase.firestore();
+
+// Separate Firebase app: create Theatre accounts without signing out the Admin.
+const theatreAccountApp = firebase.apps.find(app => app.name === "theatreAccountCreator")
+  || firebase.initializeApp(firebaseConfig, "theatreAccountCreator");
+const theatreAuth = theatreAccountApp.auth();
 
 const ADMIN_UID="CZWt9YYU84Q1upwxkDwIvQHQoR92";
 
@@ -295,27 +299,61 @@ function renderTheatres(){
   </div>
  `).join("");
 }
-
-async function saveTheatre(){
+ async function saveTheatre(){
  const id=document.getElementById("editTheatreId").value;
  const name=document.getElementById("theatreName").value.trim();
  const city=document.getElementById("theatreCity").value.trim();
+ const email=document.getElementById("theatreEmail").value.trim().toLowerCase();
+ const password=document.getElementById("theatrePassword").value;
  const phone=document.getElementById("theatrePhone").value.trim();
  const address=document.getElementById("theatreAddress").value.trim();
+
  if(!name||!city){showMessage("Theatre Name ಮತ್ತು City ಕಡ್ಡಾಯ.","err");return}
+ if(!id && !email){showMessage("Theatre Email ನಮೂದಿಸಿ.","err");return}
+ if(!id && password.length<6){showMessage("Password ಕನಿಷ್ಠ 6 ಅಕ್ಷರ ಇರಬೇಕು.","err");return}
+ if(!id && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  showMessage("ಸರಿಯಾದ Email Address ನಮೂದಿಸಿ.","err");return;
+ }
+
  const now=firebase.firestore.FieldValue.serverTimestamp();
+ let theatreRef=null;
+ let createdUser=null;
+
  try{
   if(id){
-   await db.collection("theatres").doc(id).update({name,city,phone,address,updatedAt:now});
-   showMessage("Theatre updated.");
-  }else{
-   const ref=await db.collection("theatres").add({
-    name,city,phone,address,active:true,seatCount:0,createdAt:now,updatedAt:now
+   await db.collection("theatres").doc(id).update({
+    name,city,phone,address,updatedAt:now
    });
-   showMessage("Theatre added. ID: "+ref.id);
+   showMessage("Theatre updated. Login Email ಬದಲಾಯಿಸಲಾಗಿಲ್ಲ.");
+  }else{
+   theatreRef=await db.collection("theatres").add({
+    name,city,phone,address,email,
+    active:true,seatCount:0,
+    createdAt:now,updatedAt:now
+   });
+
+   const credential=await theatreAuth.createUserWithEmailAndPassword(email,password);
+   createdUser=credential.user;
+
+   await theatreRef.update({
+    ownerUid:createdUser.uid,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+
+   await theatreAuth.signOut();
+   showMessage("Theatre ಮತ್ತು Theatre Login Account ಯಶಸ್ವಿಯಾಗಿ ರಚಿಸಲಾಗಿದೆ.");
   }
   resetTheatreForm();
- }catch(error){showMessage(error.message,"err")}
+ }catch(error){
+  if(createdUser){
+   try{await createdUser.delete()}catch(deleteError){}
+  }
+  try{await theatreAuth.signOut()}catch(signOutError){}
+  if(theatreRef){
+   try{await theatreRef.delete()}catch(deleteError){}
+  }
+  showMessage(error.message||"Theatre save failed.","err");
+ }
 }
 
 function editTheatre(id){
@@ -324,6 +362,11 @@ function editTheatre(id){
  document.getElementById("editTheatreId").value=id;
  document.getElementById("theatreName").value=t.name||"";
  document.getElementById("theatreCity").value=t.city||"";
+ document.getElementById("theatreEmail").value=t.email||"";
+ document.getElementById("theatreEmail").disabled=true;
+ document.getElementById("theatrePassword").value="";
+ document.getElementById("theatrePassword").disabled=true;
+ document.getElementById("theatrePassword").placeholder="Password cannot be viewed";
  document.getElementById("theatrePhone").value=t.phone||"";
  document.getElementById("theatreAddress").value=t.address||"";
  document.getElementById("theatreFormTitle").textContent="Edit Theatre";
@@ -332,8 +375,11 @@ function editTheatre(id){
 }
 
 function resetTheatreForm(){
- ["editTheatreId","theatreName","theatreCity","theatrePhone","theatreAddress"]
+ ["editTheatreId","theatreName","theatreCity","theatreEmail","theatrePassword","theatrePhone","theatreAddress"]
  .forEach(id=>document.getElementById(id).value="");
+ document.getElementById("theatreEmail").disabled=false;
+ document.getElementById("theatrePassword").disabled=false;
+ document.getElementById("theatrePassword").placeholder="Minimum 6 characters";
  document.getElementById("theatreFormTitle").textContent="Add New Theatre";
  document.getElementById("cancelEditBtn").classList.add("hidden");
 }
@@ -495,8 +541,7 @@ async function deleteCounter(id){
   showMessage("Counter deleted.");
  }catch(error){showMessage(error.message,"err")}
 }
-
-/* SCREEN MANAGEMENT */
+ /* SCREEN MANAGEMENT */
 async function addScreen(){
  if(!selectedTheatreId){showMessage("ಮೊದಲು Theatre ಆಯ್ಕೆ ಮಾಡಿ.","err");return}
  const name=document.getElementById("screenName").value.trim();
