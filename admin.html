@@ -220,7 +220,6 @@ let screenUnsubscribe=null;
 let seatUnsubscribe=null;
 let counterUnsubscribe=null;
 let counterCache=[];
-
 let messageTimer=null;
 
 function showMessage(message,type="ok"){
@@ -247,7 +246,7 @@ function safeJs(value){
  return String(value??"").replace(/\\/g,"\\\\").replace(/'/g,"\\'");
 }
 
-/* ADMIN LOGIN */
+/* ADMIN LOGIN - 15 SECOND TIMEOUT FIX */
 async function login(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
@@ -259,11 +258,31 @@ async function login(){
  }
 
  btn.disabled=true;
- btn.textContent="LOGGING IN...";
+ btn.textContent="CONNECTING TO FIREBASE...";
+
+ let timer=null;
 
  try{
-  const credential=await auth.signInWithEmailAndPassword(email,password);
+  const loginPromise=auth.signInWithEmailAndPassword(email,password);
+
+  const timeoutPromise=new Promise((resolve,reject)=>{
+   timer=setTimeout(()=>{
+    reject(new Error("FIREBASE_TIMEOUT"));
+   },15000);
+  });
+
+  const credential=await Promise.race([
+   loginPromise,
+   timeoutPromise
+  ]);
+
+  if(timer)clearTimeout(timer);
+
   const user=credential.user;
+
+  if(!user){
+   throw new Error("Firebase User ಸಿಗಲಿಲ್ಲ.");
+  }
 
   if(user.uid!==ADMIN_UID){
    await auth.signOut();
@@ -274,22 +293,37 @@ async function login(){
   showMessage("Admin Login ಯಶಸ್ವಿಯಾಗಿದೆ.");
 
  }catch(error){
-  console.error("Admin Login Error:",error);
+  if(timer)clearTimeout(timer);
+
+  console.error("GOLDEN SCREEN LOGIN ERROR:",error);
 
   let msg="Login ವಿಫಲವಾಗಿದೆ: "+(error.message||"Unknown error");
 
-  if(error.code==="auth/invalid-credential" ||
-     error.code==="auth/wrong-password" ||
-     error.code==="auth/user-not-found"){
+  if(error.message==="FIREBASE_TIMEOUT"){
+   msg="15 ಸೆಕೆಂಡ್ ಆದರೂ Firebase response ಬಂದಿಲ್ಲ. Internet ಮತ್ತು Firebase ಪರಿಶೀಲಿಸಿ.";
+  }
+  else if(error.code==="auth/invalid-credential" ||
+          error.code==="auth/wrong-password" ||
+          error.code==="auth/user-not-found"){
    msg="Email ಅಥವಾ Password ತಪ್ಪಾಗಿದೆ.";
-  }else if(error.code==="auth/too-many-requests"){
+  }
+  else if(error.code==="auth/too-many-requests"){
    msg="ಹಲವು ಬಾರಿ ಪ್ರಯತ್ನಿಸಲಾಗಿದೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.";
-  }else if(error.code==="auth/unauthorized-domain"){
-   msg="Firebase Authentication ನಲ್ಲಿ ಈ Website Domain ಅನುಮತಿಸಿಲ್ಲ.";
-  }else if(error.code==="auth/network-request-failed"){
-   msg="Internet connection ಪರಿಶೀಲಿಸಿ.";
-  }else if(error.code==="auth/invalid-api-key"){
-   msg="Firebase API Key ತಪ್ಪಾಗಿದೆ. Firebase Console ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.";
+  }
+  else if(error.code==="auth/unauthorized-domain"){
+   msg="ಈ Website Domain Firebase Authorized Domains ನಲ್ಲಿ ಸೇರಿಸಿಲ್ಲ.";
+  }
+  else if(error.code==="auth/network-request-failed"){
+   msg="Internet connection ಸಮಸ್ಯೆ. Internet ಪರಿಶೀಲಿಸಿ.";
+  }
+  else if(error.code==="auth/invalid-api-key"){
+   msg="Firebase API Key ತಪ್ಪಾಗಿದೆ. Firebase Console ಪರಿಶೀಲಿಸಿ.";
+  }
+  else if(error.code==="auth/operation-not-allowed"){
+   msg="Firebase Authentication ನಲ್ಲಿ Email/Password Login Enable ಮಾಡಿ.";
+  }
+  else if(error.code==="auth/user-disabled"){
+   msg="ಈ Admin Account Disable ಆಗಿದೆ.";
   }
 
   showMessage(msg,"err");
@@ -305,6 +339,7 @@ async function logout(){
   await auth.signOut();
   showMessage("Logout ಯಶಸ್ವಿಯಾಗಿದೆ.");
  }catch(error){
+  console.error("Logout Error:",error);
   showMessage(error.message,"err");
  }
 }
@@ -1109,4 +1144,3 @@ async function toggleSeat(seatId,token,active){
 </script>
 </body>
 </html>
-
