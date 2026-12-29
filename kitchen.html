@@ -55,6 +55,7 @@ h2{font-size:19px;margin:0 0 14px;color:var(--red)}
 </header>
 
 <div class="container">
+
 <section id="loginBox" class="card" style="max-width:430px;margin:40px auto">
  <h2>THEATRE LOGIN</h2>
  <label>THEATRE EMAIL</label>
@@ -86,15 +87,24 @@ h2{font-size:19px;margin:0 0 14px;color:var(--red)}
   <h2>THEATRE DELIVERY PARTNERS</h2>
   <p class="sectionNote">All active partners in this theatre can receive orders from all counters.</p>
   <button id="showPartnerFormBtn" class="green" onclick="togglePartnerForm(true)">+ ADD DELIVERY PARTNER</button>
+
   <div id="partnerForm" class="hidden" style="margin-top:15px">
    <label>PARTNER NAME</label>
    <input id="partnerNameInput" placeholder="Enter partner name">
-   <label>4-DIGIT PIN</label>
-   <input id="partnerPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN">
-   <button id="createPartnerBtn" class="green" onclick="createPartner()">CREATE PARTNER</button>
+
+   <label>PARTNER ID</label>
+   <input id="partnerIdInput" placeholder="Example: partner01" autocomplete="off">
+
+   <label>PASSWORD</label>
+   <input id="partnerPasswordInput" type="password" placeholder="Minimum 6 characters" autocomplete="new-password">
+
+   <p class="sectionNote">Partner ID must contain 3–40 letters, numbers, dots, underscores or hyphens. Password must contain at least 6 characters.</p>
+
+   <button id="createPartnerBtn" class="green" onclick="createPartner()">CREATE PARTNER ACCOUNT</button>
    <button class="gray" onclick="togglePartnerForm(false)">CANCEL</button>
    <div id="partnerMsg"></div>
   </div>
+
   <hr style="border:0;border-top:1px solid #eee;margin:18px 0">
   <h2 style="font-size:16px">THEATRE PARTNERS</h2>
   <div id="partnerList">Loading partners...</div>
@@ -113,7 +123,9 @@ h2{font-size:19px;margin:0 0 14px;color:var(--red)}
   <button onclick="showTab('summary',this)">ITEM SUMMARY</button>
  </div>
 
- <div id="ordersTab"><div class="card"><h2>LIVE CUSTOMER ORDERS</h2><div id="ordersList">Loading orders...</div></div></div>
+ <div id="ordersTab">
+  <div class="card"><h2>LIVE CUSTOMER ORDERS</h2><div id="ordersList">Loading orders...</div></div>
+ </div>
 
  <div id="productsTab" class="hidden">
   <div class="card">
@@ -130,13 +142,16 @@ h2{font-size:19px;margin:0 0 14px;color:var(--red)}
   <div class="card"><h2>THEATRE FOOD MENU</h2><div id="productList">Loading...</div></div>
  </div>
 
- <div id="summaryTab" class="hidden"><div class="card"><h2>TOTAL ITEMS TO PREPARE</h2><p class="sectionNote">Total item quantity in active orders.</p><div id="itemSummary">No active orders</div></div></div>
+ <div id="summaryTab" class="hidden">
+  <div class="card"><h2>TOTAL ITEMS TO PREPARE</h2><p class="sectionNote">Total item quantity in active orders.</p><div id="itemSummary">No active orders</div></div>
+ </div>
 </section>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
 const firebaseConfig={
  apiKey:"AIzaSyDUeq2m1tH5KfLPwcFYiKxEtPxaGl2IclY",
@@ -146,319 +161,783 @@ const firebaseConfig={
  messagingSenderId:"968177098208",
  appId:"1:968177098208:web:3a912b2768600b5d219f85"
 };
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();
 
-let currentUser=null,theatreId=null,theatre=null,counterId=null,counterName="",staffName="";
+firebase.initializeApp(firebaseConfig);
+
+const auth=firebase.auth();
+const db=firebase.firestore();
+
+/*
+  SECONDARY AUTH APP:
+  Creating a delivery account will not log out the theatre owner.
+*/
+let partnerCreatorApp;
+let partnerCreatorAuth;
+
+try{
+ partnerCreatorApp=firebase.initializeApp(firebaseConfig,"PartnerCreator");
+ partnerCreatorAuth=partnerCreatorApp.auth();
+}catch(e){
+ partnerCreatorApp=firebase.app("PartnerCreator");
+ partnerCreatorAuth=partnerCreatorApp.auth();
+}
+
+let currentUser=null,theatreId=null,theatre=null;
+let counterId=null,counterName="",staffName="";
 let products=[],orders=[],partners=[],counters=[],editingId=null;
 let stopProducts=null,stopOrders=null,stopCounters=null,stopPartners=null;
 
 function msg(id,text,type="ok"){
  const el=document.getElementById(id);
- el.className="msg "+type;el.textContent=text;
+ el.className="msg "+type;
+ el.textContent=text;
 }
-async function hashPin(pin){
- const bytes=new TextEncoder().encode(pin);
- const digest=await crypto.subtle.digest("SHA-256",bytes);
- return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+
+function partnerEmail(id){
+ const clean=id.trim().toLowerCase();
+ if(!/^[a-z0-9._-]{3,40}$/.test(clean)){
+  throw new Error("Partner ID must contain 3–40 letters, numbers, dots, underscores or hyphens.");
+ }
+ return clean+"@delivery.goldencinema.app";
 }
+
 async function login(){
  const email=document.getElementById("email").value.trim().toLowerCase();
  const password=document.getElementById("password").value;
- if(!email||!password){msg("loginMsg","Enter your email and password.","err");return;}
- const btn=document.getElementById("loginBtn");btn.disabled=true;
- try{await auth.signInWithEmailAndPassword(email,password);}
- catch(e){msg("loginMsg",e.code+" : "+e.message,"err");}
- finally{btn.disabled=false;}
+
+ if(!email||!password){
+  msg("loginMsg","Enter your email and password.","err");
+  return;
+ }
+
+ const btn=document.getElementById("loginBtn");
+ btn.disabled=true;
+
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+ }catch(e){
+  msg("loginMsg",e.code+" : "+e.message,"err");
+ }finally{
+  btn.disabled=false;
+ }
 }
+
 auth.onAuthStateChanged(async user=>{
- stopListeners();currentUser=user;
+ stopListeners();
+ currentUser=user;
+
  document.getElementById("loginBox").classList.toggle("hidden",!!user);
  document.getElementById("logoutBtn").classList.toggle("hidden",!user);
  document.getElementById("staffBox").classList.add("hidden");
  document.getElementById("dashboard").classList.add("hidden");
+
  if(user)await loadTheatre();
 });
+
 async function loadTheatre(){
  try{
-  const snap=await db.collection("food_theatres").where("ownerEmail","==",currentUser.email.toLowerCase()).limit(1).get();
-  if(snap.empty){await auth.signOut();msg("loginMsg","No theatre registration found.","err");return;}
-  const doc=snap.docs[0];theatreId=doc.id;theatre=doc.data();
-  if(theatre.active!==true){await auth.signOut();msg("loginMsg","This theatre account is inactive.","err");return;}
-  document.getElementById("theatreTitle").textContent=theatre.name+" - "+(theatre.address||"");
-  document.getElementById("staffBox").classList.remove("hidden");loadCounters();
- }catch(e){await auth.signOut().catch(()=>{});msg("loginMsg","Theatre access failed: "+e.message,"err");}
+  if(!currentUser.email)throw new Error("Theatre owner email is missing.");
+
+  const snap=await db.collection("food_theatres")
+   .where("ownerEmail","==",currentUser.email.toLowerCase())
+   .limit(1).get();
+
+  if(snap.empty){
+   await auth.signOut();
+   msg("loginMsg","No theatre registration found.","err");
+   return;
+  }
+
+  const doc=snap.docs[0];
+  theatreId=doc.id;
+  theatre=doc.data();
+
+  if(theatre.active!==true){
+   await auth.signOut();
+   msg("loginMsg","This theatre account is inactive.","err");
+   return;
+  }
+
+  document.getElementById("theatreTitle").textContent=
+   theatre.name+" - "+(theatre.address||"");
+
+  document.getElementById("staffBox").classList.remove("hidden");
+  loadCounters();
+
+ }catch(e){
+  await auth.signOut().catch(()=>{});
+  msg("loginMsg","Theatre access failed: "+e.message,"err");
+ }
 }
+
 function loadCounters(){
  if(stopCounters)stopCounters();
- stopCounters=db.collection("food_counters").where("theatreId","==",theatreId).onSnapshot(snap=>{
-  counters=snap.docs.map(d=>({id:d.id,...d.data()}));
-  const a=document.getElementById("counterSelect"),b=document.getElementById("productCounter");
-  a.innerHTML='<option value="">Select Counter</option>';b.innerHTML='<option value="">Select Counter</option>';
-  counters.filter(c=>c.active!==false).forEach(c=>{a.add(new Option(c.name,c.id));b.add(new Option(c.name,c.id));});
- },e=>msg("staffMsg","Counter load error: "+e.message,"err"));
+
+ stopCounters=db.collection("food_counters")
+  .where("theatreId","==",theatreId)
+  .onSnapshot(snap=>{
+   counters=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+   const a=document.getElementById("counterSelect");
+   const b=document.getElementById("productCounter");
+
+   a.innerHTML='<option value="">Select Counter</option>';
+   b.innerHTML='<option value="">Select Counter</option>';
+
+   counters.filter(c=>c.active!==false).forEach(c=>{
+    a.add(new Option(c.name,c.id));
+    b.add(new Option(c.name,c.id));
+   });
+  },e=>msg("staffMsg","Counter load error: "+e.message,"err"));
 }
+
 function enterDashboard(){
  counterId=document.getElementById("counterSelect").value;
  staffName=document.getElementById("staffName").value.trim();
- if(!counterId||!staffName){msg("staffMsg","Select a counter and enter your staff name.","err");return;}
- const c=counters.find(x=>x.id===counterId);counterName=c?c.name:"Counter";
+
+ if(!counterId||!staffName){
+  msg("staffMsg","Select a counter and enter your staff name.","err");
+  return;
+ }
+
+ const c=counters.find(x=>x.id===counterId);
+ counterName=c?c.name:"Counter";
+
  document.getElementById("welcome").textContent="Welcome, "+staffName;
  document.getElementById("counterInfo").textContent=theatre.name+" / "+counterName;
+
  document.getElementById("staffBox").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
- startListeners();startPartnerListener();
-}
-function stopListeners(){
- [stopProducts,stopOrders,stopCounters,stopPartners].forEach(fn=>{if(fn)fn();});
- stopProducts=stopOrders=stopCounters=stopPartners=null;
-}
-function startListeners(){
- if(stopProducts)stopProducts();if(stopOrders)stopOrders();
- stopProducts=db.collection("food_products").where("theatreId","==",theatreId).onSnapshot(s=>{
-  products=s.docs.map(d=>({id:d.id,...d.data()}));renderProducts();
-  document.getElementById("productCount").textContent=products.filter(p=>p.active!==false).length;
- },e=>console.error(e));
- stopOrders=db.collection("food_orders").where("theatreId","==",theatreId).onSnapshot(s=>{
-  orders=s.docs.map(d=>({id:d.id,...d.data()}));renderOrders();renderSummary();
- },e=>{document.getElementById("ordersList").textContent="Order loading failed: "+e.message;});
+
+ startListeners();
+ startPartnerListener();
 }
 
-/* PARTNER MANAGEMENT */
+function stopListeners(){
+ [stopProducts,stopOrders,stopCounters,stopPartners].forEach(fn=>{
+  if(fn)fn();
+ });
+ stopProducts=stopOrders=stopCounters=stopPartners=null;
+}
+
+function startListeners(){
+ if(stopProducts)stopProducts();
+ if(stopOrders)stopOrders();
+
+ stopProducts=db.collection("food_products")
+  .where("theatreId","==",theatreId)
+  .onSnapshot(s=>{
+   products=s.docs.map(d=>({id:d.id,...d.data()}));
+   renderProducts();
+   document.getElementById("productCount").textContent=
+    products.filter(p=>p.active!==false).length;
+  },e=>console.error(e));
+
+ stopOrders=db.collection("food_orders")
+  .where("theatreId","==",theatreId)
+  .onSnapshot(s=>{
+   orders=s.docs.map(d=>({id:d.id,...d.data()}));
+   renderOrders();
+   renderSummary();
+  },e=>{
+   document.getElementById("ordersList").textContent=
+    "Order loading failed: "+e.message;
+  });
+}
+
+/* DELIVERY PARTNER CREATION */
+
 function togglePartnerForm(show){
  document.getElementById("partnerForm").classList.toggle("hidden",!show);
  document.getElementById("showPartnerFormBtn").classList.toggle("hidden",show);
+
  if(!show){
   document.getElementById("partnerNameInput").value="";
-  document.getElementById("partnerPinInput").value="";
+  document.getElementById("partnerIdInput").value="";
+  document.getElementById("partnerPasswordInput").value="";
   document.getElementById("partnerMsg").textContent="";
  }
 }
+
 function startPartnerListener(){
  if(stopPartners)stopPartners();
- stopPartners=db.collection("food_staff").where("theatreId","==",theatreId).where("role","==","delivery").onSnapshot(s=>{
-  partners=s.docs.map(d=>({id:d.id,...d.data()}));renderPartners();renderOrders();
- },e=>document.getElementById("partnerList").textContent="Partner loading failed: "+e.message);
+
+ stopPartners=db.collection("food_staff")
+  .where("theatreId","==",theatreId)
+  .where("role","==","delivery")
+  .onSnapshot(s=>{
+   partners=s.docs.map(d=>({id:d.id,...d.data()}));
+   renderPartners();
+   renderOrders();
+  },e=>{
+   document.getElementById("partnerList").textContent=
+    "Partner loading failed: "+e.message;
+  });
 }
+
 async function createPartner(){
  const name=document.getElementById("partnerNameInput").value.trim();
- const pin=document.getElementById("partnerPinInput").value.trim();
- if(!name){msg("partnerMsg","Enter partner name.","err");return;}
- if(!/^\d{4}$/.test(pin)){msg("partnerMsg","PIN must contain exactly 4 digits.","err");return;}
- const btn=document.getElementById("createPartnerBtn");btn.disabled=true;
+ const partnerIdInput=document.getElementById("partnerIdInput").value.trim().toLowerCase();
+ const password=document.getElementById("partnerPasswordInput").value;
+
+ if(!name){
+  msg("partnerMsg","Enter partner name.","err");
+  return;
+ }
+
+ if(password.length<6){
+  msg("partnerMsg","Password must contain at least 6 characters.","err");
+  return;
+ }
+
+ let email;
+
  try{
-  const id=await hashPin(pin),ref=db.collection("food_staff").doc(id),old=await ref.get();
-  if(old.exists){msg("partnerMsg","This PIN is already in use.","err");return;}
-  await ref.set({name,role:"delivery",theatreId,theatreName:theatre.name||"",active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:currentUser.uid});
-  msg("partnerMsg","Delivery partner created.");togglePartnerForm(false);
- }catch(e){msg("partnerMsg","Partner creation failed: "+e.message,"err");}
- finally{btn.disabled=false;}
+  email=partnerEmail(partnerIdInput);
+ }catch(e){
+  msg("partnerMsg",e.message,"err");
+  return;
+ }
+
+ const btn=document.getElementById("createPartnerBtn");
+ btn.disabled=true;
+ btn.textContent="CREATING ACCOUNT...";
+
+ let createdUser=null;
+
+ try{
+  // Check if this Partner ID already exists in this theatre.
+  const existing=await db.collection("food_staff")
+   .where("partnerId","==",partnerIdInput)
+   .where("theatreId","==",theatreId)
+   .limit(1).get();
+
+  if(!existing.empty){
+   throw new Error("This Partner ID is already registered.");
+  }
+
+  // Create user in secondary Firebase Auth.
+  // Main theatre owner session remains active.
+  const credential=await partnerCreatorAuth
+   .createUserWithEmailAndPassword(email,password);
+
+  createdUser=credential.user;
+
+  const uid=createdUser.uid;
+
+  // Save staff profile using Firebase UID as document ID.
+  await db.collection("food_staff").doc(uid).set({
+   uid:uid,
+   partnerId:partnerIdInput,
+   loginEmail:email,
+   name:name,
+   role:"delivery",
+   theatreId:theatreId,
+   theatreName:theatre.name||"",
+   active:true,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+   createdBy:currentUser.uid
+  });
+
+  // Sign out only from secondary app.
+  await partnerCreatorAuth.signOut();
+
+  msg("partnerMsg","Partner account created successfully. Partner ID: "+partnerIdInput,"ok");
+  togglePartnerForm(false);
+
+ }catch(e){
+  console.error(e);
+
+  // If Auth account was created but Firestore write failed,
+  // account cleanup is attempted.
+  if(createdUser){
+   try{
+    await createdUser.delete();
+   }catch(cleanupError){
+    console.error("Account cleanup failed:",cleanupError);
+   }
+  }
+
+  msg("partnerMsg","Partner creation failed: "+e.message,"err");
+
+ }finally{
+  btn.disabled=false;
+  btn.textContent="CREATE PARTNER ACCOUNT";
+ }
 }
+
 function renderPartners(){
- const el=document.getElementById("partnerList");el.innerHTML="";
- if(!partners.length){el.textContent="No delivery partners added.";return;}
+ const el=document.getElementById("partnerList");
+ el.innerHTML="";
+
+ if(!partners.length){
+  el.textContent="No delivery partners added.";
+  return;
+ }
+
  partners.forEach(p=>{
-  const box=document.createElement("div");box.className="partnerCard";
-  const top=document.createElement("div");top.className="partnerTop";
-  const info=document.createElement("div"),name=document.createElement("b");
+  const box=document.createElement("div");
+  box.className="partnerCard";
+
+  const top=document.createElement("div");
+  top.className="partnerTop";
+
+  const info=document.createElement("div");
+  const name=document.createElement("b");
   name.textContent=p.name||"Delivery Partner";
-  const state=document.createElement("small");state.textContent="Theatre-wide delivery pool";
-  info.append(name,state);
-  const badge=document.createElement("span");badge.className="badge";badge.textContent=p.active===false?"INACTIVE":"ACTIVE";
+
+  const id=document.createElement("small");
+  id.textContent="Partner ID: "+(p.partnerId||"-");
+
+  const state=document.createElement("small");
+  state.textContent="Theatre-wide delivery pool";
+
+  info.append(name,id,state);
+
+  const badge=document.createElement("span");
+  badge.className="badge";
+  badge.textContent=p.active===false?"INACTIVE":"ACTIVE";
+
   top.append(info,badge);
-  const actions=document.createElement("div");actions.className="actions";
-  const toggle=document.createElement("button");toggle.className=p.active===false?"green":"orange";
-  toggle.textContent=p.active===false?"ENABLE PARTNER":"DISABLE PARTNER";toggle.onclick=()=>togglePartner(p);
-  actions.append(toggle);box.append(top,actions);el.append(box);
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const toggle=document.createElement("button");
+  toggle.className=p.active===false?"green":"orange";
+  toggle.textContent=p.active===false?"ENABLE PARTNER":"DISABLE PARTNER";
+  toggle.onclick=()=>togglePartner(p);
+
+  actions.append(toggle);
+  box.append(top,actions);
+  el.append(box);
  });
 }
+
 async function togglePartner(p){
- try{await db.collection("food_staff").doc(p.id).update({active:p.active===false,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});}
- catch(e){alert("Partner update failed: "+e.message);}
+ try{
+  await db.collection("food_staff").doc(p.id).update({
+   active:p.active===false,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+ }catch(e){
+  alert("Partner update failed: "+e.message);
+ }
 }
 
 /* TABS */
+
 function showTab(tab,button){
- ["orders","products","summary"].forEach(x=>document.getElementById(x+"Tab").classList.toggle("hidden",x!==tab));
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));button.classList.add("active");
+ ["orders","products","summary"].forEach(x=>{
+  document.getElementById(x+"Tab").classList.toggle("hidden",x!==tab);
+ });
+
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
 }
 
 /* PRODUCTS */
+
 function renderProducts(){
- const el=document.getElementById("productList");el.innerHTML="";
- if(!products.length){el.textContent="No food items added.";return;}
+ const el=document.getElementById("productList");
+ el.innerHTML="";
+
+ if(!products.length){
+  el.textContent="No food items added.";
+  return;
+ }
+
  products.forEach(p=>{
-  const wrap=document.createElement("div");wrap.className="product";
-  const img=document.createElement("img");img.src=p.image||"https://placehold.co/100?text=Food";img.onerror=()=>img.src="https://placehold.co/100?text=Food";
-  const info=document.createElement("div");info.className="productInfo";
-  const title=document.createElement("b");title.textContent=p.name||"Food";
-  const price=document.createElement("small");price.textContent="₹"+Number(p.price||0)+" • "+(p.active===false?"OUT OF STOCK":"AVAILABLE");
-  const c=counters.find(x=>x.id===p.counterId),counter=document.createElement("small");counter.textContent=" • "+(c?c.name:"No counter");
-  const actions=document.createElement("div");actions.className="actions";
-  const edit=document.createElement("button");edit.className="dark";edit.textContent="EDIT";edit.onclick=()=>editProduct(p.id);
-  const toggle=document.createElement("button");toggle.className=p.active===false?"green":"orange";toggle.textContent=p.active===false?"ENABLE":"OUT OF STOCK";toggle.onclick=()=>toggleProduct(p);
-  const remove=document.createElement("button");remove.className="gray";remove.textContent="REMOVE";remove.onclick=()=>removeProduct(p.id);
-  actions.append(edit,toggle,remove);info.append(title,price,counter,actions);wrap.append(img,info);el.append(wrap);
+  const wrap=document.createElement("div");
+  wrap.className="product";
+
+  const img=document.createElement("img");
+  img.src=p.image||"https://placehold.co/100?text=Food";
+  img.onerror=()=>img.src="https://placehold.co/100?text=Food";
+
+  const info=document.createElement("div");
+  info.className="productInfo";
+
+  const title=document.createElement("b");
+  title.textContent=p.name||"Food";
+
+  const price=document.createElement("small");
+  price.textContent="₹"+Number(p.price||0)+" • "+
+   (p.active===false?"OUT OF STOCK":"AVAILABLE");
+
+  const c=counters.find(x=>x.id===p.counterId);
+  const counter=document.createElement("small");
+  counter.textContent=" • "+(c?c.name:"No counter");
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const edit=document.createElement("button");
+  edit.className="dark";
+  edit.textContent="EDIT";
+  edit.onclick=()=>editProduct(p.id);
+
+  const toggle=document.createElement("button");
+  toggle.className=p.active===false?"green":"orange";
+  toggle.textContent=p.active===false?"ENABLE":"OUT OF STOCK";
+  toggle.onclick=()=>toggleProduct(p);
+
+  const remove=document.createElement("button");
+  remove.className="gray";
+  remove.textContent="REMOVE";
+  remove.onclick=()=>removeProduct(p.id);
+
+  actions.append(edit,toggle,remove);
+  info.append(title,price,counter,actions);
+  wrap.append(img,info);
+  el.append(wrap);
  });
 }
+
 async function saveProduct(){
- const name=document.getElementById("pName").value.trim(),price=Number(document.getElementById("pPrice").value);
- const image=document.getElementById("pImage").value.trim(),productCounterId=document.getElementById("productCounter").value;
- if(!name||!Number.isFinite(price)||price<=0||!productCounterId){msg("productMsg","Enter item name, valid price and select a counter.","err");return;}
- const btn=document.getElementById("saveProductBtn");btn.disabled=true;
+ const name=document.getElementById("pName").value.trim();
+ const price=Number(document.getElementById("pPrice").value);
+ const image=document.getElementById("pImage").value.trim();
+ const productCounterId=document.getElementById("productCounter").value;
+
+ if(!name||!Number.isFinite(price)||price<=0||!productCounterId){
+  msg("productMsg","Enter item name, valid price and select a counter.","err");
+  return;
+ }
+
+ const btn=document.getElementById("saveProductBtn");
+ btn.disabled=true;
+
  try{
-  const data={theatreId,counterId:productCounterId,name,price,image,active:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
-  if(editingId){await db.collection("food_products").doc(editingId).update(data);msg("productMsg","Food item updated.");}
-  else{data.createdAt=firebase.firestore.FieldValue.serverTimestamp();data.createdBy=currentUser.uid;await db.collection("food_products").add(data);msg("productMsg","Food item added.");}
+  const data={
+   theatreId,
+   counterId:productCounterId,
+   name,
+   price,
+   image,
+   active:true,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  if(editingId){
+   await db.collection("food_products").doc(editingId).update(data);
+   msg("productMsg","Food item updated.");
+  }else{
+   data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+   data.createdBy=currentUser.uid;
+   await db.collection("food_products").add(data);
+   msg("productMsg","Food item added.");
+  }
+
   cancelEdit();
- }catch(e){msg("productMsg","Save failed: "+e.message,"err");}
- finally{btn.disabled=false;}
-}
-function editProduct(id){
- const p=products.find(x=>x.id===id);if(!p)return;editingId=id;
- document.getElementById("pName").value=p.name||"";document.getElementById("pPrice").value=p.price||"";
- document.getElementById("pImage").value=p.image||"";document.getElementById("productCounter").value=p.counterId||"";
- document.getElementById("saveProductBtn").textContent="UPDATE ITEM";document.getElementById("cancelEditBtn").classList.remove("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function cancelEdit(){
- editingId=null;["pName","pPrice","pImage"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("productCounter").value="";document.getElementById("saveProductBtn").textContent="SAVE FOOD ITEM";
- document.getElementById("cancelEditBtn").classList.add("hidden");
-}
-async function toggleProduct(p){
- try{await db.collection("food_products").doc(p.id).update({active:p.active===false,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});}
- catch(e){msg("productMsg",e.message,"err");}
-}
-async function removeProduct(id){
- if(!confirm("Delete this food item?"))return;
- try{await db.collection("food_products").doc(id).delete();}catch(e){msg("productMsg",e.message,"err");}
+
+ }catch(e){
+  msg("productMsg","Save failed: "+e.message,"err");
+ }finally{
+  btn.disabled=false;
+ }
 }
 
-/* AUTOMATIC DELIVERY ASSIGNMENT */
-function itemCount(o){
- return (o.items||[]).reduce((n,i)=>n+Number(i.quantity||1),0);
+function editProduct(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ editingId=id;
+ document.getElementById("pName").value=p.name||"";
+ document.getElementById("pPrice").value=p.price||"";
+ document.getElementById("pImage").value=p.image||"";
+ document.getElementById("productCounter").value=p.counterId||"";
+
+ document.getElementById("saveProductBtn").textContent="UPDATE ITEM";
+ document.getElementById("cancelEditBtn").classList.remove("hidden");
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+
+function cancelEdit(){
+ editingId=null;
+
+ ["pName","pPrice","pImage"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ document.getElementById("productCounter").value="";
+ document.getElementById("saveProductBtn").textContent="SAVE FOOD ITEM";
+ document.getElementById("cancelEditBtn").classList.add("hidden");
+}
+
+async function toggleProduct(p){
+ try{
+  await db.collection("food_products").doc(p.id).update({
+   active:p.active===false,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+ }catch(e){
+  msg("productMsg",e.message,"err");
+ }
+}
+
+async function removeProduct(id){
+ if(!confirm("Delete this food item?"))return;
+
+ try{
+  await db.collection("food_products").doc(id).delete();
+ }catch(e){
+  msg("productMsg",e.message,"err");
+ }
+}
+
+/* DELIVERY TEAM ASSIGNMENT */
+
+function itemCount(o){
+ return (o.items||[]).reduce((n,i)=>n+Number(i.quantity||i.qty||1),0);
+}
+
 function requiredPartners(o){
  const n=itemCount(o);
  return n<=2?1:n<=5?2:3;
 }
-function activeLoad(partnerId){
+
+function activeLoad(id){
  return orders.filter(o=>
   !["delivered","cancelled"].includes(o.orderStatus)&&
   Array.isArray(o.assignedDeliveryStaffIds)&&
-  o.assignedDeliveryStaffIds.includes(partnerId)
+  o.assignedDeliveryStaffIds.includes(id)
  ).length;
 }
+
 function selectTeam(o){
  const need=requiredPartners(o);
+
  const available=partners.filter(p=>p.active===true);
+
  if(available.length<need)return null;
+
  const sorted=available.map(p=>({
-  ...p,load:activeLoad(p.id),
-  smallCount:orders.filter(x=>
-   x.orderStatus==="out_for_delivery"&&
-   itemCount(x)<=2&&
-   (x.assignedDeliveryStaffIds||[]).includes(p.id)
-  ).length
- })).sort((a,b)=>a.load-b.load||a.smallCount-b.smallCount);
+  ...p,
+  load:activeLoad(p.id)
+ })).sort((a,b)=>a.load-b.load);
+
  const chosen=[];
+
  for(const p of sorted){
   if(chosen.length>=need)break;
-  if(itemCount(o)<=2&&p.smallCount>=4)continue;
   chosen.push(p);
  }
+
  return chosen.length===need?chosen:null;
 }
+
 async function autoAssign(o){
- if(o.assignedDeliveryStaffIds&&o.assignedDeliveryStaffIds.length)return;
- const team=selectTeam(o);
- if(!team){
-  alert("Not enough available delivery partners or trip capacity.");
+ if(o.assignedDeliveryStaffIds&&o.assignedDeliveryStaffIds.length){
+  alert("This order already has a delivery team.");
   return;
  }
+
+ if(o.pickupStatus==="picked_up"||o.teamLockedAt){
+  alert("This order's team is locked.");
+  return;
+ }
+
+ const team=selectTeam(o);
+
+ if(!team){
+  alert("Not enough active delivery partners.");
+  return;
+ }
+
  const ids=team.map(p=>p.id);
  const teamData=team.map(p=>({id:p.id,name:p.name}));
+
  try{
   await db.collection("food_orders").doc(o.id).update({
    assignedDeliveryStaffIds:ids,
    deliveryTeam:teamData,
    assignedDeliveryStaff:ids[0],
    assignedDeliveryStaffName:team[0].name,
-   assignedDeliveryCounterId:counterId,
-   assignedDeliveryCounterName:counterName,
    assignedAt:firebase.firestore.FieldValue.serverTimestamp(),
    assignedBy:currentUser.uid,
    pickupStatus:"waiting",
    teamLockedAt:null
   });
+
   alert("Delivery team assigned: "+team.map(p=>p.name).join(", "));
- }catch(e){alert("Assignment failed: "+e.message);}
+
+ }catch(e){
+  alert("Assignment failed: "+e.message);
+ }
 }
+
+/* ORDERS */
+
 function renderOrders(){
  const el=document.getElementById("ordersList");
- const active=orders.filter(o=>!["delivered","cancelled"].includes(o.orderStatus));
- document.getElementById("newCount").textContent=active.filter(o=>o.orderStatus==="pending").length;
- document.getElementById("readyCount").textContent=active.filter(o=>o.orderStatus==="ready").length;
- document.getElementById("salesTotal").textContent="₹"+orders.reduce((s,o)=>s+Number(o.totalAmount||0),0).toFixed(2);
+
+ const active=orders.filter(o=>
+  !["delivered","cancelled"].includes(o.orderStatus)
+ );
+
+ document.getElementById("newCount").textContent=
+  active.filter(o=>o.orderStatus==="pending").length;
+
+ document.getElementById("readyCount").textContent=
+  active.filter(o=>o.orderStatus==="ready").length;
+
+ document.getElementById("salesTotal").textContent=
+  "₹"+orders.reduce((s,o)=>s+Number(o.totalAmount||0),0).toFixed(2);
+
  el.innerHTML="";
- if(!active.length){el.textContent="No active orders.";return;}
- active.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
+ if(!active.length){
+  el.textContent="No active orders.";
+  return;
+ }
+
+ active.sort((a,b)=>
+  (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
+ );
+
  active.forEach(o=>{
-  const box=document.createElement("div");box.className="order";
-  const top=document.createElement("div");top.className="orderTop";
-  const heading=document.createElement("b");heading.textContent="Seat "+(o.seatNumber||"-")+" / Screen "+(o.screenId||"-");
-  const badge=document.createElement("span");badge.className="badge";badge.textContent=(o.orderStatus||"pending").toUpperCase();
+  const box=document.createElement("div");
+  box.className="order";
+
+  const top=document.createElement("div");
+  top.className="orderTop";
+
+  const heading=document.createElement("b");
+  heading.textContent="Seat "+(o.seatNumber||"-")+
+   " / Screen "+(o.screenId||"-");
+
+  const badge=document.createElement("span");
+  badge.className="badge";
+  badge.textContent=(o.orderStatus||"pending").toUpperCase();
+
   top.append(heading,badge);
-  const details=document.createElement("div");details.className="orderItems";
-  (o.items||[]).forEach(i=>{const line=document.createElement("div");line.textContent=i.name+" × "+i.quantity+" = ₹"+Number(i.subtotal||0).toFixed(2);details.append(line);});
-  const payment=document.createElement("p");payment.style.fontSize="12px";payment.textContent="Payment: "+(o.paymentMethod||"-")+" / "+(o.paymentStatus||"-")+" / Delivery: "+(o.deliveryType||"-");
-  const amount=document.createElement("b");amount.textContent="Total: ₹"+Number(o.totalAmount||0).toFixed(2);
-  const actions=document.createElement("div");actions.className="actions";
+
+  const details=document.createElement("div");
+  details.className="orderItems";
+
+  (o.items||[]).forEach(i=>{
+   const line=document.createElement("div");
+   line.textContent=(i.name||"Item")+" × "+
+    Number(i.quantity||i.qty||1)+" = ₹"+
+    Number(i.subtotal||0).toFixed(2);
+   details.append(line);
+  });
+
+  const payment=document.createElement("p");
+  payment.style.fontSize="12px";
+  payment.textContent="Payment: "+(o.paymentMethod||"-")+
+   " / "+(o.paymentStatus||"-")+
+   " / Delivery: "+(o.deliveryType||"-");
+
+  const amount=document.createElement("b");
+  amount.textContent="Total: ₹"+Number(o.totalAmount||0).toFixed(2);
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
   if(o.orderStatus==="pending"){
-   const b=document.createElement("button");b.className="orange";b.textContent="PREPARING";b.onclick=()=>updateOrder(o.id,"preparing");actions.append(b);
+   const b=document.createElement("button");
+   b.className="orange";
+   b.textContent="PREPARING";
+   b.onclick=()=>updateOrder(o.id,"preparing");
+   actions.append(b);
   }
+
   if(["pending","preparing"].includes(o.orderStatus)){
-   const b=document.createElement("button");b.className="green";b.textContent="READY";b.onclick=()=>updateOrder(o.id,"ready");actions.append(b);
+   const b=document.createElement("button");
+   b.className="green";
+   b.textContent="READY";
+   b.onclick=()=>updateOrder(o.id,"ready");
+   actions.append(b);
   }
+
   if(o.orderStatus==="ready"){
-   const b=document.createElement("button");b.className="green";b.textContent=o.assignedDeliveryStaffIds?.length?"TEAM ASSIGNED":"AUTO ASSIGN TEAM";
-   b.disabled=!!(o.assignedDeliveryStaffIds&&o.assignedDeliveryStaffIds.length);
-   b.onclick=()=>autoAssign(o);actions.append(b);
-   const team=document.createElement("div");team.className="sectionNote";
-   team.textContent=o.deliveryTeam?.length?"Team: "+o.deliveryTeam.map(p=>p.name).join(", "):"Delivery team not assigned.";
+   const assigned=Array.isArray(o.assignedDeliveryStaffIds)&&
+    o.assignedDeliveryStaffIds.length>0;
+
+   const b=document.createElement("button");
+   b.className="green";
+   b.textContent=assigned?"TEAM ASSIGNED":"AUTO ASSIGN TEAM";
+   b.disabled=assigned;
+   b.onclick=()=>autoAssign(o);
+   actions.append(b);
+
+   const team=document.createElement("div");
+   team.className="sectionNote";
+   team.textContent=o.deliveryTeam?.length
+    ?"Team: "+o.deliveryTeam.map(p=>p.name).join(", ")
+    :"Delivery team not assigned.";
    actions.append(team);
   }
+
   if(o.pickupStatus==="picked_up"){
-   const t=document.createElement("div");t.className="sectionNote";t.textContent="PICKED UP — TEAM LOCKED";actions.append(t);
+   const t=document.createElement("div");
+   t.className="sectionNote";
+   t.textContent="PICKED UP — TEAM LOCKED";
+   actions.append(t);
   }
-  box.append(top,details,payment,amount,actions);el.append(box);
+
+  box.append(top,details,payment,amount,actions);
+  el.append(box);
  });
 }
+
 async function updateOrder(id,status){
  try{
   await db.collection("food_orders").doc(id).update({
-   orderStatus:status,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
-   updatedBy:currentUser.uid,counterId,counterName,staffName
+   orderStatus:status,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+   updatedBy:currentUser.uid,
+   counterId,
+   counterName,
+   staffName
   });
- }catch(e){alert("Order update failed: "+e.message);}
+ }catch(e){
+  alert("Order update failed: "+e.message);
+ }
 }
+
 function renderSummary(){
  const totals={};
- orders.filter(o=>["pending","preparing"].includes(o.orderStatus)).forEach(o=>(o.items||[]).forEach(i=>{
-  const name=i.name||"Item";totals[name]=(totals[name]||0)+Number(i.quantity||0);
+
+ orders.filter(o=>
+  ["pending","preparing"].includes(o.orderStatus)
+ ).forEach(o=>(o.items||[]).forEach(i=>{
+  const name=i.name||"Item";
+  totals[name]=(totals[name]||0)+Number(i.quantity||i.qty||0);
  }));
- const el=document.getElementById("itemSummary"),entries=Object.entries(totals);
- if(!entries.length){el.textContent="No items waiting for preparation.";return;}
+
+ const el=document.getElementById("itemSummary");
+ const entries=Object.entries(totals);
+
+ if(!entries.length){
+  el.textContent="No items waiting for preparation.";
+  return;
+ }
+
  el.innerHTML="";
+
  entries.sort((a,b)=>b[1]-a[1]).forEach(([name,qty])=>{
-  const row=document.createElement("div");row.style.cssText="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #eee";
-  const n=document.createElement("b");n.textContent=name;const q=document.createElement("strong");q.style.color="var(--red)";q.textContent=qty+" Qty";
-  row.append(n,q);el.append(row);
+  const row=document.createElement("div");
+  row.style.cssText="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #eee";
+
+  const n=document.createElement("b");
+  n.textContent=name;
+
+  const q=document.createElement("strong");
+  q.style.color="var(--red)";
+  q.textContent=qty+" Qty";
+
+  row.append(n,q);
+  el.append(row);
  });
 }
+
 async function logout(){
- stopListeners();await auth.signOut();
+ stopListeners();
+ await auth.signOut();
 }
 </script>
 </body>
