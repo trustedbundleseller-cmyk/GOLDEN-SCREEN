@@ -22,10 +22,7 @@ header{
  align-items:center;gap:12px;flex-wrap:wrap
 }
 .logo{font-size:20px;font-weight:900;color:var(--gold2)}
-.logo small{
- display:block;color:var(--muted);font-size:10px;
- letter-spacing:3px;margin-top:5px
-}
+.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:5px}
 .container{max-width:1050px;margin:auto;padding:16px}
 .card{
  background:var(--panel);border:1px solid var(--border);
@@ -53,130 +50,60 @@ button:disabled{opacity:.5}
 .hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-#message{
- display:none;padding:12px;border-radius:10px;
- margin-bottom:13px;font-size:13px
-}
+#message{display:none;padding:12px;border-radius:10px;margin-bottom:13px;font-size:13px}
 #message.ok{display:block;background:#153b2d;color:#9af0c9}
 #message.err{display:block;background:#512326;color:#ffb9b9}
 .counterCard,.optionCard{
  background:linear-gradient(145deg,#20232b,#111319);
- border:1px solid var(--border);border-radius:15px;
- padding:20px;cursor:pointer
+ border:1px solid var(--border);border-radius:15px;padding:20px;cursor:pointer
 }
 .counterCard:hover,.optionCard:hover{border-color:var(--gold)}
 .counterIcon,.optionCard .symbol{font-size:28px;margin-bottom:12px}
-.counterCard strong,.optionCard strong{
- display:block;color:var(--gold2);font-size:16px
-}
+.counterCard strong,.optionCard strong{display:block;color:var(--gold2);font-size:16px}
 .counterCard small{display:block;color:var(--muted);margin-top:7px}
 .optionCard{min-height:145px}
 .optionCard p{margin-bottom:0}
-.topline{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;flex-wrap:wrap
-}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .back{margin-bottom:15px}
-.tag{
- display:inline-block;padding:6px 10px;border-radius:20px;
- background:#153b2d;color:#9af0c9;font-size:10px
-}
+.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#153b2d;color:#9af0c9;font-size:10px}
 .tag.off{background:#412527;color:#ffaaaa}
-.item{
- display:flex;gap:13px;align-items:center;
- padding:14px 0;border-bottom:1px solid var(--border)
-}
-.item img{
- width:82px;height:76px;object-fit:cover;
- border-radius:10px;background:#292d37
-}
+.item{display:flex;gap:13px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.item img{width:82px;height:76px;object-fit:cover;border-radius:10px;background:#292d37}
 .itemInfo{flex:1;min-width:0}
 .itemInfo strong{color:var(--gold2);font-size:14px}
-.itemInfo small{
- display:block;color:var(--muted);margin-top:5px;font-size:11px
-}
+.itemInfo small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
 .price{font-weight:900;color:var(--gold2);margin-top:7px}
-.preview{
- width:100%;max-height:180px;object-fit:contain;
- background:#0d0f14;border-radius:10px;margin:8px 0
-}
-.order{
- background:#20232b;border:1px solid var(--border);
- border-radius:13px;padding:15px;margin:12px 0
-}
+.preview{width:100%;max-height:180px;object-fit:contain;background:#0d0f14;border-radius:10px;margin:8px 0}
+.order{background:#20232b;border:1px solid var(--border);border-radius:13px;padding:15px;margin:12px 0}
 .orderTop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .order strong{color:var(--gold2)}
 .orderItems{font-size:13px;line-height:1.9;color:#ddd;margin:12px 0}
 .orderMeta{font-size:11px;color:var(--muted);line-height:1.9}
-.orderStatus{
- display:inline-block;padding:6px 10px;border-radius:20px;
- background:#493b1b;color:var(--gold2);font-size:10px
-}
+.orderStatus{display:inline-block;padding:6px 10px;border-radius:20px;background:#493b1b;color:var(--gold2);font-size:10px}
 .orderStatus.preparing{background:#263b52;color:#a9d5ff}
 .orderStatus.isready{background:#153b2d;color:#9af0c9}
-.summaryStats{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px;margin-bottom:18px
-}
-.statBox{
- background:#20232b;border:1px solid #49424a;
- border-radius:13px;padding:16px;text-align:center
-}
-.statBox strong{
- display:block;font-size:27px;color:var(--gold2);margin-bottom:5px
-}
+.summaryStats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+.statBox{background:#20232b;border:1px solid #49424a;border-radius:13px;padding:16px;text-align:center}
+.statBox strong{display:block;font-size:27px;color:var(--gold2);margin-bottom:5px}
 .statBox small{color:var(--muted);font-size:11px}
-.foodSummaryGrid{
- display:grid;grid-template-columns:repeat(2,1fr);gap:11px
-}
-.foodSummary{
- display:flex;align-items:center;gap:12px;
- background:#20232b;border:1px solid var(--border);
- border-radius:12px;padding:12px;min-width:0
-}
-.foodSummary img,.foodEmoji{
- width:58px;height:58px;object-fit:cover;
- border-radius:9px;background:#101116
-}
-.foodEmoji{
- display:flex;align-items:center;justify-content:center;font-size:29px
-}
+.foodSummaryGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.foodSummary{display:flex;align-items:center;gap:12px;background:#20232b;border:1px solid var(--border);border-radius:12px;padding:12px;min-width:0}
+.foodSummary img,.foodEmoji{width:58px;height:58px;object-fit:cover;border-radius:9px;background:#101116}
+.foodEmoji{display:flex;align-items:center;justify-content:center;font-size:29px}
 .foodSummaryInfo{flex:1;min-width:0}
-.foodSummaryInfo strong{
- display:block;color:#fff;font-size:13px;overflow-wrap:anywhere
-}
-.foodSummaryInfo small{
- display:block;color:var(--muted);font-size:10px;margin-top:5px
-}
+.foodSummaryInfo strong{display:block;color:#fff;font-size:13px;overflow-wrap:anywhere}
+.foodSummaryInfo small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
 .foodQty{font-size:23px;font-weight:900;color:var(--gold2)}
-.sectionTitle{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px
-}
+.sectionTitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px}
 .sectionTitle h2{margin:0}
-.readyPanel{
- background:#101c17;border:1px solid #286247;
- border-radius:15px;padding:15px;margin-top:20px
-}
-.readyOrder{
- background:#202b25;border:1px solid #286247;
- border-radius:12px;padding:14px;margin:10px 0
-}
+.readyPanel{background:#101c17;border:1px solid #286247;border-radius:15px;padding:15px;margin-top:20px}
+.readyOrder{background:#202b25;border:1px solid #286247;border-radius:12px;padding:14px;margin:10px 0}
 .readyOrder strong{color:#9af0c9}
-.emptyOrders{
- text-align:center;padding:22px;color:var(--muted);
- background:#171920;border-radius:12px;font-size:13px
-}
-.staffRow{
- background:#20232b;border:1px solid var(--border);
- padding:13px;border-radius:12px;margin:9px 0
-}
+.emptyOrders{text-align:center;padding:22px;color:var(--muted);background:#171920;border-radius:12px;font-size:13px}
+.staffRow{background:#20232b;border:1px solid var(--border);padding:13px;border-radius:12px;margin:9px 0}
 .staffRow strong{color:var(--gold2)}
 .smallText{font-size:11px;color:var(--muted);line-height:1.8}
-footer{
- text-align:center;color:var(--muted);font-size:11px;
- padding:20px
-}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(max-width:600px){
  .grid,.foodSummaryGrid{grid-template-columns:1fr}
  .container{padding:11px}
@@ -186,14 +113,10 @@ footer{
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">
-  GS GOLDEN SCREEN
-  <small>KITCHEN MANAGEMENT</small>
- </div>
+ <div class="logo">GS GOLDEN SCREEN<small>KITCHEN MANAGEMENT</small></div>
  <div class="actions">
   <span id="roleBadge" class="tag hidden"></span>
   <button id="logoutBtn" class="secondary hidden" onclick="logout()">LOGOUT</button>
@@ -201,254 +124,122 @@ footer{
 </header>
 
 <div class="container">
-
 <div id="message"></div>
 
-<!-- LOGIN -->
 <section id="loginPage" class="card">
  <h2>Kitchen Login</h2>
  <p>Theatre Email ಮತ್ತು Password ಬಳಸಿ Login ಮಾಡಿ.</p>
-
  <label>Email Address</label>
  <input id="email" type="email" placeholder="Email address">
-
  <label>Password</label>
  <input id="password" type="password" placeholder="Password">
-
  <button class="primary" style="width:100%" onclick="login()">LOGIN</button>
 </section>
 
-<!-- ADMIN THEATRE SELECT -->
 <section id="adminPage" class="card hidden">
  <h2>Select Theatre</h2>
-
  <label>Theatre</label>
  <select id="theatreSelect" onchange="adminSelectTheatre()">
   <option value="">Select Theatre</option>
  </select>
-
  <div id="adminCounterTools" class="hidden">
   <hr style="border-color:#343640;margin:18px 0">
   <h3>Admin Counter Management</h3>
-
   <label>New Counter Name</label>
   <input id="newCounterName" placeholder="Example: Counter 1">
-
   <button class="primary" onclick="addCounter()">+ ADD COUNTER</button>
-
   <div id="adminCounterList"></div>
  </div>
 </section>
 
-<!-- COUNTER HOME -->
 <section id="counterPage" class="hidden">
-
  <div class="card">
   <div class="topline">
-   <div>
-    <h2 id="welcomeTitle">THEATRE KITCHEN</h2>
-    <p id="welcomeSub">Choose your counter</p>
-   </div>
+   <div><h2 id="welcomeTitle">THEATRE KITCHEN</h2><p id="welcomeSub">Choose your counter</p></div>
    <span class="tag">ACTIVE COUNTERS</span>
   </div>
-
   <div id="counterGrid" class="grid"></div>
-
-  <p id="noCounters" class="hidden">
-   Admin ಇನ್ನೂ ಯಾವುದೇ Active Counter create ಮಾಡಿಲ್ಲ.
-  </p>
+  <p id="noCounters" class="hidden">Admin ಇನ್ನೂ ಯಾವುದೇ Active Counter create ಮಾಡಿಲ್ಲ.</p>
  </div>
 
- <!-- DELIVERY PARTNER MANAGEMENT -->
  <section id="deliveryAdminCard" class="card hidden">
-
   <div class="topline">
    <h2>🚚 DELIVERY PARTNER MANAGEMENT</h2>
    <span class="tag">YOUR THEATRE</span>
   </div>
-
-  <p>
-   ನಿಮ್ಮ Theatreಗೆ Delivery Partners ಸೇರಿಸಿ.
-   ಅವರ ID create ಮಾಡಿ, Activate ಅಥವಾ Deactivate ಮಾಡಬಹುದು.
-  </p>
-
+  <p>ನಿಮ್ಮ Theatreಗೆ Delivery Partners ಸೇರಿಸಿ. ಅವರ ID create ಮಾಡಿ, Activate ಅಥವಾ Deactivate ಮಾಡಬಹುದು.</p>
   <label>Delivery Partner Name</label>
   <input id="staffName" placeholder="Delivery Partner Name">
-
   <label>Phone Number (Optional)</label>
   <input id="staffPhone" type="tel" placeholder="Phone number">
-
-  <button class="primary" onclick="createDeliveryStaff()">
-   + ADD DELIVERY PARTNER
-  </button>
-
+  <button class="primary" onclick="createDeliveryStaff()">+ ADD DELIVERY PARTNER</button>
   <hr style="border-color:#343640;margin:20px 0">
-
-  <div class="sectionTitle">
-   <h2>YOUR DELIVERY PARTNERS</h2>
-   <span class="tag">PARTNER LIST</span>
-  </div>
-
-  <div id="staffList">
-   <p>Loading Delivery Partners...</p>
-  </div>
-
+  <div class="sectionTitle"><h2>YOUR DELIVERY PARTNERS</h2><span class="tag">PARTNER LIST</span></div>
+  <div id="staffList"><p>Loading Delivery Partners...</p></div>
  </section>
-
 </section>
 
-<!-- COUNTER MENU -->
 <section id="counterMenuPage" class="hidden">
-
  <button class="secondary back" onclick="goCounters()">← BACK TO COUNTERS</button>
-
  <div class="card">
   <h2 id="counterMenuTitle">COUNTER</h2>
   <p>ನಿಮಗೆ ಬೇಕಾದ ವಿಭಾಗ ಆಯ್ಕೆ ಮಾಡಿ.</p>
-
   <div class="grid">
-
-   <div class="optionCard" onclick="openOrders()">
-    <div class="symbol">📋</div>
-    <strong>ORDERS</strong>
-    <p>ಈ Counterಗೆ ಬಂದ Orders ನೋಡಿ ಮತ್ತು Ready ಮಾಡಿ.</p>
-   </div>
-
-   <div class="optionCard" onclick="openItems()">
-    <div class="symbol">🍔</div>
-    <strong>ITEM ADD / REMOVE</strong>
-    <p>Food Items ಸೇರಿಸಿ, Edit ಮಾಡಿ ಅಥವಾ Delete ಮಾಡಿ.</p>
-   </div>
-
+   <div class="optionCard" onclick="openOrders()"><div class="symbol">📋</div><strong>ORDERS</strong><p>ಈ Counterಗೆ ಬಂದ Orders ನೋಡಿ ಮತ್ತು Ready ಮಾಡಿ.</p></div>
+   <div class="optionCard" onclick="openItems()"><div class="symbol">🍔</div><strong>ITEM ADD / REMOVE</strong><p>Food Items ಸೇರಿಸಿ, Edit ಮಾಡಿ ಅಥವಾ Delete ಮಾಡಿ.</p></div>
   </div>
  </div>
 </section>
 
-<!-- ORDERS -->
 <section id="ordersPage" class="hidden">
-
  <button class="secondary back" onclick="goCounterMenu()">← BACK</button>
-
  <div class="card">
-
-  <div class="topline">
-   <h2 id="ordersTitle">LIVE ORDERS</h2>
-   <span class="tag">LIVE</span>
-  </div>
-
-  <div class="sectionTitle">
-   <h2>📦 PENDING PREPARATION</h2>
-   <span class="tag">NEW + PREPARING</span>
-  </div>
-
+  <div class="topline"><h2 id="ordersTitle">LIVE ORDERS</h2><span class="tag">LIVE</span></div>
+  <div class="sectionTitle"><h2>📦 PENDING PREPARATION</h2><span class="tag">NEW + PREPARING</span></div>
   <div class="summaryStats">
-   <div class="statBox">
-    <strong id="activeOrderCount">0</strong>
-    <small>ACTIVE ORDERS</small>
-   </div>
-
-   <div class="statBox">
-    <strong id="activeItemCount">0</strong>
-    <small>TOTAL ITEMS TO PREPARE</small>
-   </div>
+   <div class="statBox"><strong id="activeOrderCount">0</strong><small>ACTIVE ORDERS</small></div>
+   <div class="statBox"><strong id="activeItemCount">0</strong><small>TOTAL ITEMS TO PREPARE</small></div>
   </div>
-
-  <div id="foodSummaryGrid" class="foodSummaryGrid">
-   <p>Loading summary...</p>
-  </div>
-
+  <div id="foodSummaryGrid" class="foodSummaryGrid"><p>Loading summary...</p></div>
   <hr style="border-color:#343640;margin:22px 0">
-
-  <div class="sectionTitle">
-   <h2>📋 LIVE ORDERS</h2>
-   <span class="tag">PENDING</span>
-  </div>
-
+  <div class="sectionTitle"><h2>📋 LIVE ORDERS</h2><span class="tag">PENDING</span></div>
   <label>Filter Active Orders</label>
   <select id="statusFilter" onchange="renderOrders()">
-   <option value="">All Active Orders</option>
-   <option value="New">New</option>
-   <option value="Preparing">Preparing</option>
+   <option value="">All Active Orders</option><option value="New">New</option><option value="Preparing">Preparing</option>
   </select>
-
-  <div id="orderList">
-   <p>Orders loading...</p>
-  </div>
-
+  <div id="orderList"><p>Orders loading...</p></div>
   <div class="readyPanel">
-
-   <div class="sectionTitle">
-    <h2>✅ READY FOR DELIVERY</h2>
-    <span class="tag" id="readyOrderCount">0 READY</span>
-   </div>
-
-   <div id="readyOrderList">
-    <p>No ready orders.</p>
-   </div>
-
+   <div class="sectionTitle"><h2>✅ READY FOR DELIVERY</h2><span class="tag" id="readyOrderCount">0 READY</span></div>
+   <div id="readyOrderList"><p>No ready orders.</p></div>
   </div>
-
  </div>
 </section>
 
-<!-- FOOD ITEMS -->
 <section id="itemsPage" class="hidden">
-
  <button class="secondary back" onclick="goCounterMenu()">← BACK</button>
-
  <section class="card">
-  <div class="topline">
-   <h2 id="itemsTitle">FOOD ITEMS</h2>
-   <span class="tag">MENU MANAGEMENT</span>
-  </div>
-
+  <div class="topline"><h2 id="itemsTitle">FOOD ITEMS</h2><span class="tag">MENU MANAGEMENT</span></div>
   <button class="primary" onclick="showItemForm()">+ ADD NEW ITEM</button>
-
-  <div id="itemList">
-   <p>Loading items...</p>
-  </div>
+  <div id="itemList"><p>Loading items...</p></div>
  </section>
-
  <section id="itemFormCard" class="card hidden">
-
   <h2 id="formTitle">Add Food Item</h2>
-
   <input type="hidden" id="editItemId">
-
-  <label>Item Name</label>
-  <input id="itemName" placeholder="Example: Water Bottle">
-
-  <label>Description</label>
-  <textarea id="itemDescription" placeholder="Item details"></textarea>
-
+  <label>Item Name</label><input id="itemName" placeholder="Example: Water Bottle">
+  <label>Description</label><textarea id="itemDescription" placeholder="Item details"></textarea>
   <div class="grid">
-   <div>
-    <label>Price (₹)</label>
-    <input id="itemPrice" type="number" min="1" placeholder="40">
-   </div>
-
-   <div>
-    <label>Availability</label>
-    <select id="itemActive">
-     <option value="true">Available</option>
-     <option value="false">Out of Stock</option>
-    </select>
-   </div>
+   <div><label>Price (₹)</label><input id="itemPrice" type="number" min="1" placeholder="40"></div>
+   <div><label>Availability</label><select id="itemActive"><option value="true">Available</option><option value="false">Out of Stock</option></select></div>
   </div>
-
   <label>Food Photo</label>
   <input id="itemImage" type="file" accept="image/*" onchange="previewImage()">
-
   <img id="imagePreview" class="preview hidden" alt="Food preview">
-
   <div class="actions">
    <button id="saveBtn" class="primary" onclick="saveItem()">SAVE ITEM</button>
    <button class="secondary" onclick="hideItemForm()">CANCEL</button>
   </div>
-
  </section>
 </section>
-
 </div>
 
 <footer>GOLDEN SCREEN • PREMIUM KITCHEN MANAGEMENT</footer>
@@ -467,196 +258,99 @@ const firebaseConfig={
  messagingSenderId:"968177098208",
  appId:"1:968177098208:web:3a912b2768600b5d219f85"
 };
-
 firebase.initializeApp(firebaseConfig);
-
 const auth=firebase.auth();
 const db=firebase.firestore();
 const storage=firebase.storage();
 
 const ADMIN_UID="CZWt9YYU84Q1upwxkDwIvQHQoR92";
 
-let currentUser=null;
-let userRole="";
-let selectedTheatreId="";
-let selectedTheatreName="";
-let selectedCounterId="";
-let selectedCounterName="";
-
-let theatreList=[];
-let counterList=[];
-let itemList=[];
-let orderList=[];
-let allTheatreOrders=[];
+let currentUser=null,userRole="";
+let selectedTheatreId="",selectedTheatreName="";
+let selectedCounterId="",selectedCounterName="";
+let theatreList=[],counterList=[],itemList=[],orderList=[],allTheatreOrders=[];
 let currentImageUrl="";
-
-let counterListener=null;
-let itemListener=null;
-let orderListener=null;
-let staffListener=null;
-
-let autoAssignRunning=false;
-let assignTimer=null;
+let counterListener=null,itemListener=null,orderListener=null,staffListener=null;
+let autoAssignRunning=false,assignTimer=null;
 
 const $=id=>document.getElementById(id);
 
-
-/* COMMON FUNCTIONS */
-
 function msg(message,type="ok"){
  const el=$("message");
- el.textContent=message;
- el.className=type;
- el.style.display="block";
-
+ el.textContent=message;el.className=type;el.style.display="block";
  window.scrollTo({top:0,behavior:"smooth"});
-
- setTimeout(()=>{
-  el.style.display="none";
- },5000);
+ setTimeout(()=>{el.style.display="none";},5000);
 }
-
 function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-function login(){
- const email=$("email").value.trim();
- const password=$("password").value;
-
- if(!email||!password){
-  msg("Email ಮತ್ತು Password ನಮೂದಿಸಿ.","err");
-  return;
- }
-
- auth.signInWithEmailAndPassword(email,password)
-  .catch(e=>msg(e.message,"err"));
+async function login(){
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){msg("Email ಮತ್ತು Password ನಮೂದಿಸಿ.","err");return;}
+ const btn=document.querySelector("#loginPage button");
+ try{
+  btn.disabled=true;btn.textContent="LOGGING IN...";
+  await auth.signInWithEmailAndPassword(email,password);
+ }catch(e){msg("Login failed: "+e.message,"err");}
+ finally{btn.disabled=false;btn.textContent="LOGIN";}
 }
-
 function logout(){
- auth.signOut();
+ stopListeners();
+ auth.signOut().catch(e=>msg("Logout error: "+e.message,"err"));
 }
-
 function stopListeners(){
- [counterListener,itemListener,orderListener,staffListener].forEach(fn=>{
-  if(fn)fn();
- });
-
- counterListener=null;
- itemListener=null;
- orderListener=null;
- staffListener=null;
-
- if(assignTimer){
-  clearTimeout(assignTimer);
-  assignTimer=null;
- }
+ [counterListener,itemListener,orderListener,staffListener].forEach(fn=>{if(fn)fn();});
+ counterListener=itemListener=orderListener=staffListener=null;
+ if(assignTimer){clearTimeout(assignTimer);assignTimer=null;}
 }
-
 function hideAllPages(){
- [
-  "loginPage",
-  "adminPage",
-  "counterPage",
-  "counterMenuPage",
-  "ordersPage",
-  "itemsPage"
- ].forEach(id=>{
-  $(id).classList.add("hidden");
- });
+ ["loginPage","adminPage","counterPage","counterMenuPage","ordersPage","itemsPage"].forEach(id=>$(id).classList.add("hidden"));
 }
-
 function showPage(id){
- hideAllPages();
- $(id).classList.remove("hidden");
+ hideAllPages();$(id).classList.remove("hidden");
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function setRoute(page){
  const url=new URL(location.href);
  url.searchParams.set("page",page);
  url.searchParams.set("counterId",selectedCounterId);
  history.pushState({},"",url);
 }
-
-function goCounters(){
- stopListeners();
-
- selectedCounterId="";
- selectedCounterName="";
-
- setRoute("counters");
- loadCounters();
- showPage("counterPage");
-}
-
-function goCounterMenu(){
- stopListeners();
-
- setRoute("counter");
- $("counterMenuTitle").textContent=selectedCounterName;
-
- showPage("counterMenuPage");
-}
-
-function openOrders(){
- setRoute("orders");
-
- $("ordersTitle").textContent=selectedCounterName+" - ORDERS";
-
- showPage("ordersPage");
- loadOrders();
-}
-
-function openItems(){
- setRoute("items");
-
- $("itemsTitle").textContent=selectedCounterName+" - FOOD ITEMS";
-
- showPage("itemsPage");
- loadItems();
-}
-
-function openCounter(id){
- const c=counterList.find(x=>x.id===id);
- if(!c)return;
-
- selectedCounterId=id;
- selectedCounterName=c.name||"Counter";
-
- $("counterMenuTitle").textContent=selectedCounterName;
-
- setRoute("counter");
- showPage("counterMenuPage");
-}
-
 function resetState(){
  stopListeners();
-
- selectedTheatreId="";
- selectedTheatreName="";
- selectedCounterId="";
- selectedCounterName="";
-
- theatreList=[];
- counterList=[];
- itemList=[];
- orderList=[];
- allTheatreOrders=[];
+ selectedTheatreId=selectedTheatreName=selectedCounterId=selectedCounterName="";
+ theatreList=[];counterList=[];itemList=[];orderList=[];allTheatreOrders=[];
 }
+function goCounters(){
+ stopListeners();selectedCounterId="";selectedCounterName="";
+ setRoute("counters");loadCounters();showPage("counterPage");
+}
+function goCounterMenu(){
+ stopListeners();setRoute("counter");
+ $("counterMenuTitle").textContent=selectedCounterName;showPage("counterMenuPage");
+}
+function openOrders(){
+ setRoute("orders");$("ordersTitle").textContent=selectedCounterName+" - ORDERS";
+ showPage("ordersPage");loadOrders();
+}
+function openItems(){
+ setRoute("items");$("itemsTitle").textContent=selectedCounterName+" - FOOD ITEMS";
+ showPage("itemsPage");loadItems();
+}
+function openCounter(id){
+ const c=counterList.find(x=>x.id===id);if(!c)return;
+ selectedCounterId=id;selectedCounterName=c.name||"Counter";
+ $("counterMenuTitle").textContent=selectedCounterName;
+ setRoute("counter");showPage("counterMenuPage");
+}
+/* AUTHENTICATION - FIXED */
 
-
-/* AUTHENTICATION */
+let authProcessNumber=0;
 
 auth.onAuthStateChanged(async user=>{
 
- resetState();
+ const process=++authProcessNumber;
+ stopListeners();
  currentUser=user;
 
  $("logoutBtn").classList.toggle("hidden",!user);
@@ -664,6 +358,7 @@ auth.onAuthStateChanged(async user=>{
 
  if(!user){
   userRole="";
+  resetState();
   $("deliveryAdminCard").classList.add("hidden");
   showPage("loginPage");
   return;
@@ -671,23 +366,21 @@ auth.onAuthStateChanged(async user=>{
 
  try{
 
-  // ADMIN LOGIN
   if(user.uid===ADMIN_UID){
 
    userRole="admin";
-
    $("roleBadge").textContent="ADMIN LOGIN";
    $("roleBadge").classList.remove("hidden");
+   $("deliveryAdminCard").classList.add("hidden");
 
    await loadTheatres();
 
+   if(process!==authProcessNumber)return;
    showPage("adminPage");
    return;
   }
 
-  // THEATRE OWNER LOGIN
   userRole="theatre";
-
   $("roleBadge").textContent="THEATRE LOGIN";
   $("roleBadge").classList.remove("hidden");
 
@@ -696,42 +389,51 @@ auth.onAuthStateChanged(async user=>{
    .limit(1)
    .get();
 
+  if(process!==authProcessNumber)return;
+
   if(snap.empty){
-   msg("ಈ Loginಗೆ Theatre link ಆಗಿಲ್ಲ. Adminರನ್ನು ಸಂಪರ್ಕಿಸಿ.","err");
-   await auth.signOut();
+   userRole="";
+   $("deliveryAdminCard").classList.add("hidden");
+   showPage("loginPage");
+   msg("ಈ Login UIDಗೆ Theatre link ಆಗಿಲ್ಲ. Firestore theatres documentನ ownerUid ಪರಿಶೀಲಿಸಿ. Login session ಉಳಿಸಲಾಗಿದೆ.","err");
    return;
   }
 
   const doc=snap.docs[0];
-
-  const theatre={
-   id:doc.id,
-   ...doc.data()
-  };
+  const theatre=doc.data();
 
   if(theatre.active===false){
-   msg("Theatre account inactive ಆಗಿದೆ.","err");
-   await auth.signOut();
+   userRole="";
+   showPage("loginPage");
+   msg("Theatre account inactive ಆಗಿದೆ. Adminರನ್ನು ಸಂಪರ್ಕಿಸಿ.","err");
    return;
   }
 
-  selectedTheatreId=theatre.id;
+  selectedTheatreId=doc.id;
   selectedTheatreName=theatre.name||"Theatre";
 
   $("welcomeTitle").textContent=selectedTheatreName;
   $("welcomeSub").textContent="ನಿಮ್ಮ Counter ಆಯ್ಕೆ ಮಾಡಿ";
 
-  // Theatre Ownerಗೆ Delivery Partner Management
   $("deliveryAdminCard").classList.remove("hidden");
 
   loadCounters();
   loadDeliveryStaff();
 
+  if(process!==authProcessNumber)return;
+
   showPage("counterPage");
+  msg("Theatre Login Successful.");
 
  }catch(e){
+
+  if(process!==authProcessNumber)return;
+
+  console.error(e);
+  showPage("loginPage");
   msg("Login error: "+e.message,"err");
  }
+
 });
 
 
@@ -742,8 +444,7 @@ async function loadTheatres(){
  const snap=await db.collection("theatres").get();
 
  theatreList=snap.docs.map(d=>({
-  id:d.id,
-  ...d.data()
+  id:d.id,...d.data()
  })).filter(t=>t.active!==false);
 
  $("theatreSelect").innerHTML=
@@ -756,7 +457,6 @@ async function loadTheatres(){
 async function adminSelectTheatre(){
 
  const id=$("theatreSelect").value;
-
  const theatre=theatreList.find(t=>t.id===id);
 
  stopListeners();
@@ -777,7 +477,6 @@ async function adminSelectTheatre(){
 
  loadCounters();
  loadDeliveryStaff();
-
  showPage("counterPage");
 }
 
@@ -787,7 +486,6 @@ async function adminSelectTheatre(){
 function loadCounters(){
 
  if(!selectedTheatreId)return;
-
  if(counterListener)counterListener();
 
  counterListener=db.collection("theatres")
@@ -796,19 +494,13 @@ function loadCounters(){
   .onSnapshot(snap=>{
 
    counterList=snap.docs.map(d=>({
-    id:d.id,
-    ...d.data()
+    id:d.id,...d.data()
    })).filter(c=>c.active!==false);
 
    renderCounters();
+   if(userRole==="admin")renderAdminCounters();
 
-   if(userRole==="admin"){
-    renderAdminCounters();
-   }
-
-  },e=>{
-   msg("Counter load error: "+e.message,"err");
-  });
+  },e=>msg("Counter load error: "+e.message,"err"));
 }
 
 function renderCounters(){
@@ -837,11 +529,7 @@ async function addCounter(){
  if(userRole!=="admin"||!selectedTheatreId)return;
 
  const name=$("newCounterName").value.trim();
-
- if(!name){
-  msg("Counter Name ನಮೂದಿಸಿ.","err");
-  return;
- }
+ if(!name){msg("Counter Name ನಮೂದಿಸಿ.","err");return;}
 
  try{
 
@@ -849,19 +537,15 @@ async function addCounter(){
    .doc(selectedTheatreId)
    .collection("counters")
    .add({
-    name,
-    active:true,
+    name,active:true,
     createdAt:firebase.firestore.FieldValue.serverTimestamp(),
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
    });
 
   $("newCounterName").value="";
-
   msg("Counter created successfully.");
 
- }catch(e){
-  msg("Counter add error: "+e.message,"err");
- }
+ }catch(e){msg("Counter add error: "+e.message,"err");}
 }
 
 function renderAdminCounters(){
@@ -872,7 +556,6 @@ function renderAdminCounters(){
   <div class="card" style="padding:12px;margin-top:10px">
    <div class="topline">
     <strong>${safe(c.name||"Counter")}</strong>
-
     <div class="actions">
      <button class="secondary" onclick="renameCounter('${safe(c.id)}')">RENAME</button>
      <button class="danger" onclick="deleteCounter('${safe(c.id)}')">DELETE</button>
@@ -890,25 +573,18 @@ async function renameCounter(id){
  if(!c)return;
 
  const name=prompt("New Counter Name:",c.name||"");
-
  if(name===null||!name.trim())return;
 
  try{
-
-  await db.collection("theatres")
-   .doc(selectedTheatreId)
-   .collection("counters")
-   .doc(id)
+  await db.collection("theatres").doc(selectedTheatreId)
+   .collection("counters").doc(id)
    .update({
     name:name.trim(),
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
    });
 
   msg("Counter renamed.");
-
- }catch(e){
-  msg(e.message,"err");
- }
+ }catch(e){msg(e.message,"err");}
 }
 
 async function deleteCounter(id){
@@ -916,34 +592,21 @@ async function deleteCounter(id){
  if(userRole!=="admin")return;
 
  const c=counterList.find(x=>x.id===id);
-
  if(!c||!confirm((c.name||"Counter")+" delete ಮಾಡಬೇಕೇ?"))return;
 
  try{
-
-  await db.collection("theatres")
-   .doc(selectedTheatreId)
-   .collection("counters")
-   .doc(id)
-   .delete();
+  await db.collection("theatres").doc(selectedTheatreId)
+   .collection("counters").doc(id).delete();
 
   msg("Counter deleted.");
-
- }catch(e){
-  msg(e.message,"err");
- }
+ }catch(e){msg(e.message,"err");}
 }
 
 
-/* DELIVERY PARTNER MANAGEMENT
-   ADMIN + THEATRE OWNER
-*/
+/* DELIVERY PARTNER MANAGEMENT */
 
 function canManageDelivery(){
- return (
-  (userRole==="admin"||userRole==="theatre")
-  && !!selectedTheatreId
- );
+ return (userRole==="admin"||userRole==="theatre")&&!!selectedTheatreId;
 }
 
 function makeDeliveryId(){
@@ -967,23 +630,20 @@ async function createDeliveryStaff(){
 
  try{
 
-  let id="";
-  let created=false;
+  let id="",created=false;
 
   for(let n=0;n<15;n++){
 
    id=makeDeliveryId();
-
    const ref=db.collection("delivery_staff").doc(id);
-
    const snap=await ref.get();
 
    if(!snap.exists){
 
     await ref.set({
      deliveryId:id,
-     name:name,
-     phone:phone,
+     name,
+     phone,
      theatreId:selectedTheatreId,
      theatreName:selectedTheatreName,
      active:true,
@@ -996,24 +656,18 @@ async function createDeliveryStaff(){
    }
   }
 
-  if(!created){
-   throw new Error("Unique ID create ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
-  }
+  if(!created)throw new Error("Unique ID create ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
 
   $("staffName").value="";
   $("staffPhone").value="";
-
   msg("Delivery Partner ID Created: "+id);
 
- }catch(e){
-  msg("Delivery Partner create error: "+e.message,"err");
- }
+ }catch(e){msg("Delivery Partner create error: "+e.message,"err");}
 }
 
 function loadDeliveryStaff(){
 
  if(!canManageDelivery())return;
-
  if(staffListener)staffListener();
 
  $("staffList").innerHTML="<p>Loading Delivery Partners...</p>";
@@ -1023,23 +677,18 @@ function loadDeliveryStaff(){
   .onSnapshot(snap=>{
 
    const staff=snap.docs.map(d=>({
-    id:d.id,
-    ...d.data()
+    id:d.id,...d.data()
    }));
 
    $("staffList").innerHTML=staff.length
     ?staff.map(s=>`
 
      <div class="staffRow">
-
       <div class="topline">
-
        <strong>${safe(s.name||"Delivery Partner")}</strong>
-
        <span class="tag ${s.active===false?"off":""}">
         ${s.active===false?"INACTIVE":"ACTIVE"}
        </span>
-
       </div>
 
       <div class="smallText">
@@ -1049,41 +698,28 @@ function loadDeliveryStaff(){
       </div>
 
       <div class="actions" style="margin-top:9px">
-
-       <button class="secondary"
-        onclick="copyDeliveryId('${safe(s.id)}')">
-        COPY ID
-       </button>
-
+       <button class="secondary" onclick="copyDeliveryId('${safe(s.id)}')">COPY ID</button>
        <button class="${s.active===false?"ready":"danger"}"
         onclick="toggleDeliveryStaff('${safe(s.id)}',${s.active===false})">
         ${s.active===false?"ACTIVATE":"DEACTIVATE"}
        </button>
-
       </div>
-
      </div>
 
     `).join("")
-    :"<div class='emptyOrders'>ಇನ್ನೂ Delivery Partners ಸೇರಿಸಿಲ್ಲ. + ADD DELIVERY PARTNER ಒತ್ತಿ.</div>";
+    :"<div class='emptyOrders'>ಇನ್ನೂ Delivery Partners ಸೇರಿಸಿಲ್ಲ.</div>";
 
-  },e=>{
-   msg("Delivery Partner list error: "+e.message,"err");
-  });
+  },e=>msg("Delivery Partner list error: "+e.message,"err"));
 }
 
 function copyDeliveryId(id){
 
- if(navigator.clipboard&&navigator.clipboard.writeText){
-
+ if(navigator.clipboard?.writeText){
   navigator.clipboard.writeText(id)
    .then(()=>msg("Delivery ID copied: "+id))
    .catch(()=>msg("Delivery ID: "+id));
-
  }else{
-
   msg("Delivery ID: "+id);
-
  }
 }
 
@@ -1091,56 +727,40 @@ async function toggleDeliveryStaff(id,activate){
 
  if(!canManageDelivery())return;
 
- if(!confirm(
-  activate
-   ?"ಈ Delivery Partner ಅನ್ನು Activate ಮಾಡಬೇಕೇ?"
-   :"ಈ Delivery Partner ಅನ್ನು Deactivate ಮಾಡಬೇಕೇ?"
- ))return;
+ if(!confirm(activate
+  ?"ಈ Delivery Partner ಅನ್ನು Activate ಮಾಡಬೇಕೇ?"
+  :"ಈ Delivery Partner ಅನ್ನು Deactivate ಮಾಡಬೇಕೇ?"))return;
 
  try{
 
-  await db.collection("delivery_staff")
-   .doc(id)
-   .update({
-    active:activate,
-    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
+  await db.collection("delivery_staff").doc(id).update({
+   active:activate,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
 
-  msg(
-   activate
-    ?"Delivery Partner Activated."
-    :"Delivery Partner Deactivated."
-  );
+  msg(activate?"Delivery Partner Activated.":"Delivery Partner Deactivated.");
 
- }catch(e){
-  msg("Delivery Partner update error: "+e.message,"err");
- }
+ }catch(e){msg("Delivery Partner update error: "+e.message,"err");}
 }
-
-
-/* FOOD ITEMS */
+/* =====================================
+   FOOD ITEMS MANAGEMENT
+===================================== */
 
 function showItemForm(){
-
+ $("itemForm").classList.remove("hidden");
  resetForm();
-
- $("itemFormCard").classList.remove("hidden");
-
- $("itemFormCard").scrollIntoView({behavior:"smooth"});
 }
 
 function hideItemForm(){
-
- $("itemFormCard").classList.add("hidden");
-
+ $("itemForm").classList.add("hidden");
  resetForm();
 }
 
 function loadItems(){
 
- if(itemListener)itemListener();
+ if(!selectedTheatreId || !selectedCounterId)return;
 
- $("itemList").innerHTML="<p>Loading items...</p>";
+ if(itemListener)itemListener();
 
  itemListener=db.collection("theatres")
   .doc(selectedTheatreId)
@@ -1149,52 +769,59 @@ function loadItems(){
   .onSnapshot(snap=>{
 
    itemList=snap.docs.map(d=>({
-    id:d.id,
-    ...d.data()
+    id:d.id,...d.data()
    }));
 
    renderItems();
 
-  },e=>{
-   msg("Food items load error: "+e.message,"err");
-  });
+  },e=>msg("Food items load error: "+e.message,"err"));
 }
 
 function renderItems(){
 
+ const box=$("itemList");
+
  if(!itemList.length){
-
-  $("itemList").innerHTML=
-   "<p>ಈ Counterನಲ್ಲಿ ಇನ್ನೂ Items ಇಲ್ಲ. Add New Item click ಮಾಡಿ.</p>";
-
+  box.innerHTML="<div class='emptyOrders'>ಈ Counterನಲ್ಲಿ Food Items ಇಲ್ಲ.</div>";
   return;
  }
 
- $("itemList").innerHTML=itemList.map(p=>`
+ box.innerHTML=itemList.map(item=>`
 
-  <div class="item">
+  <div class="foodItemRow">
 
-   <img src="${safe(p.imageUrl||"")}"
-    onerror="this.style.display='none'"
-    alt="Food">
+   <div class="topline">
 
-   <div class="itemInfo">
+    <strong>${safe(item.name||"Food Item")}</strong>
 
-    <strong>${safe(p.name||"Food Item")}</strong>
-
-    <small>${safe(p.description||"")}</small>
-
-    <div class="price">₹${Number(p.price||0)}</div>
-
-    <span class="tag ${p.active===true?"":"off"}">
-     ${p.active===true?"AVAILABLE":"OUT OF STOCK"}
+    <span class="tag ${item.active===false?"off":""}">
+     ${item.active===false?"INACTIVE":"ACTIVE"}
     </span>
 
    </div>
 
-   <div class="actions">
-    <button class="secondary" onclick="editItem('${safe(p.id)}')">EDIT</button>
-    <button class="danger" onclick="deleteItem('${safe(p.id)}')">DELETE</button>
+   ${item.imageUrl?`
+    <img src="${safe(item.imageUrl)}"
+     style="width:90px;height:70px;object-fit:cover;border-radius:8px;margin-top:8px">
+   `:""}
+
+   <div class="smallText">
+    ₹${Number(item.price||0).toFixed(2)}<br>
+    ${safe(item.description||"")}
+   </div>
+
+   <div class="actions" style="margin-top:10px">
+
+    <button class="secondary"
+     onclick="editItem('${safe(item.id)}')">
+     EDIT
+    </button>
+
+    <button class="danger"
+     onclick="deleteItem('${safe(item.id)}')">
+     DELETE
+    </button>
+
    </div>
 
   </div>
@@ -1202,52 +829,51 @@ function renderItems(){
  `).join("");
 }
 
-function previewImage(){
+function previewImage(event){
 
- const file=$("itemImage").files[0];
- const preview=$("imagePreview");
+ const file=event.target.files?.[0];
 
- if(!file){
-  preview.classList.add("hidden");
-  return;
- }
-
- if(!file.type.startsWith("image/")){
-  msg("Image file ಮಾತ್ರ ಆಯ್ಕೆ ಮಾಡಿ.","err");
-  $("itemImage").value="";
-  return;
- }
+ if(!file)return;
 
  if(file.size>5*1024*1024){
-  msg("Photo size 5 MB ಒಳಗೆ ಇರಬೇಕು.","err");
-  $("itemImage").value="";
+  msg("Image size 5MBಗಿಂತ ಕಡಿಮೆ ಇರಬೇಕು.","err");
+  event.target.value="";
   return;
  }
 
- preview.src=URL.createObjectURL(file);
- preview.classList.remove("hidden");
+ const reader=new FileReader();
+
+ reader.onload=e=>{
+  $("imagePreview").src=e.target.result;
+  $("imagePreview").classList.remove("hidden");
+ };
+
+ reader.readAsDataURL(file);
 }
 
 async function saveItem(){
 
- if(!selectedTheatreId||!selectedCounterId)return;
-
- const id=$("editItemId").value;
- const name=$("itemName").value.trim();
- const description=$("itemDescription").value.trim();
- const price=Number($("itemPrice").value);
- const active=$("itemActive").value==="true";
- const file=$("itemImage").files[0];
-
- if(!name||!Number.isFinite(price)||price<=0){
-  msg("Item Name ಮತ್ತು ಸರಿಯಾದ Price ನಮೂದಿಸಿ.","err");
+ if(!selectedTheatreId || !selectedCounterId){
+  msg("Theatre ಮತ್ತು Counter ಆಯ್ಕೆ ಮಾಡಿ.","err");
   return;
  }
 
- const btn=$("saveBtn");
+ const name=$("itemName").value.trim();
+ const description=$("itemDescription").value.trim();
+ const price=Number($("itemPrice").value);
+ const active=$("itemActive").checked;
+ const file=$("itemImage").files?.[0];
+ const editId=$("editItemId").value;
 
- btn.disabled=true;
- btn.textContent="SAVING...";
+ if(!name){
+  msg("Food Item Name ನಮೂದಿಸಿ.","err");
+  return;
+ }
+
+ if(!Number.isFinite(price)||price<0){
+  msg("ಸರಿಯಾದ Price ನಮೂದಿಸಿ.","err");
+  return;
+ }
 
  try{
 
@@ -1255,18 +881,18 @@ async function saveItem(){
 
   if(file){
 
-   if(!file.type.startsWith("image/")||file.size>5*1024*1024){
-    throw new Error("Image 5 MB ಒಳಗೆ ಇರಬೇಕು.");
+   if(file.size>5*1024*1024){
+    msg("Image size 5MBಗಿಂತ ಕಡಿಮೆ ಇರಬೇಕು.","err");
+    return;
    }
 
    const fileName=Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
 
-   const ref=storage.ref().child(
+   const storageRef=storage.ref(
     "theatreFood/"+selectedTheatreId+"/"+fileName
    );
 
-   const upload=await ref.put(file);
-
+   const upload=await storageRef.put(file);
    imageUrl=await upload.ref.getDownloadURL();
   }
 
@@ -1287,70 +913,62 @@ async function saveItem(){
    .doc(selectedTheatreId)
    .collection("food_items");
 
-  if(id){
+  if(editId){
 
-   await ref.doc(id).update(data);
-   msg("Food item updated.");
+   await ref.doc(editId).update(data);
 
   }else{
 
-   data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-
+   data.createdAt= firebase.firestore.FieldValue.serverTimestamp();
    await ref.add(data);
 
-   msg("New food item added.");
   }
+
+  msg(editId?"Food Item Updated.":"Food Item Added.");
 
   hideItemForm();
 
  }catch(e){
 
-  msg("Save error: "+e.message,"err");
-
- }finally{
-
-  btn.disabled=false;
-  btn.textContent="SAVE ITEM";
+  console.error(e);
+  msg("Food Item save error: "+e.message,"err");
 
  }
 }
 
 function editItem(id){
 
- const p=itemList.find(x=>x.id===id);
- if(!p)return;
+ const item=itemList.find(x=>x.id===id);
 
- $("editItemId").value=id;
- $("itemName").value=p.name||"";
- $("itemDescription").value=p.description||"";
- $("itemPrice").value=p.price||"";
- $("itemActive").value=String(p.active===true);
+ if(!item)return;
 
- currentImageUrl=p.imageUrl||"";
+ $("itemForm").classList.remove("hidden");
+
+ $("editItemId").value=item.id;
+ $("itemName").value=item.name||"";
+ $("itemDescription").value=item.description||"";
+ $("itemPrice").value=item.price||0;
+ $("itemActive").checked=item.active!==false;
+
+ currentImageUrl=item.imageUrl||"";
 
  if(currentImageUrl){
-
   $("imagePreview").src=currentImageUrl;
   $("imagePreview").classList.remove("hidden");
-
  }else{
-
   $("imagePreview").classList.add("hidden");
-
  }
 
- $("formTitle").textContent="EDIT FOOD ITEM";
-
- $("itemFormCard").classList.remove("hidden");
-
- $("itemFormCard").scrollIntoView({behavior:"smooth"});
+ $("itemFormTitle").textContent="EDIT FOOD ITEM";
 }
 
 async function deleteItem(id){
 
- const p=itemList.find(x=>x.id===id);
+ const item=itemList.find(x=>x.id===id);
 
- if(!p||!confirm((p.name||"Food Item")+" Delete ಮಾಡಬೇಕೇ?"))return;
+ if(!item)return;
+
+ if(!confirm((item.name||"Food Item")+" delete ಮಾಡಬೇಕೇ?"))return;
 
  try{
 
@@ -1360,7 +978,7 @@ async function deleteItem(id){
    .doc(id)
    .delete();
 
-  msg("Food item deleted.");
+  msg("Food Item Deleted.");
 
  }catch(e){
 
@@ -1375,294 +993,211 @@ function resetForm(){
  $("itemName").value="";
  $("itemDescription").value="";
  $("itemPrice").value="";
- $("itemActive").value="true";
+ $("itemActive").checked=true;
  $("itemImage").value="";
 
+ $("imagePreview").src="";
  $("imagePreview").classList.add("hidden");
 
- $("formTitle").textContent="ADD FOOD ITEM";
-
  currentImageUrl="";
+
+ if($("itemFormTitle")){
+  $("itemFormTitle").textContent="ADD FOOD ITEM";
+ }
 }
 
 
-/* LIVE ORDERS */
+/* =====================================
+   LIVE ORDERS
+===================================== */
 
 function loadOrders(){
 
- if(orderListener)orderListener();
+ if(!selectedTheatreId)return;
 
- $("orderList").innerHTML="<p>Orders loading...</p>";
+ if(orderListener)orderListener();
 
  orderListener=db.collection("food_orders")
   .where("theatreId","==",selectedTheatreId)
   .onSnapshot(snap=>{
 
    allTheatreOrders=snap.docs.map(d=>({
-    id:d.id,
-    ...d.data()
+    id:d.id,...d.data()
    }));
 
    orderList=allTheatreOrders.filter(order=>{
+
+    if(!selectedCounterId)return true;
 
     if(order.counterId){
      return order.counterId===selectedCounterId;
     }
 
-    return Array.isArray(order.items)
-     && order.items.some(i=>i.counterId===selectedCounterId);
+    return (order.items||[]).some(item=>
+     item.counterId===selectedCounterId
+    );
 
    });
 
-   orderList.sort((a,b)=>
-    (b.createdAt?.toMillis?.()||0)
-    -(a.createdAt?.toMillis?.()||0)
-   );
-
    renderOrders();
 
-   runAutoAssignment();
+   if(typeof runAutoAssignment==="function"){
+    runAutoAssignment();
+   }
 
-  },e=>{
-   msg("Orders load error: "+e.message,"err");
-  });
+  },e=>msg("Orders load error: "+e.message,"err"));
 }
 
 function getCounterItems(order){
 
- const items=Array.isArray(order.items)?order.items:[];
-
- return items.filter(item=>
-  !item.counterId||item.counterId===selectedCounterId
+ return (order.items||[]).filter(item=>
+  item.counterId===selectedCounterId
  );
+
 }
 
 function getOrderQuantity(order){
 
- return (Array.isArray(order.items)?order.items:[])
-  .reduce((sum,item)=>
-   sum+Math.max(0,Number(item.quantity||item.qty||1)),0
-  );
+ return (order.items||[]).reduce((total,item)=>
+  total+Number(item.quantity||item.qty||0),0
+ );
+
 }
 
 function renderOrders(){
 
+ const box=$("ordersList");
+
+ if(!box)return;
+
  const activeOrders=orderList.filter(o=>
-  ["New","Preparing"].includes(o.status||"New")
+  !["Delivered","Cancelled","Rejected"].includes(o.status)
  );
 
- const readyOrders=orderList.filter(o=>
-  (o.status||"New")==="Ready"
+ const newCount=activeOrders.filter(o=>
+  (o.status||"New")==="New"
+ ).length;
+
+ const preparingCount=activeOrders.filter(o=>
+  o.status==="Preparing"
+ ).length;
+
+ const readyCount=activeOrders.filter(o=>
+  o.status==="Ready"
+ ).length;
+
+ if($("newOrderCount"))$("newOrderCount").textContent=newCount;
+ if($("preparingOrderCount"))$("preparingOrderCount").textContent=preparingCount;
+ if($("readyOrderCount"))$("readyOrderCount").textContent=readyCount;
+
+ if(!orderList.length){
+
+  box.innerHTML="<div class='emptyOrders'>ಈ Counterಗೆ ಇನ್ನೂ Orders ಬಂದಿಲ್ಲ.</div>";
+  return;
+
+ }
+
+ const sorted=[...orderList].sort((a,b)=>
+  timestampMs(b.createdAt)-timestampMs(a.createdAt)
  );
 
- const totals={};
- let totalQuantity=0;
+ box.innerHTML=sorted.map(order=>{
 
- activeOrders.forEach(order=>
-  getCounterItems(order).forEach(item=>{
+  const items=getCounterItems(order);
+  const status=order.status||"New";
 
-   const name=(item.name||item.itemName||"Food Item").trim();
+  return `
 
-   const qty=Number(item.quantity||item.qty||1);
+   <div class="orderCard">
 
-   if(qty<=0)return;
+    <div class="topline">
 
-   const key=name.toLowerCase();
+     <strong>ORDER #${safe(order.id.slice(-6).toUpperCase())}</strong>
 
-   if(!totals[key]){
-    totals[key]={
-     name,
-     qty:0,
-     image:item.imageUrl||item.image||item.photoUrl||""
-    };
-   }
+     <span class="tag">${safe(status)}</span>
 
-   totals[key].qty+=qty;
-
-   if(!totals[key].image){
-    totals[key].image=item.imageUrl||item.image||item.photoUrl||"";
-   }
-
-   totalQuantity+=qty;
-
-  })
- );
-
- $("activeOrderCount").textContent=activeOrders.length;
- $("activeItemCount").textContent=totalQuantity;
-
- const summaryItems=Object.values(totals)
-  .sort((a,b)=>b.qty-a.qty);
-
- $("foodSummaryGrid").innerHTML=summaryItems.length
-  ?summaryItems.map(item=>{
-
-   const image=item.image
-    ?`<img src="${safe(item.image)}"
-       onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
-       alt="${safe(item.name)}">
-       <div class="foodEmoji" style="display:none">🍽️</div>`
-    :`<div class="foodEmoji">🍽️</div>`;
-
-   return `
-    <div class="foodSummary">
-     ${image}
-     <div class="foodSummaryInfo">
-      <strong>${safe(item.name)}</strong>
-      <small>NEED TO PREPARE</small>
-     </div>
-     <div class="foodQty">${item.qty}</div>
     </div>
-   `;
 
-  }).join("")
-  :`<div class="emptyOrders" style="grid-column:1/-1">
-     ಈಗ ಯಾವುದೇ Pending Items ಇಲ್ಲ.
-    </div>`;
-
- const filter=$("statusFilter").value;
-
- const filtered=activeOrders.filter(o=>
-  !filter||(o.status||"New")===filter
- );
-
- $("orderList").innerHTML=filtered.length
-  ?filtered.map(order=>{
-
-   const status=order.status||"New";
-
-   const created=order.createdAt?.toDate
-    ?order.createdAt.toDate().toLocaleString("en-IN")
-    :"Recently";
-
-   const itemHtml=getCounterItems(order).map(i=>`
-    <div>
-     • ${safe(i.name||i.itemName||"Food Item")}
-     × ${Number(i.quantity||i.qty||1)}
-     — ₹${Number(i.price||0)*Number(i.quantity||i.qty||1)}
+    <div class="smallText">
+     Customer: ${safe(order.customerName||order.name||"Customer")}<br>
+     Phone: ${safe(order.phone||order.customerPhone||"")}<br>
+     Total Items: ${getOrderQuantity({...order,items})}
     </div>
-   `).join("");
 
-   const next=status==="New"
-    ?`<button class="primary" onclick="updateOrderStatus('${safe(order.id)}','Preparing')">START PREPARING</button>`
-    :`<button class="ready" onclick="updateOrderStatus('${safe(order.id)}','Ready')">MARK READY</button>`;
+    <div style="margin-top:10px">
 
-   return `
-    <div class="order">
-
-     <div class="orderTop">
-
-      <div>
-       <strong>Order: ${safe(order.orderId||order.id)}</strong>
-
-       <div class="orderMeta">
-        Seat: ${safe(order.seatLabel||order.seat||"Not specified")}<br>
-        Screen: ${safe(order.screenName||"Not specified")}<br>
-        ${safe(created)}
-       </div>
+     ${items.map(item=>`
+      <div class="topline" style="padding:5px 0;border-bottom:1px solid #333">
+       <span>${safe(item.name||"Food Item")}</span>
+       <strong>× ${Number(item.quantity||item.qty||1)}</strong>
       </div>
-
-      <span class="orderStatus ${status==="Preparing"?"preparing":""}">
-       ${safe(status)}
-      </span>
-
-     </div>
-
-     <div class="orderItems">
-      ${itemHtml||"Items details unavailable"}
-     </div>
-
-     <div class="orderMeta">
-      Total: ₹${Number(order.total||0)}<br>
-      Payment: ${safe(order.paymentMethod||"")}
-      • ${safe(order.paymentStatus||"")}
-     </div>
-
-     <div class="actions" style="margin-top:12px">
-      ${next}
-     </div>
+     `).join("")}
 
     </div>
-   `;
 
-  }).join("")
-  :`<div class="emptyOrders">ಈಗ ಯಾವುದೇ Pending Orders ಇಲ್ಲ.</div>`;
-
- $("readyOrderCount").textContent=readyOrders.length+" READY";
-
- $("readyOrderList").innerHTML=readyOrders.length
-  ?readyOrders.map(order=>{
-
-   const items=getCounterItems(order).map(i=>`
-    <div>
-     • ${safe(i.name||i.itemName||"Food Item")}
-     × ${Number(i.quantity||i.qty||1)}
+    <div class="smallText" style="margin-top:8px">
+     Order Amount: ₹${Number(order.totalAmount||order.total||0).toFixed(2)}
     </div>
-   `).join("");
 
-   const readyTime=order.readyAt?.toDate
-    ?order.readyAt.toDate().toLocaleString("en-IN")
-    :"Ready";
-
-   const delivery=order.deliveryPersonUid
-    ?`<span class="tag">ASSIGNED: ${safe(order.deliveryName||order.deliveryId||"Delivery")}</span>`
-    :`<span class="tag off">WAITING FOR DELIVERY ASSIGNMENT</span>`;
-
-   return `
-    <div class="readyOrder">
-
-     <div class="orderTop">
-
-      <div>
-       <strong>ORDER ID: ${safe(order.orderId||order.id)}</strong>
-
-       <div class="orderMeta" style="margin-top:7px">
-        Seat: ${safe(order.seatLabel||order.seat||"Not specified")}<br>
-        Screen: ${safe(order.screenName||"Not specified")}<br>
-        ${safe(readyTime)}
-       </div>
-      </div>
-
-      <span class="orderStatus isready">READY ✓</span>
-
+    ${order.deliveryName?`
+     <div class="smallText">
+      Delivery: ${safe(order.deliveryName)}
+      (${safe(order.deliveryId||"")})
      </div>
+    `:""}
 
-     <div class="orderItems">
-      ${items||"Items details unavailable"}
-     </div>
+    <div class="actions" style="margin-top:12px">
 
-     ${delivery}
+     ${status==="New"?`
+      <button class="primary"
+       onclick="updateOrderStatus('${safe(order.id)}','Preparing')">
+       ACCEPT ORDER
+      </button>
+     `:""}
+
+     ${status==="Preparing"?`
+      <button class="ready"
+       onclick="updateOrderStatus('${safe(order.id)}','Ready')">
+       MARK READY
+      </button>
+     `:""}
+
+     ${status==="Ready"?`
+      <span class="tag">WAITING FOR DELIVERY</span>
+     `:""}
 
     </div>
-   `;
 
-  }).join("")
-  :`<div class="emptyOrders">ಇನ್ನೂ Ready Orders ಇಲ್ಲ.</div>`;
+   </div>
+
+  `;
+
+ }).join("");
 }
 
 
-/* UPDATE ORDER STATUS */
+/* =====================================
+   ORDER STATUS UPDATE
+===================================== */
 
-async function updateOrderStatus(orderId,newStatus){
-
- if(!["New","Preparing","Ready"].includes(newStatus))return;
+async function updateOrderStatus(orderId,status){
 
  try{
 
-  const data={
-   status:newStatus,
+  const update={
+   status,
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   };
 
-  if(newStatus==="Ready"){
-   data.readyAt=firebase.firestore.FieldValue.serverTimestamp();
+  if(status==="Ready"){
+   update.readyAt=firebase.firestore.FieldValue.serverTimestamp();
   }
 
   await db.collection("food_orders")
    .doc(orderId)
-   .update(data);
+   .update(update);
 
-  msg("Order status updated: "+newStatus);
+  msg("Order Status Updated: "+status);
 
  }catch(e){
 
@@ -1672,7 +1207,9 @@ async function updateOrderStatus(orderId,newStatus){
 }
 
 
-/* AUTOMATIC DELIVERY BATCH ASSIGNMENT */
+/* =====================================
+   AUTOMATIC DELIVERY BATCH ASSIGNMENT
+===================================== */
 
 function timestampMs(value){
 
@@ -1682,225 +1219,167 @@ function timestampMs(value){
   return value.toMillis();
  }
 
- if(value.seconds){
+ if(typeof value.seconds==="number"){
   return value.seconds*1000;
  }
 
- return 0;
+ const date=new Date(value);
+
+ return Number.isNaN(date.getTime())?0:date.getTime();
 }
 
-function runAutoAssignment(){
-
- if(userRole!=="admin"&&userRole!=="theatre")return;
-
- if(!selectedTheatreId||autoAssignRunning)return;
-
- if(assignTimer){
-  clearTimeout(assignTimer);
-  assignTimer=null;
- }
-
- const pending=allTheatreOrders.filter(o=>
-  o.status==="Ready"
-  &&!o.deliveryPersonUid
-  &&o.deliveryStatus!=="Assigned"
- );
-
- if(!pending.length)return;
-
- const small=pending.filter(o=>getOrderQuantity(o)<=2);
- const big=pending.filter(o=>getOrderQuantity(o)>2);
-
- const smallReady=small.length>=5;
- const bigReady=big.length>=3;
-
- const readyTimes=pending
-  .map(o=>timestampMs(o.readyAt))
-  .filter(t=>t>0);
-
- const oldest=readyTimes.length?Math.min(...readyTimes):0;
-
- const expired=oldest>0&&(Date.now()-oldest)>=120000;
-
- if(smallReady||bigReady||expired){
-
-  assignReadyBatches({
-   small,
-   big,
-   smallReady,
-   bigReady,
-   expired
-  }).catch(e=>console.error("Auto assignment:",e));
-
-  return;
- }
-
- const wait=oldest
-  ?Math.max(1000,120000-(Date.now()-oldest))
-  :120000;
-
- assignTimer=setTimeout(()=>{
-  runAutoAssignment();
- },wait);
-}
-
-async function assignReadyBatches(groups){
+async function runAutoAssignment(){
 
  if(autoAssignRunning)return;
+ if(!selectedTheatreId)return;
+ if(!orderList.length)return;
 
  autoAssignRunning=true;
 
  try{
 
-  const staffSnap=await db.collection("delivery_staff")
-   .where("theatreId","==",selectedTheatreId)
-   .get();
-
-  let staff=staffSnap.docs.map(d=>({
-   id:d.id,
-   ...d.data()
-  })).filter(s=>s.active!==false&&s.uid);
-
-  if(!staff.length){
-   console.warn("No active, claimed delivery staff available.");
-   return;
-  }
-
-  const activeOrders=allTheatreOrders.filter(o=>
-   o.deliveryPersonUid
-   &&["Assigned","PickedUp"].includes(o.deliveryStatus)
-  );
-
-  const loads={};
-
-  staff.forEach(s=>{
-   loads[s.uid]=activeOrders.filter(o=>
-    o.deliveryPersonUid===s.uid
-   ).length;
-  });
-
-  const batches=[];
-
-  if(groups.smallReady){
-   batches.push({
-    orders:groups.small.slice(0,5),
-    type:"SMALL"
-   });
-  }
-
-  if(groups.bigReady){
-   batches.push({
-    orders:groups.big.slice(0,3),
-    type:"BIG"
-   });
-  }
-
-  if(groups.expired){
-
-   const already=new Set(
-    batches.flatMap(b=>b.orders.map(o=>o.id))
-   );
-
-   const remaining=[
-    ...groups.small,
-    ...groups.big
-   ].filter(o=>!already.has(o.id));
-
-   if(remaining.length){
-    batches.push({
-     orders:remaining,
-     type:"TIME"
-    });
-   }
-  }
-
-  for(const batch of batches){
-
-   if(!batch.orders.length)continue;
-
-   staff.sort((a,b)=>
-    (loads[a.uid]||0)-(loads[b.uid]||0)
-   );
-
-   const person=staff[0];
-
-   if(!person)continue;
-
-   const batchId="GSB-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
-
-   let assigned=0;
-
-   for(const order of batch.orders){
-
-    const ref=db.collection("food_orders").doc(order.id);
-
-    try{
-
-     let didAssign=false;
-
-     await db.runTransaction(async tx=>{
-
-      const snap=await tx.get(ref);
-
-      if(!snap.exists)return;
-
-      const data=snap.data();
-
-      if(data.status!=="Ready"||data.deliveryPersonUid)return;
-
-      tx.update(ref,{
-
-       deliveryPersonUid:person.uid,
-       deliveryId:person.id,
-       deliveryName:person.name||"Delivery Partner",
-       deliveryBatchId:batchId,
-       deliveryStatus:"Assigned",
-
-       assignedAt:firebase.firestore.FieldValue.serverTimestamp(),
-       updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-
-      });
-
-      didAssign=true;
-
-     });
-
-     if(didAssign)assigned++;
-
-    }catch(e){
-
-     console.error("Could not assign order",order.id,e);
-
-    }
-   }
-
-   if(assigned){
-
-    loads[person.uid]=(loads[person.uid]||0)+assigned;
-
-    console.log(
-     "Assigned",
-     assigned,
-     "orders to",
-     person.name
-    );
-
-   }
-  }
+  await assignReadyBatches();
 
  }catch(e){
 
-  console.error("Delivery assignment error:",e);
+  console.error("Auto assignment error:",e);
 
  }finally{
 
   autoAssignRunning=false;
 
  }
-
 }
 
-</script>
+async function assignReadyBatches(){
 
-</body>
-</html>
+ const staffSnap=await db.collection("delivery_staff")
+  .where("theatreId","==",selectedTheatreId)
+  .get();
+
+ const staff=staffSnap.docs.map(d=>({
+  id:d.id,...d.data()
+ })).filter(s=>s.active!==false&&s.uid);
+
+ if(!staff.length)return;
+
+ const readyOrders=allTheatreOrders.filter(order=>
+  order.status==="Ready" &&
+  !order.deliveryPersonUid &&
+  !order.deliveryBatchId &&
+  (!order.counterId||order.counterId===selectedCounterId)
+ );
+
+ if(!readyOrders.length)return;
+
+ const now=Date.now();
+
+ const small=readyOrders.filter(o=>
+  getOrderQuantity(o)<=2
+ );
+
+ const big=readyOrders.filter(o=>
+  getOrderQuantity(o)>2
+ );
+
+ const batches=[];
+
+ function makeBatches(list,batchSize){
+
+  list.sort((a,b)=>
+   timestampMs(a.readyAt)-timestampMs(b.readyAt)
+  );
+
+  while(list.length){
+
+   const batch=list.slice(0,batchSize);
+
+   if(batch.length<batchSize){
+
+    const oldest=timestampMs(batch[0]?.readyAt);
+
+    if(!oldest||now-oldest<120000)break;
+
+   }
+
+   batches.push(batch);
+   list.splice(0,batchSize);
+
+  }
+
+ }
+
+ makeBatches(small,5);
+ makeBatches(big,3);
+
+ if(!batches.length)return;
+
+ const existingSnap=await db.collection("food_orders")
+  .where("theatreId","==",selectedTheatreId)
+  .get();
+
+ const existing=existingSnap.docs.map(d=>d.data());
+
+ const loads={};
+
+ staff.forEach(s=>loads[s.uid]=0);
+
+ existing.forEach(o=>{
+
+  if(
+   o.deliveryPersonUid &&
+   ["Assigned","PickedUp"].includes(o.deliveryStatus) &&
+   loads[o.deliveryPersonUid]!==undefined
+  ){
+
+   loads[o.deliveryPersonUid]+=1;
+
+  }
+
+ });
+
+ for(const batch of batches){
+
+  staff.sort((a,b)=>
+   loads[a.uid]-loads[b.uid]
+  );
+
+  const person=staff[0];
+
+  if(!person)break;
+
+  const batchId="GSB"+Date.now()+Math.floor(Math.random()*1000);
+
+  const batchTotal=batch.length;
+
+  const batchItems=batch.reduce((sum,o)=>
+   sum+getOrderQuantity(o),0
+  );
+
+  const batchPromises=batch.map(order=>
+
+   db.collection("food_orders")
+    .doc(order.id)
+    .update({
+
+     deliveryPersonUid:person.uid,
+     deliveryId:person.id,
+     deliveryName:person.name||"Delivery Partner",
+     deliveryBatchId:batchId,
+     deliveryBatchOrders:batchTotal,
+     deliveryBatchItems:batchItems,
+     deliveryStatus:"Assigned",
+     assignedAt:firebase.firestore.FieldValue.serverTimestamp(),
+     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+
+    })
+
+  );
+
+  await Promise.all(batchPromises);
+
+  loads[person.uid]+=batch.length;
+
+ }
+
+    }
