@@ -9,149 +9,147 @@
 
 <style>
 :root{
- --red:#c81020;
- --redDark:#a20c19;
- --bg:#f5f5f5;
- --white:#fff;
- --text:#202020;
- --muted:#777;
- --border:#e8e8e8;
+  --red:#c81020;
+  --bg:#f5f5f5;
+  --text:#202020;
+  --muted:#777;
+  --border:#e8e8e8;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;padding-bottom:95px;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;padding-bottom:95px;
 }
 header{
- background:var(--red);color:white;padding:17px 16px 15px;
- box-shadow:0 3px 12px #0002;
+  background:var(--red);color:white;padding:17px 16px 15px;
+  box-shadow:0 3px 12px #0002;
 }
 .brand{font-size:23px;font-weight:900;letter-spacing:1px}
 .subtitle{font-size:11px;letter-spacing:3px;margin-top:3px}
 .headerInfo{
- display:flex;justify-content:space-between;gap:10px;
- margin-top:17px;font-size:13px;
+  display:flex;justify-content:space-between;gap:10px;
+  margin-top:17px;font-size:13px;
 }
 .headerInfo div{min-width:0}
 .headerInfo strong{display:block;margin-top:5px}
-.location{ text-align:right}
+.location{text-align:right}
 .container{max-width:850px;margin:auto;padding:15px}
 .seatBox{
- background:white;border-radius:12px;padding:14px;
- display:flex;align-items:center;justify-content:space-between;
- box-shadow:0 2px 8px #0000000a;margin-bottom:18px;
+  background:white;border-radius:12px;padding:14px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 8px #0000000a;margin-bottom:18px;
 }
 .seatIcon{
- width:43px;height:43px;border-radius:10px;
- background:#fff0f1;display:grid;place-items:center;
- font-size:23px;
+  width:43px;height:43px;border-radius:10px;
+  background:#fff0f1;display:grid;place-items:center;font-size:23px;
 }
 .seatText{flex:1;margin-left:12px}
 .seatText small{color:var(--muted);display:block}
 .seatText strong{display:block;margin-top:4px}
 .sectionTitle{
- display:flex;justify-content:space-between;align-items:center;
- margin:20px 0 13px;
+  display:flex;justify-content:space-between;align-items:center;
+  margin:20px 0 13px;
 }
 .sectionTitle h2{font-size:19px;margin:0}
 .sectionTitle span{font-size:12px;color:var(--muted)}
 .grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
 }
 .item{
- background:white;border-radius:12px;overflow:hidden;
- border:1px solid var(--border);
+  background:white;border-radius:12px;overflow:hidden;
+  border:1px solid var(--border);
 }
 .item img{
- width:100%;height:130px;object-fit:cover;
- background:#eee;display:block;
+  width:100%;height:130px;object-fit:cover;background:#eee;display:block;
 }
 .itemBody{padding:11px}
 .itemName{font-weight:bold;font-size:14px;min-height:34px}
 .itemPrice{font-weight:bold;color:var(--red);margin:8px 0}
 .addBtn{
- background:var(--red);color:white;border:0;border-radius:7px;
- padding:9px 15px;font-weight:bold;min-width:75px;
+  background:var(--red);color:white;border:0;border-radius:7px;
+  padding:9px 15px;font-weight:bold;min-width:75px;
 }
-.addBtn:disabled{background:#aaa}
-.quantity{
- display:flex;align-items:center;gap:12px;
- color:var(--red);font-weight:bold;
-}
+.quantity{display:flex;align-items:center;gap:12px;color:var(--red);font-weight:bold}
 .quantity button{
- width:28px;height:28px;border:0;border-radius:6px;
- background:#fff0f1;color:var(--red);font-size:18px;
+  width:28px;height:28px;border:0;border-radius:6px;
+  background:#fff0f1;color:var(--red);font-size:18px;
 }
 .empty{
- background:white;padding:30px 15px;border-radius:12px;
- text-align:center;color:var(--muted);font-size:13px;
- grid-column:1/-1;
+  background:white;padding:30px 15px;border-radius:12px;
+  text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1;
 }
 .errorBox{
- background:#fff0f0;border:1px solid #ffcaca;
- color:#9c1420;padding:12px;border-radius:9px;
- font-size:12px;margin:12px 0;
+  background:#fff0f0;border:1px solid #ffcaca;color:#9c1420;
+  padding:12px;border-radius:9px;font-size:12px;margin:12px 0;
+  display:none;
 }
 .bottom{
- position:fixed;bottom:0;left:0;right:0;
- background:var(--red);color:white;padding:12px 15px;
- display:flex;align-items:center;justify-content:space-between;
- z-index:10;box-shadow:0 -3px 15px #0002;
+  position:fixed;bottom:0;left:0;right:0;background:var(--red);
+  color:white;padding:12px 15px;display:flex;align-items:center;
+  justify-content:space-between;z-index:10;box-shadow:0 -3px 15px #0002;
 }
 .total small{display:block;font-size:11px;opacity:.85}
 .total strong{font-size:20px}
 .continue{
- background:white;color:var(--red);border:0;
- padding:13px 23px;border-radius:8px;font-weight:900;
+  background:white;color:var(--red);border:0;
+  padding:13px 23px;border-radius:8px;font-weight:900;
 }
 .continue:disabled{opacity:.5}
 .overlay{
- display:none;position:fixed;inset:0;background:#0009;
- z-index:20;align-items:flex-end;justify-content:center;
+  display:none;position:fixed;inset:0;background:#0009;
+  z-index:20;align-items:flex-end;justify-content:center;
 }
 .overlay.show{display:flex}
 .modal{
- width:100%;max-width:520px;background:white;
- border-radius:18px 18px 0 0;padding:20px;
- max-height:88vh;overflow:auto;
+  width:100%;max-width:520px;background:white;
+  border-radius:18px 18px 0 0;padding:20px;
+  max-height:88vh;overflow:auto;
 }
 .modal h2{font-size:19px;margin:0 0 8px}
 .modal p{font-size:13px;color:var(--muted)}
 .close{
- float:right;border:0;background:#eee;border-radius:50%;
- width:30px;height:30px;font-size:18px;
+  float:right;border:0;background:#eee;border-radius:50%;
+  width:30px;height:30px;font-size:18px;
 }
 .option{
- border:1px solid var(--border);padding:14px;
- border-radius:10px;margin:10px 0;display:flex;
- align-items:center;gap:12px;cursor:pointer;
+  border:1px solid var(--border);padding:14px;border-radius:10px;
+  margin:10px 0;display:flex;align-items:center;gap:12px;cursor:pointer;
 }
 .option.selected{border:2px solid var(--red);background:#fff7f7}
 .option input{accent-color:var(--red)}
 .fullBtn{
- width:100%;padding:14px;background:var(--red);
- color:white;border:0;border-radius:9px;font-weight:bold;
- margin-top:12px;
+  width:100%;padding:14px;background:var(--red);color:white;
+  border:0;border-radius:9px;font-weight:bold;margin-top:12px;
 }
 .fullBtn:disabled{opacity:.5}
-.field{
- width:100%;padding:13px;border:1px solid var(--border);
- border-radius:8px;margin:7px 0 13px;font-size:14px;
-}
-.notice{
- font-size:11px;color:#777;text-align:center;margin-top:12px;
-}
+.notice{font-size:11px;color:#777;text-align:center;margin-top:12px}
 #toast{
- position:fixed;top:15px;left:50%;transform:translateX(-50%);
- background:#222;color:white;padding:12px 18px;
- border-radius:8px;display:none;z-index:50;font-size:13px;
- max-width:90%;
+  position:fixed;top:15px;left:50%;transform:translateX(-50%);
+  background:#222;color:white;padding:12px 18px;border-radius:8px;
+  display:none;z-index:50;font-size:13px;max-width:90%;
 }
+.successModal{text-align:center}
+.successIcon{
+  width:88px;height:88px;border-radius:50%;background:#e8f2ff;
+  color:#1877e8;display:grid;place-items:center;margin:10px auto 18px;
+  font-size:52px;font-weight:bold;
+  animation:pop .45s ease both;
+}
+@keyframes pop{
+  0%{transform:scale(.2);opacity:0}
+  70%{transform:scale(1.15)}
+  100%{transform:scale(1);opacity:1}
+}
+.orderDetails{
+  text-align:left;background:#f7f9fc;padding:14px;
+  border-radius:10px;margin-top:15px;font-size:13px;
+}
+.orderDetails div{margin:8px 0;overflow-wrap:anywhere}
+.orderDetails strong{color:#222}
 @media(min-width:600px){
- .item img{height:170px}
- .overlay{align-items:center}
- .modal{border-radius:16px}
+  .item img{height:170px}
+  .overlay{align-items:center}
+  .modal{border-radius:16px}
 }
 </style>
 </head>
@@ -159,381 +157,469 @@ header{
 <body>
 
 <header>
- <div class="brand">GOLDEN CINEMA</div>
- <div class="subtitle">FOOD SERVICE</div>
- <div class="headerInfo">
-  <div>
-   <span>THEATRE</span>
-   <strong id="theatreName">Loading...</strong>
+  <div class="brand">GOLDEN CINEMA</div>
+  <div class="subtitle">FOOD SERVICE</div>
+  <div class="headerInfo">
+    <div>
+      <span>THEATRE</span>
+      <strong id="theatreName">Loading...</strong>
+    </div>
+    <div class="location">
+      <span>LOCATION</span>
+      <strong id="theatreLocation">Loading...</strong>
+    </div>
   </div>
-  <div class="location">
-   <span>LOCATION</span>
-   <strong id="theatreLocation">Loading...</strong>
-  </div>
- </div>
 </header>
 
 <main class="container">
-
- <div class="seatBox">
-  <div class="seatIcon">🎟️</div>
-  <div class="seatText">
-   <small>YOUR SEAT DETAILS</small>
-   <strong id="seatDetails">Screen - / Seat -</strong>
+  <div class="seatBox">
+    <div class="seatIcon">🎟️</div>
+    <div class="seatText">
+      <small>YOUR SEAT DETAILS</small>
+      <strong id="seatDetails">Screen - / Seat -</strong>
+    </div>
+    <span style="font-size:22px">📍</span>
   </div>
-  <span style="font-size:22px">📍</span>
- </div>
 
- <div class="sectionTitle">
-  <h2>Food Menu</h2>
-  <span id="itemCount">0 Items</span>
- </div>
+  <div class="sectionTitle">
+    <h2>Food Menu</h2>
+    <span id="itemCount">0 Items</span>
+  </div>
 
- <div id="menuError" class="errorBox hidden"></div>
- <div class="grid" id="menuGrid">
-  <div class="empty">Loading food menu...</div>
- </div>
-
+  <div id="menuError" class="errorBox"></div>
+  <div class="grid" id="menuGrid">
+    <div class="empty">Loading food menu...</div>
+  </div>
 </main>
 
 <div class="bottom">
- <div class="total">
-  <small>TOTAL AMOUNT</small>
-  <strong id="totalAmount">₹0</strong>
- </div>
- <button class="continue" id="continueBtn" onclick="openDelivery()" disabled>
-  CONTINUE →
- </button>
+  <div class="total">
+    <small>TOTAL AMOUNT</small>
+    <strong id="totalAmount">₹0.00</strong>
+  </div>
+  <button class="continue" id="continueBtn"
+    onclick="openDelivery()" disabled>CONTINUE →</button>
 </div>
 
-<!-- DELIVERY POPUP -->
+<!-- DELIVERY -->
 <div class="overlay" id="deliveryModal">
- <div class="modal">
-  <button class="close" onclick="closeModal('deliveryModal')">×</button>
-  <h2>Delivery Option</h2>
-  <p>ನಿಮ್ಮ ಆಹಾರವನ್ನು ಎಲ್ಲಿ ಪಡೆಯಲು ಬಯಸುತ್ತೀರಿ?</p>
+  <div class="modal">
+    <button class="close" onclick="closeModal('deliveryModal')">×</button>
+    <h2>Delivery Option</h2>
+    <p>Where would you like to receive your food?</p>
 
-  <label class="option selected" id="seatOption">
-   <input type="radio" name="delivery" value="seat" checked
-    onchange="selectDelivery('seat')">
-   <span>🪑</span>
-   <span><b>Seat Delivery</b><br><small>ನಿಮ್ಮ Seatಗೆ ಆಹಾರ ತಲುಪಿಸಲಾಗುತ್ತದೆ</small></span>
-  </label>
+    <label class="option selected" id="seatOption">
+      <input type="radio" name="delivery" checked
+        onchange="selectDelivery('seat')">
+      <span>🪑</span>
+      <span><b>Seat Delivery</b><br>
+      <small>Food delivered to your seat</small></span>
+    </label>
 
-  <label class="option" id="counterOption">
-   <input type="radio" name="delivery" value="counter"
-    onchange="selectDelivery('counter')">
-   <span>🍽️</span>
-   <span><b>Counter Pickup</b><br><small>Counterನಿಂದ ಆಹಾರ ಪಡೆಯಿರಿ</small></span>
-  </label>
+    <label class="option" id="counterOption">
+      <input type="radio" name="delivery"
+        onchange="selectDelivery('counter')">
+      <span>🍽️</span>
+      <span><b>Counter Pickup</b><br>
+      <small>Collect food from the counter</small></span>
+    </label>
 
-  <button class="fullBtn" onclick="openPayment()">NEXT →</button>
- </div>
+    <button class="fullBtn" onclick="openPayment()">NEXT →</button>
+  </div>
 </div>
 
-<!-- PAYMENT POPUP -->
+<!-- PAYMENT -->
 <div class="overlay" id="paymentModal">
- <div class="modal">
-  <button class="close" onclick="closeModal('paymentModal')">×</button>
-  <h2>Payment Method</h2>
-  <p>ನಿಮ್ಮ payment ಆಯ್ಕೆಮಾಡಿ.</p>
+  <div class="modal">
+    <button class="close" onclick="closeModal('paymentModal')">×</button>
+    <h2>Payment Method</h2>
+    <p>Select your payment method.</p>
 
-  <label class="option selected" id="upiOption">
-   <input type="radio" name="payment" value="upi" checked
-    onchange="selectPayment('upi')">
-   <span>📱</span>
-   <span><b>UPI Payment</b><br><small>Online payment gateway</small></span>
-  </label>
+    <label class="option" id="upiOption">
+      <input type="radio" name="payment"
+        onchange="selectPayment('upi')">
+      <span>📱</span>
+      <span><b>UPI Payment</b><br>
+      <small>Online payment gateway</small></span>
+    </label>
 
-  <label class="option" id="cashOption">
-   <input type="radio" name="payment" value="cash"
-    onchange="selectPayment('cash')">
-   <span>💵</span>
-   <span><b>Cash Payment</b><br><small>Delivery staffಗೆ ಹಣ ನೀಡಿ</small></span>
-  </label>
+    <label class="option selected" id="cashOption">
+      <input type="radio" name="payment" checked
+        onchange="selectPayment('cash')">
+      <span>💵</span>
+      <span><b>Cash Payment</b><br>
+      <small>Pay the delivery staff in cash</small></span>
+    </label>
 
-  <button class="fullBtn" id="payBtn" onclick="placeOrder()">
-   CONFIRM ORDER
-  </button>
-  <div class="notice">UPI payment gateway ಸಂಪರ್ಕಿಸಿದ ನಂತರ online payment ಸಕ್ರಿಯವಾಗುತ್ತದೆ.</div>
- </div>
+    <button class="fullBtn" id="payBtn" onclick="placeOrder()">
+      CONFIRM ORDER
+    </button>
+    <div class="notice">Cash payment is available. Online payment is not connected yet.</div>
+  </div>
 </div>
 
-<!-- SUCCESS / ORDER INFO -->
+<!-- SUCCESS -->
 <div class="overlay" id="successModal">
- <div class="modal" style="text-align:center">
-  <div style="font-size:48px">✅</div>
-  <h2>Order Received</h2>
-  <p id="successText">Your order has been received.</p>
-  <button class="fullBtn" onclick="closeModal('successModal')">DONE</button>
- </div>
+  <div class="modal successModal">
+    <div class="successIcon">✓</div>
+    <h2 style="color:#1877e8">ORDER SUCCESSFUL!</h2>
+    <p>Your order has been successfully placed.</p>
+
+    <div class="orderDetails" id="successDetails"></div>
+
+    <button class="fullBtn" onclick="finishOrder()">DONE</button>
+  </div>
 </div>
 
 <div id="toast"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
 const firebaseConfig = {
- apiKey: "AIzaSyDUeq2m1tH5KfLPwcFYiKxEtPxaGl2IclY",
- authDomain: "golden-screen-62021.firebaseapp.com",
- projectId: "golden-screen-62021",
- storageBucket: "golden-screen-62021.firebasestorage.app",
- messagingSenderId: "968177098208",
- appId: "1:968177098208:web:3a912b2768600b5d219f85"
+  apiKey: "AIzaSyDUeq2m1tH5KfLPwcFYiKxEtPxaGl2IclY",
+  authDomain: "golden-screen-62021.firebaseapp.com",
+  projectId: "golden-screen-62021",
+  storageBucket: "golden-screen-62021.firebasestorage.app",
+  messagingSenderId: "968177098208",
+  appId: "1:968177098208:web:3a912b2768600b5d219f85"
 };
 
 firebase.initializeApp(firebaseConfig);
-const db=firebase.firestore();
 
-const params=new URLSearchParams(location.search);
-const theatreId=params.get("theatre");
-const screenId=params.get("screen");
-const seatNumber=params.get("seat");
+const db = firebase.firestore();
+const auth = firebase.auth();
 
-let products=[];
-let cart={};
-let deliveryType="seat";
-let paymentType="upi";
-let theatreData=null;
+const params = new URLSearchParams(location.search);
+const theatreId = params.get("theatre");
+const screenId = params.get("screen");
+const seatNumber = params.get("seat");
 
-const money=n=>"₹"+Number(n||0).toFixed(2);
+let products = [];
+let cart = {};
+let deliveryType = "seat";
+let paymentType = "cash";
+let theatreData = null;
+let placingOrder = false;
 
-function toast(text){
- const el=document.getElementById("toast");
- el.textContent=text;
- el.style.display="block";
- setTimeout(()=>el.style.display="none",3000);
+const money = n => "₹" + Number(n || 0).toFixed(2);
+
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.style.display = "block";
+  setTimeout(() => el.style.display = "none", 3000);
 }
 
-function showError(text){
- const el=document.getElementById("menuError");
- el.textContent=text;
- el.classList.remove("hidden");
+function showError(message) {
+  const el = document.getElementById("menuError");
+  el.textContent = message;
+  el.style.display = "block";
 }
 
-function hideError(){
- document.getElementById("menuError").classList.add("hidden");
+function openModal(id) {
+  document.getElementById(id).classList.add("show");
 }
 
-function openModal(id){
- document.getElementById(id).classList.add("show");
-}
-function closeModal(id){
- document.getElementById(id).classList.remove("show");
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
 }
 
-function selectDelivery(type){
- deliveryType=type;
- document.getElementById("seatOption").classList.toggle("selected",type==="seat");
- document.getElementById("counterOption").classList.toggle("selected",type==="counter");
+function selectDelivery(type) {
+  deliveryType = type;
+  document.getElementById("seatOption").classList.toggle("selected", type === "seat");
+  document.getElementById("counterOption").classList.toggle("selected", type === "counter");
 }
 
-function selectPayment(type){
- paymentType=type;
- document.getElementById("upiOption").classList.toggle("selected",type==="upi");
- document.getElementById("cashOption").classList.toggle("selected",type==="cash");
+function selectPayment(type) {
+  paymentType = type;
+  document.getElementById("upiOption").classList.toggle("selected", type === "upi");
+  document.getElementById("cashOption").classList.toggle("selected", type === "cash");
 }
 
-async function loadTheatre(){
- if(!theatreId){
-  document.getElementById("theatreName").textContent="QR details missing";
-  document.getElementById("theatreLocation").textContent="-";
-  showError("QR URLನಲ್ಲಿ theatre ID ಇಲ್ಲ. ಸರಿಯಾದ Seat QR scan ಮಾಡಿ.");
-  return;
- }
-
- try{
-  const doc=await db.collection("food_theatres").doc(theatreId).get();
-  if(!doc.exists){
-   showError("Theatre details not found.");
-   return;
-  }
-  theatreData=doc.data();
-  document.getElementById("theatreName").textContent=theatreData.name||"GOLDEN CINEMA";
-  document.getElementById("theatreLocation").textContent=theatreData.address||"-";
- }catch(e){
-  console.error(e);
-  showError("Theatre details load ಆಗಲಿಲ್ಲ. Database permission ಬೇಕಾಗಿದೆ.");
- }
+async function ensureAnonymousLogin() {
+  if (auth.currentUser) return auth.currentUser;
+  const result = await auth.signInAnonymously();
+  return result.user;
 }
 
-async function loadMenu(){
- const grid=document.getElementById("menuGrid");
- if(!theatreId){
-  grid.innerHTML='<div class="empty">Please scan your seat QR code.</div>';
-  return;
- }
-
- try{
-  const snap=await db.collection("food_products")
-   .where("theatreId","==",theatreId)
-   .where("active","==",true).get();
-
-  products=snap.docs.map(d=>({id:d.id,...d.data()}));
-  renderMenu();
- }catch(e){
-  console.error(e);
-  grid.innerHTML='<div class="empty">Menu loading failed. Database access needs to be enabled securely.</div>';
-  showError("Menuಗೆ Customer read permission ಇನ್ನೂ ಸಿದ್ಧವಾಗಿಲ್ಲ. Admin-only Rules ಇರುವುದರಿಂದ Customer menu ಈಗ load ಆಗುವುದಿಲ್ಲ.");
- }
-}
-
-function renderMenu(){
- const grid=document.getElementById("menuGrid");
- document.getElementById("itemCount").textContent=products.length+" Items";
-
- if(!products.length){
-  grid.innerHTML='<div class="empty">ಈ Theatreನಲ್ಲಿ ಈಗ Food Items ಲಭ್ಯವಿಲ್ಲ.</div>';
-  return;
- }
-
- grid.innerHTML="";
- products.forEach(p=>{
-  const qty=cart[p.id]||0;
-  const card=document.createElement("div");
-  card.className="item";
-
-  const img=document.createElement("img");
-  img.src=p.image||"https://placehold.co/400x260?text=Food";
-  img.alt=p.name||"Food";
-  img.onerror=()=>{img.src="https://placehold.co/400x260?text=Food";};
-
-  const body=document.createElement("div");
-  body.className="itemBody";
-
-  const name=document.createElement("div");
-  name.className="itemName";
-  name.textContent=p.name||"Food Item";
-
-  const price=document.createElement("div");
-  price.className="itemPrice";
-  price.textContent=money(p.price);
-
-  const controls=document.createElement("div");
-
-  if(qty===0){
-   const btn=document.createElement("button");
-   btn.className="addBtn";
-   btn.textContent="ADD +";
-   btn.onclick=()=>changeQty(p.id,1);
-   controls.appendChild(btn);
-  }else{
-   controls.className="quantity";
-   const minus=document.createElement("button");
-   minus.textContent="−";
-   minus.onclick=()=>changeQty(p.id,-1);
-   const count=document.createElement("span");
-   count.textContent=qty;
-   const plus=document.createElement("button");
-   plus.textContent="+";
-   plus.onclick=()=>changeQty(p.id,1);
-   controls.append(minus,count,plus);
+async function loadTheatre() {
+  if (!theatreId) {
+    document.getElementById("theatreName").textContent = "QR details missing";
+    document.getElementById("theatreLocation").textContent = "-";
+    showError("Theatre ID is missing. Please scan your seat QR code.");
+    return;
   }
 
-  body.append(name,price,controls);
-  card.append(img,body);
-  grid.appendChild(card);
- });
- updateTotal();
+  try {
+    const doc = await db.collection("food_theatres").doc(theatreId).get();
+
+    if (!doc.exists) {
+      showError("Theatre details not found.");
+      return;
+    }
+
+    theatreData = doc.data();
+
+    document.getElementById("theatreName").textContent =
+      theatreData.name || "GOLDEN CINEMA";
+
+    document.getElementById("theatreLocation").textContent =
+      theatreData.address || "-";
+
+  } catch (error) {
+    console.error(error);
+    showError("Unable to load theatre details. Please try again.");
+  }
 }
 
-function changeQty(id,change){
- const current=cart[id]||0;
- const next=current+change;
- if(next<=0)delete cart[id];
- else cart[id]=next;
- renderMenu();
+async function loadMenu() {
+  const grid = document.getElementById("menuGrid");
+
+  if (!theatreId) {
+    grid.innerHTML = '<div class="empty">Please scan your seat QR code.</div>';
+    return;
+  }
+
+  try {
+    const snapshot = await db.collection("food_products")
+      .where("theatreId", "==", theatreId)
+      .where("active", "==", true)
+      .get();
+
+    products = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    renderMenu();
+
+  } catch (error) {
+    console.error(error);
+    grid.innerHTML = '<div class="empty">Menu loading failed.</div>';
+    showError("Unable to load the food menu. Please check database permissions.");
+  }
 }
 
-function getTotal(){
- return products.reduce((sum,p)=>sum+(Number(p.price)||0)*(cart[p.id]||0),0);
+function renderMenu() {
+  const grid = document.getElementById("menuGrid");
+  document.getElementById("itemCount").textContent =
+    products.length + " Items";
+
+  if (!products.length) {
+    grid.innerHTML = '<div class="empty">No food items available at this theatre.</div>';
+    updateTotal();
+    return;
+  }
+
+  grid.innerHTML = "";
+
+  products.forEach(product => {
+    const qty = cart[product.id] || 0;
+    const card = document.createElement("div");
+    card.className = "item";
+
+    const img = document.createElement("img");
+    img.src = product.image || "https://placehold.co/400x260?text=Food";
+    img.alt = product.name || "Food";
+    img.onerror = () => {
+      img.src = "https://placehold.co/400x260?text=Food";
+    };
+
+    const body = document.createElement("div");
+    body.className = "itemBody";
+
+    const name = document.createElement("div");
+    name.className = "itemName";
+    name.textContent = product.name || "Food Item";
+
+    const price = document.createElement("div");
+    price.className = "itemPrice";
+    price.textContent = money(product.price);
+
+    const controls = document.createElement("div");
+
+    if (qty === 0) {
+      const add = document.createElement("button");
+      add.className = "addBtn";
+      add.textContent = "ADD +";
+      add.onclick = () => changeQty(product.id, 1);
+      controls.appendChild(add);
+    } else {
+      controls.className = "quantity";
+
+      const minus = document.createElement("button");
+      minus.textContent = "−";
+      minus.onclick = () => changeQty(product.id, -1);
+
+      const count = document.createElement("span");
+      count.textContent = qty;
+
+      const plus = document.createElement("button");
+      plus.textContent = "+";
+      plus.onclick = () => changeQty(product.id, 1);
+
+      controls.append(minus, count, plus);
+    }
+
+    body.append(name, price, controls);
+    card.append(img, body);
+    grid.appendChild(card);
+  });
+
+  updateTotal();
 }
 
-function updateTotal(){
- const total=getTotal();
- document.getElementById("totalAmount").textContent=money(total);
- document.getElementById("continueBtn").disabled=total<=0;
-}
+function changeQty(id, change) {
+  const next = (cart[id] || 0) + change;
 
-function openDelivery(){
- if(getTotal()<=0)return;
- openModal("deliveryModal");
-}
+  if (next <= 0) delete cart[id];
+  else cart[id] = next;
 
-function openPayment(){
- closeModal("deliveryModal");
- openModal("paymentModal");
-}
-
-async function placeOrder(){
- if(!theatreId||!screenId||!seatNumber){
-  toast("QR seat details ಸರಿಯಾಗಿಲ್ಲ.");
-  return;
- }
- if(getTotal()<=0){
-  toast("Food item ಆಯ್ಕೆಮಾಡಿ.");
-  return;
- }
-
- if(paymentType==="upi"){
-  toast("UPI gateway ಇನ್ನೂ connect ಆಗಿಲ್ಲ.");
-  return;
- }
-
- const btn=document.getElementById("payBtn");
- btn.disabled=true;
- btn.textContent="PLACING ORDER...";
-
- try{
-  const items=products.filter(p=>cart[p.id]>0).map(p=>({
-   productId:p.id,
-   name:p.name,
-   price:Number(p.price),
-   quantity:cart[p.id],
-   subtotal:Number(p.price)*cart[p.id]
-  }));
-
-  const order={
-   theatreId,
-   screenId,
-   seatNumber,
-   items,
-   totalAmount:getTotal(),
-   deliveryType,
-   paymentMethod:"cash",
-   paymentStatus:"cash_pending",
-   orderStatus:"pending",
-   assignedDeliveryStaff:null,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  };
-
-  const ref=await db.collection("food_orders").add(order);
-
-  document.getElementById("successText").textContent=
-   "Order ID: "+ref.id+" | Amount: "+money(getTotal())+
-   " | Cash payment. Delivery staffಗೆ ಹಣ ನೀಡಿ.";
-
-  closeModal("paymentModal");
-  openModal("successModal");
-  cart={};
   renderMenu();
-
- }catch(e){
-  console.error(e);
-  toast("Order submit ಆಗಲಿಲ್ಲ. Secure order service setup ಅಗತ್ಯವಿದೆ.");
- }finally{
-  btn.disabled=false;
-  btn.textContent="CONFIRM ORDER";
- }
 }
 
-document.getElementById("seatDetails").textContent=
- "Screen "+(screenId||"-")+" / Seat "+(seatNumber||"-");
+function getTotal() {
+  return products.reduce((sum, product) =>
+    sum + (Number(product.price) || 0) * (cart[product.id] || 0), 0);
+}
+
+function updateTotal() {
+  const total = getTotal();
+  document.getElementById("totalAmount").textContent = money(total);
+  document.getElementById("continueBtn").disabled = total <= 0;
+}
+
+function openDelivery() {
+  if (getTotal() <= 0) return;
+  openModal("deliveryModal");
+}
+
+function openPayment() {
+  closeModal("deliveryModal");
+  openModal("paymentModal");
+}
+
+async function placeOrder() {
+  if (placingOrder) return;
+
+  if (!theatreId || !screenId || !seatNumber) {
+    toast("Seat QR details are incomplete.");
+    return;
+  }
+
+  if (!theatreData || theatreData.active !== true) {
+    toast("This theatre is currently unavailable.");
+    return;
+  }
+
+  if (getTotal() <= 0) {
+    toast("Please select a food item.");
+    return;
+  }
+
+  if (paymentType !== "cash") {
+    toast("UPI payment is not connected yet. Please select Cash Payment.");
+    return;
+  }
+
+  const button = document.getElementById("payBtn");
+  placingOrder = true;
+  button.disabled = true;
+  button.textContent = "PLACING ORDER...";
+
+  try {
+    await ensureAnonymousLogin();
+
+    const items = products
+      .filter(product => cart[product.id] > 0)
+      .map(product => ({
+        productId: product.id,
+        name: String(product.name || "Food Item"),
+        price: Number(product.price),
+        quantity: cart[product.id],
+        subtotal: Number(product.price) * cart[product.id]
+      }));
+
+    const total = getTotal();
+
+    const order = {
+      theatreId: theatreId,
+      screenId: screenId,
+      seatNumber: seatNumber,
+      items: items,
+      totalAmount: total,
+      deliveryType: deliveryType,
+      paymentMethod: "cash",
+      paymentStatus: "cash_pending",
+      orderStatus: "pending",
+      assignedDeliveryStaff: null,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    const orderRef = await db.collection("food_orders").add(order);
+
+    document.getElementById("successDetails").innerHTML = `
+      <div><strong>Order ID:</strong> ${orderRef.id}</div>
+      <div><strong>Theatre:</strong> ${escapeHTML(theatreData.name || "GOLDEN CINEMA")}</div>
+      <div><strong>Screen:</strong> ${escapeHTML(screenId)}</div>
+      <div><strong>Seat:</strong> ${escapeHTML(seatNumber)}</div>
+      <div><strong>Payment:</strong> Cash</div>
+      <div><strong>Delivery:</strong> ${deliveryType === "seat" ? "Seat Delivery" : "Counter Pickup"}</div>
+      <div><strong>Items:</strong><br>${items.map(item =>
+        `${escapeHTML(item.name)} × ${item.quantity} — ${money(item.subtotal)}`
+      ).join("<br>")}</div>
+      <hr>
+      <div><strong>Total Amount: ${money(total)}</strong></div>
+      <div style="color:#1877e8;font-weight:bold">Order Confirmed Successfully</div>
+    `;
+
+    closeModal("paymentModal");
+    openModal("successModal");
+
+    cart = {};
+    renderMenu();
+
+  } catch (error) {
+    console.error("Order submission error:", error);
+
+    if (error.code === "permission-denied") {
+      toast("Order permission denied. Check Firestore Rules.");
+    } else if (error.code === "auth/operation-not-allowed") {
+      toast("Please enable Anonymous Authentication in Firebase.");
+    } else {
+      toast("Order could not be submitted. Please try again.");
+    }
+
+  } finally {
+    placingOrder = false;
+    button.disabled = false;
+    button.textContent = "CONFIRM ORDER";
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function finishOrder() {
+  closeModal("successModal");
+}
+
+document.getElementById("seatDetails").textContent =
+  "Screen " + (screenId || "-") + " / Seat " + (seatNumber || "-");
 
 loadTheatre();
 loadMenu();
 </script>
+
 </body>
 </html>
