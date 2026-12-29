@@ -172,6 +172,58 @@ button:disabled{opacity:.5}
 }
 .staffRow strong{color:var(--gold2)}
 .smallText{font-size:11px;color:var(--muted);line-height:1.8}
+
+/* CASH HANDOVER STYLES */
+.cashGroup{
+ background:#20232b;
+ border:1px solid #66552c;
+ border-radius:14px;
+ padding:15px;
+ margin:13px 0;
+}
+.cashGroup h3{color:var(--gold2);margin-bottom:8px}
+.cashOrderRow{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding:11px 0;
+ border-bottom:1px solid var(--border);
+ font-size:12px;
+}
+.cashTotal{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:14px 0;
+ color:var(--gold2);
+ font-size:17px;
+ font-weight:900;
+}
+.cashPerson{
+ color:#fff;
+ font-size:14px;
+ font-weight:800;
+}
+.cashConfirm{
+ width:100%;
+ margin-top:10px;
+ background:var(--green);
+ color:#07170f;
+}
+.cashConfirm:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+.cashBadge{
+ display:inline-block;
+ padding:6px 10px;
+ border-radius:20px;
+ background:#493b1b;
+ color:var(--gold2);
+ font-size:10px;
+}
+
 footer{
  text-align:center;color:var(--muted);font-size:11px;
  padding:20px
@@ -319,6 +371,13 @@ footer{
     <p>Food Items ಸೇರಿಸಿ, Edit ಮಾಡಿ ಅಥವಾ Delete ಮಾಡಿ.</p>
    </div>
 
+   <!-- CASH HANDOVER OPTION -->
+   <div class="optionCard" onclick="openCashHandover()">
+    <div class="symbol">💰</div>
+    <strong>CASH HANDOVER</strong>
+    <p>Delivery Partnerರಿಂದ Counterಗೆ ಬಂದಿರುವ Cash ನೋಡಿ ಮತ್ತು Receive Confirm ಮಾಡಿ.</p>
+   </div>
+
   </div>
  </div>
 </section>
@@ -390,6 +449,43 @@ footer{
  </div>
 </section>
 
+<!-- CASH HANDOVER PAGE -->
+<section id="cashHandoverPage" class="hidden">
+
+ <button class="secondary back" onclick="goCounterMenu()">← BACK</button>
+
+ <div class="card">
+
+  <div class="topline">
+   <h2>💰 CASH HANDOVER</h2>
+   <span class="tag">COUNTER CASH</span>
+  </div>
+
+  <p id="cashCounterTitle">
+   Delivery Partnerರಿಂದ Counterಗೆ ಬರಬೇಕಾದ ಹಣ.
+  </p>
+
+  <div class="summaryStats">
+
+   <div class="statBox">
+    <strong id="cashPendingTotal">₹0</strong>
+    <small>TOTAL CASH PENDING</small>
+   </div>
+
+   <div class="statBox">
+    <strong id="cashPendingCount">0</strong>
+    <small>PENDING ORDERS</small>
+   </div>
+
+  </div>
+
+  <div id="cashHandoverList">
+   <div class="emptyOrders">Loading Cash Details...</div>
+  </div>
+
+ </div>
+</section>
+
 <!-- FOOD ITEMS -->
 <section id="itemsPage" class="hidden">
 
@@ -451,7 +547,6 @@ footer{
 </div>
 
 <footer>GOLDEN SCREEN • PREMIUM KITCHEN MANAGEMENT</footer>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -493,6 +588,9 @@ let counterListener=null;
 let itemListener=null;
 let orderListener=null;
 let staffListener=null;
+let cashListener=null;
+
+let cashHandoverOrders=[];
 
 let autoAssignRunning=false;
 let assignTimer=null;
@@ -503,7 +601,9 @@ const $=id=>document.getElementById(id);
 /* COMMON FUNCTIONS */
 
 function msg(message,type="ok"){
+
  const el=$("message");
+
  el.textContent=message;
  el.className=type;
  el.style.display="block";
@@ -516,6 +616,7 @@ function msg(message,type="ok"){
 }
 
 function safe(value){
+
  return String(value??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;",
   "<":"&lt;",
@@ -526,6 +627,7 @@ function safe(value){
 }
 
 function login(){
+
  const email=$("email").value.trim();
  const password=$("password").value;
 
@@ -543,7 +645,14 @@ function logout(){
 }
 
 function stopListeners(){
- [counterListener,itemListener,orderListener,staffListener].forEach(fn=>{
+
+ [
+  counterListener,
+  itemListener,
+  orderListener,
+  staffListener,
+  cashListener
+ ].forEach(fn=>{
   if(fn)fn();
  });
 
@@ -551,6 +660,9 @@ function stopListeners(){
  itemListener=null;
  orderListener=null;
  staffListener=null;
+ cashListener=null;
+
+ cashHandoverOrders=[];
 
  if(assignTimer){
   clearTimeout(assignTimer);
@@ -559,71 +671,90 @@ function stopListeners(){
 }
 
 function hideAllPages(){
+
  [
   "loginPage",
   "adminPage",
   "counterPage",
   "counterMenuPage",
   "ordersPage",
-  "itemsPage"
+  "itemsPage",
+  "cashHandoverPage"
  ].forEach(id=>{
   $(id).classList.add("hidden");
  });
 }
 
 function showPage(id){
+
  hideAllPages();
+
  $(id).classList.remove("hidden");
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function setRoute(page){
+
  const url=new URL(location.href);
+
  url.searchParams.set("page",page);
  url.searchParams.set("counterId",selectedCounterId);
+
  history.pushState({},"",url);
 }
 
 function goCounters(){
+
  stopListeners();
 
  selectedCounterId="";
  selectedCounterName="";
 
  setRoute("counters");
+
  loadCounters();
+
  showPage("counterPage");
 }
 
 function goCounterMenu(){
+
  stopListeners();
 
  setRoute("counter");
+
  $("counterMenuTitle").textContent=selectedCounterName;
 
  showPage("counterMenuPage");
 }
 
 function openOrders(){
+
  setRoute("orders");
 
  $("ordersTitle").textContent=selectedCounterName+" - ORDERS";
 
  showPage("ordersPage");
+
  loadOrders();
 }
 
 function openItems(){
+
  setRoute("items");
 
  $("itemsTitle").textContent=selectedCounterName+" - FOOD ITEMS";
 
  showPage("itemsPage");
+
  loadItems();
 }
 
 function openCounter(id){
+
  const c=counterList.find(x=>x.id===id);
+
  if(!c)return;
 
  selectedCounterId=id;
@@ -632,10 +763,12 @@ function openCounter(id){
  $("counterMenuTitle").textContent=selectedCounterName;
 
  setRoute("counter");
+
  showPage("counterMenuPage");
 }
 
 function resetState(){
+
  stopListeners();
 
  selectedTheatreId="";
@@ -656,15 +789,20 @@ function resetState(){
 auth.onAuthStateChanged(async user=>{
 
  resetState();
+
  currentUser=user;
 
  $("logoutBtn").classList.toggle("hidden",!user);
  $("roleBadge").classList.add("hidden");
 
  if(!user){
+
   userRole="";
+
   $("deliveryAdminCard").classList.add("hidden");
+
   showPage("loginPage");
+
   return;
  }
 
@@ -681,6 +819,7 @@ auth.onAuthStateChanged(async user=>{
    await loadTheatres();
 
    showPage("adminPage");
+
    return;
   }
 
@@ -696,8 +835,11 @@ auth.onAuthStateChanged(async user=>{
    .get();
 
   if(snap.empty){
+
    msg("ಈ Loginಗೆ Theatre link ಆಗಿಲ್ಲ. Adminರನ್ನು ಸಂಪರ್ಕಿಸಿ.","err");
+
    await auth.signOut();
+
    return;
   }
 
@@ -709,8 +851,11 @@ auth.onAuthStateChanged(async user=>{
   };
 
   if(theatre.active===false){
+
    msg("Theatre account inactive ಆಗಿದೆ.","err");
+
    await auth.signOut();
+
    return;
   }
 
@@ -720,7 +865,6 @@ auth.onAuthStateChanged(async user=>{
   $("welcomeTitle").textContent=selectedTheatreName;
   $("welcomeSub").textContent="ನಿಮ್ಮ Counter ಆಯ್ಕೆ ಮಾಡಿ";
 
-  // Theatre Ownerಗೆ Delivery Partner Management
   $("deliveryAdminCard").classList.remove("hidden");
 
   loadCounters();
@@ -729,7 +873,9 @@ auth.onAuthStateChanged(async user=>{
   showPage("counterPage");
 
  }catch(e){
+
   msg("Login error: "+e.message,"err");
+
  }
 });
 
@@ -767,7 +913,9 @@ async function adminSelectTheatre(){
  $("deliveryAdminCard").classList.toggle("hidden",!id);
 
  if(!id){
+
   showPage("adminPage");
+
   return;
  }
 
@@ -806,7 +954,9 @@ function loadCounters(){
    }
 
   },e=>{
+
    msg("Counter load error: "+e.message,"err");
+
   });
 }
 
@@ -815,19 +965,29 @@ function renderCounters(){
  const box=$("counterGrid");
 
  if(!counterList.length){
+
   box.innerHTML="";
+
   $("noCounters").classList.remove("hidden");
+
   return;
  }
 
  $("noCounters").classList.add("hidden");
 
  box.innerHTML=counterList.map(c=>`
-  <div class="counterCard" onclick="openCounter('${safe(c.id)}')">
+
+  <div class="counterCard"
+   onclick="openCounter('${safe(c.id)}')">
+
    <div class="counterIcon">🍽️</div>
+
    <strong>${safe(c.name||"Counter")}</strong>
+
    <small>OPEN COUNTER →</small>
+
   </div>
+
  `).join("");
 }
 
@@ -838,7 +998,9 @@ async function addCounter(){
  const name=$("newCounterName").value.trim();
 
  if(!name){
+
   msg("Counter Name ನಮೂದಿಸಿ.","err");
+
   return;
  }
 
@@ -848,10 +1010,15 @@ async function addCounter(){
    .doc(selectedTheatreId)
    .collection("counters")
    .add({
+
     name,
+
     active:true,
+
     createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+
    });
 
   $("newCounterName").value="";
@@ -859,7 +1026,9 @@ async function addCounter(){
   msg("Counter created successfully.");
 
  }catch(e){
+
   msg("Counter add error: "+e.message,"err");
+
  }
 }
 
@@ -868,16 +1037,31 @@ function renderAdminCounters(){
  if(userRole!=="admin")return;
 
  $("adminCounterList").innerHTML=counterList.map(c=>`
+
   <div class="card" style="padding:12px;margin-top:10px">
+
    <div class="topline">
+
     <strong>${safe(c.name||"Counter")}</strong>
 
     <div class="actions">
-     <button class="secondary" onclick="renameCounter('${safe(c.id)}')">RENAME</button>
-     <button class="danger" onclick="deleteCounter('${safe(c.id)}')">DELETE</button>
+
+     <button class="secondary"
+      onclick="renameCounter('${safe(c.id)}')">
+      RENAME
+     </button>
+
+     <button class="danger"
+      onclick="deleteCounter('${safe(c.id)}')">
+      DELETE
+     </button>
+
     </div>
+
    </div>
+
   </div>
+
  `).join("");
 }
 
@@ -886,6 +1070,7 @@ async function renameCounter(id){
  if(userRole!=="admin")return;
 
  const c=counterList.find(x=>x.id===id);
+
  if(!c)return;
 
  const name=prompt("New Counter Name:",c.name||"");
@@ -899,14 +1084,19 @@ async function renameCounter(id){
    .collection("counters")
    .doc(id)
    .update({
+
     name:name.trim(),
+
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+
    });
 
   msg("Counter renamed.");
 
  }catch(e){
+
   msg(e.message,"err");
+
  }
 }
 
@@ -929,30 +1119,34 @@ async function deleteCounter(id){
   msg("Counter deleted.");
 
  }catch(e){
+
   msg(e.message,"err");
+
  }
 }
 
 
-/* DELIVERY PARTNER MANAGEMENT
-   ADMIN + THEATRE OWNER
-*/
+/* DELIVERY PARTNER MANAGEMENT */
 
 function canManageDelivery(){
+
  return (
   (userRole==="admin"||userRole==="theatre")
-  && !!selectedTheatreId
+  &&!!selectedTheatreId
  );
 }
 
 function makeDeliveryId(){
+
  return "GS"+Math.floor(1000+Math.random()*9000);
 }
 
 async function createDeliveryStaff(){
 
  if(!canManageDelivery()){
+
   msg("ನಿಮ್ಮ Theatre login ಅಗತ್ಯ.","err");
+
   return;
  }
 
@@ -960,7 +1154,9 @@ async function createDeliveryStaff(){
  const phone=$("staffPhone").value.trim();
 
  if(!name){
+
   msg("Delivery Partner Name ನಮೂದಿಸಿ.","err");
+
   return;
  }
 
@@ -980,23 +1176,35 @@ async function createDeliveryStaff(){
    if(!snap.exists){
 
     await ref.set({
+
      deliveryId:id,
+
      name:name,
+
      phone:phone,
+
      theatreId:selectedTheatreId,
+
      theatreName:selectedTheatreName,
+
      active:true,
+
      uid:null,
+
      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+
     });
 
     created=true;
+
     break;
    }
   }
 
   if(!created){
+
    throw new Error("Unique ID create ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
+
   }
 
   $("staffName").value="";
@@ -1005,7 +1213,9 @@ async function createDeliveryStaff(){
   msg("Delivery Partner ID Created: "+id);
 
  }catch(e){
+
   msg("Delivery Partner create error: "+e.message,"err");
+
  }
 }
 
@@ -1027,6 +1237,7 @@ function loadDeliveryStaff(){
    }));
 
    $("staffList").innerHTML=staff.length
+
     ?staff.map(s=>`
 
      <div class="staffRow">
@@ -1042,9 +1253,14 @@ function loadDeliveryStaff(){
       </div>
 
       <div class="smallText">
+
        DELIVERY ID: <b>${safe(s.id)}</b><br>
+
        Phone: ${safe(s.phone||"Not added")}<br>
-       Account: ${s.uid?"CLAIMED / LOGIN DONE":"NOT CLAIMED - LOGIN REQUIRED"}
+
+       Account:
+       ${s.uid?"CLAIMED / LOGIN DONE":"NOT CLAIMED - LOGIN REQUIRED"}
+
       </div>
 
       <div class="actions" style="margin-top:9px">
@@ -1056,7 +1272,9 @@ function loadDeliveryStaff(){
 
        <button class="${s.active===false?"ready":"danger"}"
         onclick="toggleDeliveryStaff('${safe(s.id)}',${s.active===false})">
+
         ${s.active===false?"ACTIVATE":"DEACTIVATE"}
+
        </button>
 
       </div>
@@ -1064,10 +1282,13 @@ function loadDeliveryStaff(){
      </div>
 
     `).join("")
+
     :"<div class='emptyOrders'>ಇನ್ನೂ Delivery Partners ಸೇರಿಸಿಲ್ಲ. + ADD DELIVERY PARTNER ಒತ್ತಿ.</div>";
 
   },e=>{
+
    msg("Delivery Partner list error: "+e.message,"err");
+
   });
 }
 
@@ -1076,7 +1297,9 @@ function copyDeliveryId(id){
  if(navigator.clipboard&&navigator.clipboard.writeText){
 
   navigator.clipboard.writeText(id)
+
    .then(()=>msg("Delivery ID copied: "+id))
+
    .catch(()=>msg("Delivery ID: "+id));
 
  }else{
@@ -1101,8 +1324,11 @@ async function toggleDeliveryStaff(id,activate){
   await db.collection("delivery_staff")
    .doc(id)
    .update({
+
     active:activate,
+
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+
    });
 
   msg(
@@ -1112,7 +1338,9 @@ async function toggleDeliveryStaff(id,activate){
   );
 
  }catch(e){
+
   msg("Delivery Partner update error: "+e.message,"err");
+
  }
 }
 
@@ -1155,7 +1383,9 @@ function loadItems(){
    renderItems();
 
   },e=>{
+
    msg("Food items load error: "+e.message,"err");
+
   });
 }
 
@@ -1192,8 +1422,17 @@ function renderItems(){
    </div>
 
    <div class="actions">
-    <button class="secondary" onclick="editItem('${safe(p.id)}')">EDIT</button>
-    <button class="danger" onclick="deleteItem('${safe(p.id)}')">DELETE</button>
+
+    <button class="secondary"
+     onclick="editItem('${safe(p.id)}')">
+     EDIT
+    </button>
+
+    <button class="danger"
+     onclick="deleteItem('${safe(p.id)}')">
+     DELETE
+    </button>
+
    </div>
 
   </div>
@@ -1204,26 +1443,36 @@ function renderItems(){
 function previewImage(){
 
  const file=$("itemImage").files[0];
+
  const preview=$("imagePreview");
 
  if(!file){
+
   preview.classList.add("hidden");
+
   return;
  }
 
  if(!file.type.startsWith("image/")){
+
   msg("Image file ಮಾತ್ರ ಆಯ್ಕೆ ಮಾಡಿ.","err");
+
   $("itemImage").value="";
+
   return;
  }
 
  if(file.size>5*1024*1024){
+
   msg("Photo size 5 MB ಒಳಗೆ ಇರಬೇಕು.","err");
+
   $("itemImage").value="";
+
   return;
  }
 
  preview.src=URL.createObjectURL(file);
+
  preview.classList.remove("hidden");
 }
 
@@ -1239,7 +1488,9 @@ async function saveItem(){
  const file=$("itemImage").files[0];
 
  if(!name||!Number.isFinite(price)||price<=0){
+
   msg("Item Name ಮತ್ತು ಸರಿಯಾದ Price ನಮೂದಿಸಿ.","err");
+
   return;
  }
 
@@ -1255,7 +1506,9 @@ async function saveItem(){
   if(file){
 
    if(!file.type.startsWith("image/")||file.size>5*1024*1024){
+
     throw new Error("Image 5 MB ಒಳಗೆ ಇರಬೇಕು.");
+
    }
 
    const fileName=Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
@@ -1270,16 +1523,27 @@ async function saveItem(){
   }
 
   const data={
+
    name,
+
    description,
+
    price,
+
    active,
+
    imageUrl,
+
    counterId:selectedCounterId,
+
    counterName:selectedCounterName,
+
    theatreId:selectedTheatreId,
+
    theatreName:selectedTheatreName,
+
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+
   };
 
   const ref=db.collection("theatres")
@@ -1289,6 +1553,7 @@ async function saveItem(){
   if(id){
 
    await ref.doc(id).update(data);
+
    msg("Food item updated.");
 
   }else{
@@ -1298,6 +1563,7 @@ async function saveItem(){
    await ref.add(data);
 
    msg("New food item added.");
+
   }
 
   hideItemForm();
@@ -1309,6 +1575,7 @@ async function saveItem(){
  }finally{
 
   btn.disabled=false;
+
   btn.textContent="SAVE ITEM";
 
  }
@@ -1317,12 +1584,17 @@ async function saveItem(){
 function editItem(id){
 
  const p=itemList.find(x=>x.id===id);
+
  if(!p)return;
 
  $("editItemId").value=id;
+
  $("itemName").value=p.name||"";
+
  $("itemDescription").value=p.description||"";
+
  $("itemPrice").value=p.price||"";
+
  $("itemActive").value=String(p.active===true);
 
  currentImageUrl=p.imageUrl||"";
@@ -1330,6 +1602,7 @@ function editItem(id){
  if(currentImageUrl){
 
   $("imagePreview").src=currentImageUrl;
+
   $("imagePreview").classList.remove("hidden");
 
  }else{
@@ -1371,20 +1644,20 @@ async function deleteItem(id){
 function resetForm(){
 
  $("editItemId").value="";
+
  $("itemName").value="";
+
  $("itemDescription").value="";
+
  $("itemPrice").value="";
+
  $("itemActive").value="true";
+
  $("itemImage").value="";
 
  $("imagePreview").classList.add("hidden");
 
  $("formTitle").textContent="ADD FOOD ITEM";
-
- currentImageUrl="";
-}
-
-
 /* LIVE ORDERS */
 
 function loadOrders(){
@@ -1409,7 +1682,7 @@ function loadOrders(){
     }
 
     return Array.isArray(order.items)
-     && order.items.some(i=>i.counterId===selectedCounterId);
+     &&order.items.some(i=>i.counterId===selectedCounterId);
 
    });
 
@@ -1423,7 +1696,9 @@ function loadOrders(){
    runAutoAssignment();
 
   },e=>{
+
    msg("Orders load error: "+e.message,"err");
+
   });
 }
 
@@ -1455,6 +1730,7 @@ function renderOrders(){
  );
 
  const totals={};
+
  let totalQuantity=0;
 
  activeOrders.forEach(order=>
@@ -1469,17 +1745,22 @@ function renderOrders(){
    const key=name.toLowerCase();
 
    if(!totals[key]){
+
     totals[key]={
      name,
      qty:0,
      image:item.imageUrl||item.image||item.photoUrl||""
     };
+
    }
 
    totals[key].qty+=qty;
 
    if(!totals[key].image){
-    totals[key].image=item.imageUrl||item.image||item.photoUrl||"";
+
+    totals[key].image=
+     item.imageUrl||item.image||item.photoUrl||"";
+
    }
 
    totalQuantity+=qty;
@@ -1488,33 +1769,42 @@ function renderOrders(){
  );
 
  $("activeOrderCount").textContent=activeOrders.length;
+
  $("activeItemCount").textContent=totalQuantity;
 
  const summaryItems=Object.values(totals)
   .sort((a,b)=>b.qty-a.qty);
 
  $("foodSummaryGrid").innerHTML=summaryItems.length
+
   ?summaryItems.map(item=>{
 
    const image=item.image
+
     ?`<img src="${safe(item.image)}"
        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
        alt="${safe(item.name)}">
        <div class="foodEmoji" style="display:none">🍽️</div>`
+
     :`<div class="foodEmoji">🍽️</div>`;
 
    return `
     <div class="foodSummary">
+
      ${image}
+
      <div class="foodSummaryInfo">
       <strong>${safe(item.name)}</strong>
       <small>NEED TO PREPARE</small>
      </div>
+
      <div class="foodQty">${item.qty}</div>
+
     </div>
    `;
 
   }).join("")
+
   :`<div class="emptyOrders" style="grid-column:1/-1">
      ಈಗ ಯಾವುದೇ Pending Items ಇಲ್ಲ.
     </div>`;
@@ -1526,6 +1816,7 @@ function renderOrders(){
  );
 
  $("orderList").innerHTML=filtered.length
+
   ?filtered.map(order=>{
 
    const status=order.status||"New";
@@ -1535,16 +1826,26 @@ function renderOrders(){
     :"Recently";
 
    const itemHtml=getCounterItems(order).map(i=>`
+
     <div>
      • ${safe(i.name||i.itemName||"Food Item")}
      × ${Number(i.quantity||i.qty||1)}
      — ₹${Number(i.price||0)*Number(i.quantity||i.qty||1)}
     </div>
+
    `).join("");
 
    const next=status==="New"
-    ?`<button class="primary" onclick="updateOrderStatus('${safe(order.id)}','Preparing')">START PREPARING</button>`
-    :`<button class="ready" onclick="updateOrderStatus('${safe(order.id)}','Ready')">MARK READY</button>`;
+
+    ?`<button class="primary"
+       onclick="updateOrderStatus('${safe(order.id)}','Preparing')">
+       START PREPARING
+      </button>`
+
+    :`<button class="ready"
+       onclick="updateOrderStatus('${safe(order.id)}','Ready')">
+       MARK READY
+      </button>`;
 
    return `
     <div class="order">
@@ -1552,6 +1853,7 @@ function renderOrders(){
      <div class="orderTop">
 
       <div>
+
        <strong>Order: ${safe(order.orderId||order.id)}</strong>
 
        <div class="orderMeta">
@@ -1559,6 +1861,7 @@ function renderOrders(){
         Screen: ${safe(order.screenName||"Not specified")}<br>
         ${safe(created)}
        </div>
+
       </div>
 
       <span class="orderStatus ${status==="Preparing"?"preparing":""}">
@@ -1585,18 +1888,22 @@ function renderOrders(){
    `;
 
   }).join("")
+
   :`<div class="emptyOrders">ಈಗ ಯಾವುದೇ Pending Orders ಇಲ್ಲ.</div>`;
 
  $("readyOrderCount").textContent=readyOrders.length+" READY";
 
  $("readyOrderList").innerHTML=readyOrders.length
+
   ?readyOrders.map(order=>{
 
    const items=getCounterItems(order).map(i=>`
+
     <div>
      • ${safe(i.name||i.itemName||"Food Item")}
      × ${Number(i.quantity||i.qty||1)}
     </div>
+
    `).join("");
 
    const readyTime=order.readyAt?.toDate
@@ -1604,7 +1911,9 @@ function renderOrders(){
     :"Ready";
 
    const delivery=order.deliveryPersonUid
+
     ?`<span class="tag">ASSIGNED: ${safe(order.deliveryName||order.deliveryId||"Delivery")}</span>`
+
     :`<span class="tag off">WAITING FOR DELIVERY ASSIGNMENT</span>`;
 
    return `
@@ -1613,6 +1922,7 @@ function renderOrders(){
      <div class="orderTop">
 
       <div>
+
        <strong>ORDER ID: ${safe(order.orderId||order.id)}</strong>
 
        <div class="orderMeta" style="margin-top:7px">
@@ -1620,6 +1930,7 @@ function renderOrders(){
         Screen: ${safe(order.screenName||"Not specified")}<br>
         ${safe(readyTime)}
        </div>
+
       </div>
 
       <span class="orderStatus isready">READY ✓</span>
@@ -1636,6 +1947,7 @@ function renderOrders(){
    `;
 
   }).join("")
+
   :`<div class="emptyOrders">ಇನ್ನೂ Ready Orders ಇಲ್ಲ.</div>`;
 }
 
@@ -1649,12 +1961,18 @@ async function updateOrderStatus(orderId,newStatus){
  try{
 
   const data={
+
    status:newStatus,
+
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+
   };
 
   if(newStatus==="Ready"){
-   data.readyAt=firebase.firestore.FieldValue.serverTimestamp();
+
+   data.readyAt=
+    firebase.firestore.FieldValue.serverTimestamp();
+
   }
 
   await db.collection("food_orders")
@@ -1695,8 +2013,11 @@ function runAutoAssignment(){
  if(!selectedTheatreId||autoAssignRunning)return;
 
  if(assignTimer){
+
   clearTimeout(assignTimer);
+
   assignTimer=null;
+
  }
 
  const pending=allTheatreOrders.filter(o=>
@@ -1708,9 +2029,11 @@ function runAutoAssignment(){
  if(!pending.length)return;
 
  const small=pending.filter(o=>getOrderQuantity(o)<=2);
+
  const big=pending.filter(o=>getOrderQuantity(o)>2);
 
  const smallReady=small.length>=5;
+
  const bigReady=big.length>=3;
 
  const readyTimes=pending
@@ -1761,7 +2084,9 @@ async function assignReadyBatches(groups){
   })).filter(s=>s.active!==false&&s.uid);
 
   if(!staff.length){
+
    console.warn("No active, claimed delivery staff available.");
+
    return;
   }
 
@@ -1773,25 +2098,31 @@ async function assignReadyBatches(groups){
   const loads={};
 
   staff.forEach(s=>{
+
    loads[s.uid]=activeOrders.filter(o=>
     o.deliveryPersonUid===s.uid
    ).length;
+
   });
 
   const batches=[];
 
   if(groups.smallReady){
+
    batches.push({
     orders:groups.small.slice(0,5),
     type:"SMALL"
    });
+
   }
 
   if(groups.bigReady){
+
    batches.push({
     orders:groups.big.slice(0,3),
     type:"BIG"
    });
+
   }
 
   if(groups.expired){
@@ -1806,10 +2137,12 @@ async function assignReadyBatches(groups){
    ].filter(o=>!already.has(o.id));
 
    if(remaining.length){
+
     batches.push({
      orders:remaining,
      type:"TIME"
     });
+
    }
   }
 
@@ -1850,12 +2183,17 @@ async function assignReadyBatches(groups){
       tx.update(ref,{
 
        deliveryPersonUid:person.uid,
+
        deliveryId:person.id,
+
        deliveryName:person.name||"Delivery Partner",
+
        deliveryBatchId:batchId,
+
        deliveryStatus:"Assigned",
 
        assignedAt:firebase.firestore.FieldValue.serverTimestamp(),
+
        updatedAt:firebase.firestore.FieldValue.serverTimestamp()
 
       });
@@ -1896,6 +2234,461 @@ async function assignReadyBatches(groups){
   autoAssignRunning=false;
 
  }
+}
+
+
+/* ==========================================
+   CASH HANDOVER - COUNTER DASHBOARD
+========================================== */
+
+function openCashHandover(){
+
+ if(!selectedTheatreId||!selectedCounterId){
+
+  msg("ಮೊದಲು Counter ಆಯ್ಕೆ ಮಾಡಿ.","err");
+
+  return;
+ }
+
+ setRoute("cashHandover");
+
+ $("cashCounterTitle").textContent=
+  selectedTheatreName+" • "+selectedCounterName;
+
+ showPage("cashHandoverPage");
+
+ loadCashHandover();
+}
+
+
+/* LOAD PENDING CASH FROM DELIVERY PARTNERS */
+
+function loadCashHandover(){
+
+ if(!selectedTheatreId||!selectedCounterId)return;
+
+ if(cashListener){
+
+  cashListener();
+
+  cashListener=null;
+
+ }
+
+ $("cashHandoverList").innerHTML=
+  '<div class="emptyOrders">Loading Cash Details...</div>';
+
+ cashListener=db.collection("food_orders")
+  .where("theatreId","==",selectedTheatreId)
+  .onSnapshot(snap=>{
+
+   cashHandoverOrders=snap.docs.map(d=>({
+    id:d.id,
+    ...d.data()
+   })).filter(o=>{
+
+    const status=String(
+     o.cashHandoverStatus||""
+    ).toLowerCase();
+
+    const counterId=
+     o.cashHandoverCounterId||o.counterId;
+
+    const theatreId=
+     o.cashHandoverTheatreId||o.theatreId;
+
+    return status==="pending"
+     &&counterId===selectedCounterId
+     &&theatreId===selectedTheatreId;
+
+   });
+
+   cashHandoverOrders.sort((a,b)=>
+    timestampMs(b.cashCollectedAt||b.deliveredAt)
+    -timestampMs(a.cashCollectedAt||a.deliveredAt)
+   );
+
+   renderCashHandover();
+
+  },e=>{
+
+   msg("Cash Handover load error: "+e.message,"err");
+
+   $("cashHandoverList").innerHTML=
+    '<div class="emptyOrders">Cash Details load ಆಗಲಿಲ್ಲ. Firestore Rules ಪರಿಶೀಲಿಸಿ.</div>';
+
+  });
+}
+
+
+/* DISPLAY CASH GROUPED BY DELIVERY PERSON */
+
+function renderCashHandover(){
+
+ const orders=cashHandoverOrders;
+
+ const total=orders.reduce((sum,o)=>
+  sum+Math.max(0,Number(o.cashHandoverAmount??o.total??0)),0
+ );
+
+ $("cashPendingTotal").textContent=
+  "₹"+total.toLocaleString("en-IN");
+
+ $("cashPendingCount").textContent=orders.length;
+
+ if(!orders.length){
+
+  $("cashHandoverList").innerHTML=`
+
+   <div class="emptyOrders">
+
+    <div style="font-size:30px;margin-bottom:8px">✅</div>
+
+    <strong>No Pending Cash</strong>
+
+    <p>ಈ Counterಗೆ Delivery Partnerರಿಂದ ಬರಬೇಕಾದ Cash ಬಾಕಿ ಇಲ್ಲ.</p>
+
+   </div>
+
+  `;
+
+  return;
+ }
+
+ const groups={};
+
+ orders.forEach(o=>{
+
+  const personId=
+   o.cashCollectedBy||
+   o.deliveryPersonUid||
+   o.deliveryId||
+   "unknown";
+
+  const personName=
+   o.cashCollectedByName||
+   o.deliveryName||
+   o.deliveryId||
+   "Delivery Partner";
+
+  if(!groups[personId]){
+
+   groups[personId]={
+
+    id:personId,
+
+    name:personName,
+
+    deliveryId:o.deliveryId||"N/A",
+
+    orders:[],
+
+    total:0
+
+   };
+
+  }
+
+  const amount=Math.max(
+   0,
+   Number(o.cashHandoverAmount??o.total??0)
+  );
+
+  groups[personId].orders.push(o);
+
+  groups[personId].total+=amount;
+
+ });
+
+ $("cashHandoverList").innerHTML=
+  Object.values(groups).map(g=>{
+
+   const orderRows=g.orders.map(o=>{
+
+    const amount=Math.max(
+     0,
+     Number(o.cashHandoverAmount??o.total??0)
+    );
+
+    const collected=o.cashCollectedAt?.toDate
+     ?o.cashCollectedAt.toDate().toLocaleString("en-IN")
+     :"Time unavailable";
+
+    return `
+
+     <div class="cashOrderRow">
+
+      <div>
+
+       <strong>${safe(o.orderId||o.id)}</strong>
+
+       <div class="smallText">
+        Collected: ${safe(collected)}
+       </div>
+
+      </div>
+
+      <strong>
+       ₹${amount.toLocaleString("en-IN")}
+      </strong>
+
+     </div>
+
+    `;
+
+   }).join("");
+
+   const ids=encodeURIComponent(
+    JSON.stringify(g.orders.map(o=>o.id))
+   );
+
+   return `
+
+    <div class="cashGroup">
+
+     <div class="topline">
+
+      <div>
+
+       <div class="cashPerson">
+        🚚 ${safe(g.name)}
+       </div>
+
+       <div class="smallText">
+        DELIVERY ID: ${safe(g.deliveryId)}
+       </div>
+
+      </div>
+
+      <span class="cashBadge">CASH PENDING</span>
+
+     </div>
+
+     <div class="smallText" style="margin-top:12px">
+
+      COUNTER: ${safe(selectedCounterName)}<br>
+
+      ORDERS: ${g.orders.length}
+
+     </div>
+
+     <hr style="border-color:#343640;margin:12px 0">
+
+     ${orderRows}
+
+     <div class="cashTotal">
+
+      <span>TOTAL CASH</span>
+
+      <span>
+       ₹${g.total.toLocaleString("en-IN")}
+      </span>
+
+     </div>
+
+     <button
+      class="cashConfirm"
+      onclick="confirmCashHandover('${ids}')">
+
+      ✓ CONFIRM CASH RECEIVED
+
+     </button>
+
+    </div>
+
+   `;
+
+  }).join("");
+}
+
+
+/* CONFIRM CASH RECEIVED */
+
+async function confirmCashHandover(encodedIds){
+
+ if(!currentUser||!selectedTheatreId||!selectedCounterId){
+
+  msg("Login ಮತ್ತು Counter ಪರಿಶೀಲಿಸಿ.","err");
+
+  return;
+ }
+
+ let ids=[];
+
+ try{
+
+  ids=JSON.parse(decodeURIComponent(encodedIds));
+
+ }catch(e){
+
+  msg("Order details ತಪ್ಪಾಗಿದೆ.","err");
+
+  return;
+ }
+
+ if(!Array.isArray(ids)||!ids.length)return;
+
+ if(new Set(ids).size!==ids.length){
+
+  msg("Duplicate Orders ಕಂಡುಬಂದಿವೆ.","err");
+
+  return;
+ }
+
+ const selectedOrders=ids.map(id=>
+  cashHandoverOrders.find(o=>o.id===id)
+ ).filter(Boolean);
+
+ if(selectedOrders.length!==ids.length){
+
+  msg("ಕೆಲವು Orders ಈಗಾಗಲೇ Update ಆಗಿವೆ. ಮತ್ತೆ Refresh ಮಾಡಿ.","err");
+
+  return;
+ }
+
+ const total=selectedOrders.reduce((sum,o)=>
+  sum+Math.max(0,Number(o.cashHandoverAmount??o.total??0)),0
+ );
+
+ const personName=
+  selectedOrders[0].cashCollectedByName||
+  selectedOrders[0].deliveryName||
+  "Delivery Partner";
+
+ const question=
+
+  "Cash ನಿಜವಾಗಿಯೂ Counterಗೆ ಬಂದಿದೆಯೇ?\n\n"+
+
+  "Delivery Person: "+personName+"\n"+
+
+  "Counter: "+selectedCounterName+"\n"+
+
+  "Orders: "+selectedOrders.length+"\n"+
+
+  "Total Cash: ₹"+total+"\n\n"+
+
+  "ಹಣ ಕೈಯಲ್ಲಿ ಸ್ವೀಕರಿಸಿದ ನಂತರ ಮಾತ್ರ OK ಒತ್ತಿ.";
+
+ if(!confirm(question))return;
+
+ try{
+
+  const refs=ids.map(id=>
+   db.collection("food_orders").doc(id)
+  );
+
+  await db.runTransaction(async tx=>{
+
+   const snaps=[];
+
+   // READ ALL ORDERS FIRST
+   for(const ref of refs){
+
+    snaps.push(await tx.get(ref));
+
+   }
+
+   // VALIDATE ALL ORDERS BEFORE UPDATING
+   const validOrders=[];
+
+   snaps.forEach((snap,index)=>{
+
+    if(!snap.exists){
+
+     throw new Error("ಒಂದು Order ಸಿಗಲಿಲ್ಲ. ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ.");
+
+    }
+
+    const o=snap.data();
+
+    const status=String(
+     o.cashHandoverStatus||""
+    ).toLowerCase();
+
+    const counterId=
+     o.cashHandoverCounterId||o.counterId;
+
+    const theatreId=
+     o.cashHandoverTheatreId||o.theatreId;
+
+    if(status!=="pending"){
+
+     throw new Error(
+      "ಒಂದು ಅಥವಾ ಹೆಚ್ಚು Orders ಈಗಾಗಲೇ Confirm ಆಗಿವೆ."
+     );
+
+    }
+
+    if(counterId!==selectedCounterId){
+
+     throw new Error("Order ಬೇರೆ Counterಗೆ ಸೇರಿದೆ.");
+
+    }
+
+    if(theatreId!==selectedTheatreId){
+
+     throw new Error("Order ಬೇರೆ Theatreಗೆ ಸೇರಿದೆ.");
+
+    }
+
+    if(!o.cashCollectedBy&&!o.deliveryPersonUid&&!o.deliveryId){
+
+     throw new Error("Delivery Person ವಿವರ ಸಿಗಲಿಲ್ಲ.");
+
+    }
+
+    validOrders.push({
+     ref:refs[index],
+     data:o
+    });
+
+   });
+
+   const now=
+    firebase.firestore.FieldValue.serverTimestamp();
+
+   // UPDATE ALL ORDERS AFTER VALIDATION
+   validOrders.forEach(item=>{
+
+    tx.update(item.ref,{
+
+     cashHandoverStatus:"received",
+
+     cashHandedOverAt:now,
+
+     cashReceivedByUid:currentUser.uid,
+
+     cashReceivedByName:
+      currentUser.displayName||
+      currentUser.email||
+      "Counter Staff",
+
+     cashReceivedCounterId:selectedCounterId,
+
+     cashReceivedCounterName:selectedCounterName,
+
+     cashReceivedTheatreId:selectedTheatreId,
+
+     cashHandoverUpdatedAt:now
+
+    });
+
+   });
+
+  });
+
+  msg(
+   "Cash Received Successfully! ₹"+
+   total.toLocaleString("en-IN")
+  );
+
+  // Live listener will remove the received orders automatically.
+
+ }catch(e){
+
+  msg("Cash confirmation error: "+e.message,"err");
+
+ }
 
 }
 
@@ -1903,3 +2696,6 @@ async function assignReadyBatches(groups){
 
 </body>
 </html>
+ currentImageUrl="";
+}
+ 
