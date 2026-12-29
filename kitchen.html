@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a0d">
 <title>GOLDEN SCREEN - Kitchen</title>
-
 <style>
 :root{
  --bg:#090a0d;--panel:#15171d;--panel2:#20232b;
@@ -16,35 +14,18 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{
- background:#101116;border-bottom:1px solid var(--border);
- padding:17px;display:flex;justify-content:space-between;
- align-items:center;gap:12px;flex-wrap:wrap
-}
+header{background:#101116;border-bottom:1px solid var(--border);padding:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font-size:20px;font-weight:900;color:var(--gold2)}
-.logo small{
- display:block;color:var(--muted);font-size:10px;
- letter-spacing:3px;margin-top:5px
-}
+.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:5px}
 .container{max-width:1050px;margin:auto;padding:16px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:16px;padding:18px;margin-bottom:15px
-}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:15px}
 h2{font-size:19px;color:var(--gold2);margin:0 0 14px}
 h3{font-size:15px;margin:0 0 10px}
 p{font-size:13px;color:var(--muted);line-height:1.6}
 label{font-size:12px;color:var(--muted)}
-input,select,textarea{
- width:100%;padding:13px;margin:7px 0 14px;
- background:#0d0f14;border:1px solid var(--border);
- color:white;border-radius:10px;font-size:14px
-}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;background:#0d0f14;border:1px solid var(--border);color:white;border-radius:10px;font-size:14px}
 textarea{min-height:75px}
-button{
- border:0;border-radius:10px;padding:12px 16px;
- font-size:12px;font-weight:800;cursor:pointer
-}
+button{border:0;border-radius:10px;padding:12px 16px;font-size:12px;font-weight:800;cursor:pointer}
 button:disabled{opacity:.5}
 .primary{background:var(--gold);color:#17130a}
 .secondary{background:#292d37;color:white;border:1px solid #414653}
@@ -53,154 +34,65 @@ button:disabled{opacity:.5}
 .hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-#message{
- display:none;padding:12px;border-radius:10px;
- margin-bottom:13px;font-size:13px
-}
+#message{display:none;padding:12px;border-radius:10px;margin-bottom:13px;font-size:13px}
 #message.ok{display:block;background:#153b2d;color:#9af0c9}
 #message.err{display:block;background:#512326;color:#ffb9b9}
-.counterCard,.optionCard{
- background:linear-gradient(145deg,#20232b,#111319);
- border:1px solid var(--border);border-radius:15px;
- padding:20px;cursor:pointer
-}
+.counterCard,.optionCard{background:linear-gradient(145deg,#20232b,#111319);border:1px solid var(--border);border-radius:15px;padding:20px;cursor:pointer}
 .counterCard:hover,.optionCard:hover{border-color:var(--gold)}
 .counterIcon,.optionCard .symbol{font-size:28px;margin-bottom:12px}
-.counterCard strong,.optionCard strong{
- display:block;color:var(--gold2);font-size:16px
-}
+.counterCard strong,.optionCard strong{display:block;color:var(--gold2);font-size:16px}
 .counterCard small{display:block;color:var(--muted);margin-top:7px}
 .optionCard{min-height:145px}
 .optionCard p{margin-bottom:0}
-.topline{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;flex-wrap:wrap
-}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .back{margin-bottom:15px}
-.tag{
- display:inline-block;padding:6px 10px;border-radius:20px;
- background:#153b2d;color:#9af0c9;font-size:10px
-}
+.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#153b2d;color:#9af0c9;font-size:10px}
 .tag.off{background:#412527;color:#ffaaaa}
-.item{
- display:flex;gap:13px;align-items:center;
- padding:14px 0;border-bottom:1px solid var(--border)
-}
-.item img{
- width:82px;height:76px;object-fit:cover;
- border-radius:10px;background:#292d37
-}
+.item{display:flex;gap:13px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.item img{width:82px;height:76px;object-fit:cover;border-radius:10px;background:#292d37}
 .itemInfo{flex:1;min-width:0}
 .itemInfo strong{color:var(--gold2);font-size:14px}
-.itemInfo small{
- display:block;color:var(--muted);margin-top:5px;font-size:11px
-}
+.itemInfo small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
 .price{font-weight:900;color:var(--gold2);margin-top:7px}
-.preview{
- width:100%;max-height:180px;object-fit:contain;
- background:#0d0f14;border-radius:10px;margin:8px 0
-}
-.order{
- background:#20232b;border:1px solid var(--border);
- border-radius:13px;padding:15px;margin:12px 0
-}
+.preview{width:100%;max-height:180px;object-fit:contain;background:#0d0f14;border-radius:10px;margin:8px 0}
+.order{background:#20232b;border:1px solid var(--border);border-radius:13px;padding:15px;margin:12px 0}
 .orderTop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .order strong{color:var(--gold2)}
 .orderItems{font-size:13px;line-height:1.9;color:#ddd;margin:12px 0}
 .orderMeta{font-size:11px;color:var(--muted);line-height:1.9}
-.orderStatus{
- display:inline-block;padding:6px 10px;border-radius:20px;
- background:#493b1b;color:var(--gold2);font-size:10px
-}
+.orderStatus{display:inline-block;padding:6px 10px;border-radius:20px;background:#493b1b;color:var(--gold2);font-size:10px}
 .orderStatus.preparing{background:#263b52;color:#a9d5ff}
 .orderStatus.isready{background:#153b2d;color:#9af0c9}
-.summaryStats{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px;margin-bottom:18px
-}
-.statBox{
- background:#20232b;border:1px solid #49424a;
- border-radius:13px;padding:16px;text-align:center
-}
-.statBox strong{
- display:block;font-size:27px;color:var(--gold2);margin-bottom:5px
-}
+.summaryStats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+.statBox{background:#20232b;border:1px solid #49424a;border-radius:13px;padding:16px;text-align:center}
+.statBox strong{display:block;font-size:27px;color:var(--gold2);margin-bottom:5px}
 .statBox small{color:var(--muted);font-size:11px}
-.foodSummaryGrid{
- display:grid;grid-template-columns:repeat(2,1fr);gap:11px
-}
-.foodSummary{
- display:flex;align-items:center;gap:12px;
- background:#20232b;border:1px solid var(--border);
- border-radius:12px;padding:12px;min-width:0
-}
-.foodSummary img,.foodEmoji{
- width:58px;height:58px;object-fit:cover;
- border-radius:9px;background:#101116
-}
-.foodEmoji{
- display:flex;align-items:center;justify-content:center;font-size:29px
-}
+.foodSummaryGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.foodSummary{display:flex;align-items:center;gap:12px;background:#20232b;border:1px solid var(--border);border-radius:12px;padding:12px;min-width:0}
+.foodSummary img,.foodEmoji{width:58px;height:58px;object-fit:cover;border-radius:9px;background:#101116}
+.foodEmoji{display:flex;align-items:center;justify-content:center;font-size:29px}
 .foodSummaryInfo{flex:1;min-width:0}
-.foodSummaryInfo strong{
- display:block;color:#fff;font-size:13px;overflow-wrap:anywhere
-}
-.foodSummaryInfo small{
- display:block;color:var(--muted);font-size:10px;margin-top:5px
-}
+.foodSummaryInfo strong{display:block;color:#fff;font-size:13px;overflow-wrap:anywhere}
+.foodSummaryInfo small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
 .foodQty{font-size:23px;font-weight:900;color:var(--gold2)}
-.sectionTitle{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px
-}
+.sectionTitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px}
 .sectionTitle h2{margin:0}
-.readyPanel{
- background:#101c17;border:1px solid #286247;
- border-radius:15px;padding:15px;margin-top:20px
-}
-.readyOrder{
- background:#202b25;border:1px solid #286247;
- border-radius:12px;padding:14px;margin:10px 0
-}
+.readyPanel{background:#101c17;border:1px solid #286247;border-radius:15px;padding:15px;margin-top:20px}
+.readyOrder{background:#202b25;border:1px solid #286247;border-radius:12px;padding:14px;margin:10px 0}
 .readyOrder strong{color:#9af0c9}
-.emptyOrders{
- text-align:center;padding:22px;color:var(--muted);
- background:#171920;border-radius:12px;font-size:13px
-}
-.staffRow{
- background:#20232b;border:1px solid var(--border);
- padding:13px;border-radius:12px;margin:9px 0
-}
+.emptyOrders{text-align:center;padding:22px;color:var(--muted);background:#171920;border-radius:12px;font-size:13px}
+.staffRow{background:#20232b;border:1px solid var(--border);padding:13px;border-radius:12px;margin:9px 0}
 .staffRow strong{color:var(--gold2)}
 .smallText{font-size:11px;color:var(--muted);line-height:1.8}
-
-/* CASH HANDOVER */
-.cashGroup{
- background:#20232b;border:1px solid #66552c;
- border-radius:14px;padding:15px;margin:13px 0
-}
+.cashGroup{background:#20232b;border:1px solid #66552c;border-radius:14px;padding:15px;margin:13px 0}
 .cashGroup h3{color:var(--gold2);margin-bottom:8px}
-.cashOrderRow{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;padding:11px 0;border-bottom:1px solid var(--border);
- font-size:12px
-}
-.cashTotal{
- display:flex;justify-content:space-between;align-items:center;
- padding:14px 0;color:var(--gold2);font-size:17px;font-weight:900
-}
+.cashOrderRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);font-size:12px}
+.cashTotal{display:flex;justify-content:space-between;align-items:center;padding:14px 0;color:var(--gold2);font-size:17px;font-weight:900}
 .cashPerson{color:#fff;font-size:14px;font-weight:800}
-.cashConfirm{
- width:100%;margin-top:10px;background:var(--green);color:#07170f
-}
+.cashConfirm{width:100%;margin-top:10px;background:var(--green);color:#07170f}
 .cashConfirm:disabled{opacity:.5;cursor:not-allowed}
-.cashBadge{
- display:inline-block;padding:6px 10px;border-radius:20px;
- background:#493b1b;color:var(--gold2);font-size:10px
-}
-footer{
- text-align:center;color:var(--muted);font-size:11px;padding:20px
-}
+.cashBadge{display:inline-block;padding:6px 10px;border-radius:20px;background:#493b1b;color:var(--gold2);font-size:10px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(max-width:600px){
  .grid,.foodSummaryGrid{grid-template-columns:1fr}
  .container{padding:11px}
@@ -210,14 +102,9 @@ footer{
 }
 </style>
 </head>
-
 <body>
-
 <header>
- <div class="logo">
-  GS GOLDEN SCREEN
-  <small>KITCHEN MANAGEMENT</small>
- </div>
+ <div class="logo">GS GOLDEN SCREEN<small>KITCHEN MANAGEMENT</small></div>
  <div class="actions">
   <span id="roleBadge" class="tag hidden"></span>
   <button id="logoutBtn" class="secondary hidden" onclick="logout()">LOGOUT</button>
@@ -227,7 +114,6 @@ footer{
 <div class="container">
 <div id="message"></div>
 
-<!-- LOGIN -->
 <section id="loginPage" class="card">
  <h2>Kitchen Login</h2>
  <p>Theatre Email ಮತ್ತು Password ಬಳಸಿ Login ಮಾಡಿ.</p>
@@ -238,7 +124,6 @@ footer{
  <button class="primary" style="width:100%" onclick="login()">LOGIN</button>
 </section>
 
-<!-- ADMIN THEATRE SELECT -->
 <section id="adminPage" class="card hidden">
  <h2>Select Theatre</h2>
  <label>Theatre</label>
@@ -250,170 +135,101 @@ footer{
   <h3>Admin Counter Management</h3>
   <label>New Counter Name</label>
   <input id="newCounterName" placeholder="Example: Counter 1">
+  <label>Counterನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವವರ ಹೆಸರು</label>
+  <input id="newCounterStaffName" placeholder="Example: Ravi">
   <button class="primary" onclick="addCounter()">+ ADD COUNTER</button>
   <div id="adminCounterList"></div>
  </div>
 </section>
 
-<!-- COUNTER HOME -->
 <section id="counterPage" class="hidden">
  <div class="card">
   <div class="topline">
-   <div>
-    <h2 id="welcomeTitle">THEATRE KITCHEN</h2>
-    <p id="welcomeSub">Choose your counter</p>
-   </div>
+   <div><h2 id="welcomeTitle">THEATRE KITCHEN</h2><p id="welcomeSub">Choose your counter</p></div>
    <span class="tag">ACTIVE COUNTERS</span>
   </div>
   <div id="counterGrid" class="grid"></div>
-  <p id="noCounters" class="hidden">
-   Admin ಇನ್ನೂ ಯಾವುದೇ Active Counter create ಮಾಡಿಲ್ಲ.
-  </p>
+  <p id="noCounters" class="hidden">Admin ಇನ್ನೂ ಯಾವುದೇ Active Counter create ಮಾಡಿಲ್ಲ.</p>
  </div>
-
- <!-- DELIVERY PARTNER MANAGEMENT -->
  <section id="deliveryAdminCard" class="card hidden">
-  <div class="topline">
-   <h2>🚚 DELIVERY PARTNER MANAGEMENT</h2>
-   <span class="tag">YOUR THEATRE</span>
-  </div>
+  <div class="topline"><h2>🚚 DELIVERY PARTNER MANAGEMENT</h2><span class="tag">YOUR THEATRE</span></div>
   <p>ನಿಮ್ಮ Theatreಗೆ Delivery Partners ಸೇರಿಸಿ. ಅವರ ID create ಮಾಡಿ, Activate ಅಥವಾ Deactivate ಮಾಡಬಹುದು.</p>
-  <label>Delivery Partner Name</label>
-  <input id="staffName" placeholder="Delivery Partner Name">
-  <label>Phone Number (Optional)</label>
-  <input id="staffPhone" type="tel" placeholder="Phone number">
+  <label>Delivery Partner Name</label><input id="staffName" placeholder="Delivery Partner Name">
+  <label>Phone Number (Optional)</label><input id="staffPhone" type="tel" placeholder="Phone number">
   <button class="primary" onclick="createDeliveryStaff()">+ ADD DELIVERY PARTNER</button>
   <hr style="border-color:#343640;margin:20px 0">
-  <div class="sectionTitle">
-   <h2>YOUR DELIVERY PARTNERS</h2>
-   <span class="tag">PARTNER LIST</span>
-  </div>
+  <div class="sectionTitle"><h2>YOUR DELIVERY PARTNERS</h2><span class="tag">PARTNER LIST</span></div>
   <div id="staffList"><p>Loading Delivery Partners...</p></div>
  </section>
 </section>
 
-<!-- COUNTER MENU -->
 <section id="counterMenuPage" class="hidden">
  <button class="secondary back" onclick="goCounters()">← BACK TO COUNTERS</button>
  <div class="card">
   <h2 id="counterMenuTitle">COUNTER</h2>
+  <p id="counterStaffLabel">Counter Staff: Not assigned</p>
   <p>ನಿಮಗೆ ಬೇಕಾದ ವಿಭಾಗ ಆಯ್ಕೆ ಮಾಡಿ.</p>
   <div class="grid">
-   <div class="optionCard" onclick="openOrders()">
-    <div class="symbol">📋</div>
-    <strong>ORDERS</strong>
-    <p>ಈ Counterಗೆ ಬಂದ Orders ನೋಡಿ ಮತ್ತು Ready ಮಾಡಿ.</p>
-   </div>
-   <div class="optionCard" onclick="openItems()">
-    <div class="symbol">🍔</div>
-    <strong>ITEM ADD / REMOVE</strong>
-    <p>Food Items ಸೇರಿಸಿ, Edit ಮಾಡಿ ಅಥವಾ Delete ಮಾಡಿ.</p>
-   </div>
-   <div class="optionCard" onclick="openCashHandover()">
-    <div class="symbol">💰</div>
-    <strong>CASH HANDOVER</strong>
-    <p>Delivery Partnerರಿಂದ Counterಗೆ ಬಂದಿರುವ Cash ನೋಡಿ ಮತ್ತು Receive Confirm ಮಾಡಿ.</p>
-   </div>
+   <div class="optionCard" onclick="openOrders()"><div class="symbol">📋</div><strong>ORDERS</strong><p>ಈ Counterಗೆ ಬಂದ Orders ನೋಡಿ ಮತ್ತು Ready ಮಾಡಿ.</p></div>
+   <div class="optionCard" onclick="openItems()"><div class="symbol">🍔</div><strong>ITEM ADD / REMOVE</strong><p>Food Items ಸೇರಿಸಿ, Edit ಮಾಡಿ ಅಥವಾ Delete ಮಾಡಿ.</p></div>
+   <div class="optionCard" onclick="openCashHandover()"><div class="symbol">💰</div><strong>CASH HANDOVER</strong><p>Delivery Partnerರಿಂದ Counterಗೆ ಬಂದಿರುವ Cash ನೋಡಿ ಮತ್ತು Receive Confirm ಮಾಡಿ.</p></div>
   </div>
  </div>
 </section>
 
-<!-- ORDERS -->
 <section id="ordersPage" class="hidden">
  <button class="secondary back" onclick="goCounterMenu()">← BACK</button>
  <div class="card">
-  <div class="topline">
-   <h2 id="ordersTitle">LIVE ORDERS</h2>
-   <span class="tag">LIVE</span>
-  </div>
-  <div class="sectionTitle">
-   <h2>📦 PENDING PREPARATION</h2>
-   <span class="tag">NEW + PREPARING</span>
-  </div>
+  <div class="topline"><h2 id="ordersTitle">LIVE ORDERS</h2><span class="tag">LIVE</span></div>
+  <div class="sectionTitle"><h2>📦 PENDING PREPARATION</h2><span class="tag">NEW + PREPARING</span></div>
   <div class="summaryStats">
    <div class="statBox"><strong id="activeOrderCount">0</strong><small>ACTIVE ORDERS</small></div>
    <div class="statBox"><strong id="activeItemCount">0</strong><small>TOTAL ITEMS TO PREPARE</small></div>
   </div>
   <div id="foodSummaryGrid" class="foodSummaryGrid"><p>Loading summary...</p></div>
   <hr style="border-color:#343640;margin:22px 0">
-  <div class="sectionTitle">
-   <h2>📋 LIVE ORDERS</h2><span class="tag">PENDING</span>
-  </div>
+  <div class="sectionTitle"><h2>📋 LIVE ORDERS</h2><span class="tag">PENDING</span></div>
   <label>Filter Active Orders</label>
   <select id="statusFilter" onchange="renderOrders()">
-   <option value="">All Active Orders</option>
-   <option value="New">New</option>
-   <option value="Preparing">Preparing</option>
+   <option value="">All Active Orders</option><option value="New">New</option><option value="Preparing">Preparing</option>
   </select>
   <div id="orderList"><p>Orders loading...</p></div>
   <div class="readyPanel">
-   <div class="sectionTitle">
-    <h2>✅ READY FOR DELIVERY</h2>
-    <span class="tag" id="readyOrderCount">0 READY</span>
-   </div>
+   <div class="sectionTitle"><h2>✅ READY FOR DELIVERY</h2><span class="tag" id="readyOrderCount">0 READY</span></div>
    <div id="readyOrderList"><p>No ready orders.</p></div>
   </div>
  </div>
 </section>
 
-<!-- CASH HANDOVER PAGE -->
 <section id="cashHandoverPage" class="hidden">
  <button class="secondary back" onclick="goCounterMenu()">← BACK</button>
  <div class="card">
-  <div class="topline">
-   <h2>💰 CASH HANDOVER</h2>
-   <span class="tag">COUNTER CASH</span>
-  </div>
+  <div class="topline"><h2>💰 CASH HANDOVER</h2><span class="tag">COUNTER CASH</span></div>
   <p id="cashCounterTitle">Delivery Partnerರಿಂದ Counterಗೆ ಬರಬೇಕಾದ ಹಣ.</p>
   <div class="summaryStats">
-   <div class="statBox">
-    <strong id="cashPendingTotal">₹0</strong>
-    <small>TOTAL CASH PENDING</small>
-   </div>
-   <div class="statBox">
-    <strong id="cashPendingCount">0</strong>
-    <small>PENDING ORDERS</small>
-   </div>
+   <div class="statBox"><strong id="cashPendingTotal">₹0</strong><small>TOTAL CASH PENDING</small></div>
+   <div class="statBox"><strong id="cashPendingCount">0</strong><small>PENDING ORDERS</small></div>
   </div>
-  <div id="cashHandoverList">
-   <div class="emptyOrders">Loading Cash Details...</div>
-  </div>
+  <div id="cashHandoverList"><div class="emptyOrders">Loading Cash Details...</div></div>
  </div>
 </section>
 
-<!-- FOOD ITEMS -->
 <section id="itemsPage" class="hidden">
  <button class="secondary back" onclick="goCounterMenu()">← BACK</button>
  <section class="card">
-  <div class="topline">
-   <h2 id="itemsTitle">FOOD ITEMS</h2>
-   <span class="tag">MENU MANAGEMENT</span>
-  </div>
+  <div class="topline"><h2 id="itemsTitle">FOOD ITEMS</h2><span class="tag">MENU MANAGEMENT</span></div>
   <button class="primary" onclick="showItemForm()">+ ADD NEW ITEM</button>
   <div id="itemList"><p>Loading items...</p></div>
  </section>
  <section id="itemFormCard" class="card hidden">
-  <h2 id="formTitle">Add Food Item</h2>
-  <input type="hidden" id="editItemId">
-  <label>Item Name</label>
-  <input id="itemName" placeholder="Example: Water Bottle">
-  <label>Description</label>
-  <textarea id="itemDescription" placeholder="Item details"></textarea>
+  <h2 id="formTitle">Add Food Item</h2><input type="hidden" id="editItemId">
+  <label>Item Name</label><input id="itemName" placeholder="Example: Water Bottle">
+  <label>Description</label><textarea id="itemDescription" placeholder="Item details"></textarea>
   <div class="grid">
-   <div>
-    <label>Price (₹)</label>
-    <input id="itemPrice" type="number" min="1" placeholder="40">
-   </div>
-   <div>
-    <label>Availability</label>
-    <select id="itemActive">
-     <option value="true">Available</option>
-     <option value="false">Out of Stock</option>
-    </select>
-   </div>
+   <div><label>Price (₹)</label><input id="itemPrice" type="number" min="1" placeholder="40"></div>
+   <div><label>Availability</label><select id="itemActive"><option value="true">Available</option><option value="false">Out of Stock</option></select></div>
   </div>
-  <label>Food Photo</label>
-  <input id="itemImage" type="file" accept="image/*" onchange="previewImage()">
+  <label>Food Photo</label><input id="itemImage" type="file" accept="image/*" onchange="previewImage()">
   <img id="imagePreview" class="preview hidden" alt="Food preview">
   <div class="actions">
    <button id="saveBtn" class="primary" onclick="saveItem()">SAVE ITEM</button>
@@ -421,11 +237,8 @@ footer{
   </div>
  </section>
 </section>
-
 </div>
-
 <footer>GOLDEN SCREEN • PREMIUM KITCHEN MANAGEMENT</footer>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -455,6 +268,7 @@ let selectedTheatreId="";
 let selectedTheatreName="";
 let selectedCounterId="";
 let selectedCounterName="";
+let selectedCounterStaffName="";
 
 let theatreList=[];
 let counterList=[];
@@ -550,6 +364,7 @@ function goCounters(){
  stopListeners();
  selectedCounterId="";
  selectedCounterName="";
+ selectedCounterStaffName="";
  setRoute("counters");
  loadCounters();
  showPage("counterPage");
@@ -559,6 +374,8 @@ function goCounterMenu(){
  stopListeners();
  setRoute("counter");
  $("counterMenuTitle").textContent=selectedCounterName;
+ $("counterStaffLabel").textContent=
+  "Counter Staff: "+(selectedCounterStaffName||"Not assigned");
  showPage("counterMenuPage");
 }
 
@@ -579,9 +396,15 @@ function openItems(){
 function openCounter(id){
  const c=counterList.find(x=>x.id===id);
  if(!c)return;
+
  selectedCounterId=id;
  selectedCounterName=c.name||"Counter";
+ selectedCounterStaffName=c.counterStaffName||"";
+
  $("counterMenuTitle").textContent=selectedCounterName;
+ $("counterStaffLabel").textContent=
+  "Counter Staff: "+(selectedCounterStaffName||"Not assigned");
+
  setRoute("counter");
  showPage("counterMenuPage");
 }
@@ -592,6 +415,7 @@ function resetState(){
  selectedTheatreName="";
  selectedCounterId="";
  selectedCounterName="";
+ selectedCounterStaffName="";
  theatreList=[];
  counterList=[];
  itemList=[];
@@ -690,6 +514,9 @@ async function adminSelectTheatre(){
  stopListeners();
  selectedTheatreId=id;
  selectedTheatreName=theatre?.name||"";
+ selectedCounterId="";
+ selectedCounterName="";
+ selectedCounterStaffName="";
 
  $("adminCounterTools").classList.toggle("hidden",!id);
  $("deliveryAdminCard").classList.toggle("hidden",!id);
@@ -743,17 +570,28 @@ function renderCounters(){
   <div class="counterCard" onclick="openCounter('${safe(c.id)}')">
    <div class="counterIcon">🍽️</div>
    <strong>${safe(c.name||"Counter")}</strong>
+   <small>Staff: ${safe(c.counterStaffName||"Not assigned")}</small>
    <small>OPEN COUNTER →</small>
   </div>
  `).join("");
 }
 
+
+/* ADD COUNTER WITH STAFF NAME */
+
 async function addCounter(){
  if(userRole!=="admin"||!selectedTheatreId)return;
 
  const name=$("newCounterName").value.trim();
+ const staffName=$("newCounterStaffName").value.trim();
+
  if(!name){
   msg("Counter Name ನಮೂದಿಸಿ.","err");
+  return;
+ }
+
+ if(!staffName){
+  msg("Counterನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವವರ ಹೆಸರು ನಮೂದಿಸಿ.","err");
   return;
  }
 
@@ -762,18 +600,24 @@ async function addCounter(){
    .doc(selectedTheatreId)
    .collection("counters")
    .add({
-    name,
+    name:name,
+    counterStaffName:staffName,
     active:true,
     createdAt:firebase.firestore.FieldValue.serverTimestamp(),
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
    });
 
   $("newCounterName").value="";
-  msg("Counter created successfully.");
+  $("newCounterStaffName").value="";
+  msg("Counter ಮತ್ತು Staff Name ಯಶಸ್ವಿಯಾಗಿ ಸೇರಿಸಲಾಗಿದೆ.");
+
  }catch(e){
   msg("Counter add error: "+e.message,"err");
  }
 }
+
+
+/* ADMIN COUNTER LIST */
 
 function renderAdminCounters(){
  if(userRole!=="admin")return;
@@ -781,23 +625,45 @@ function renderAdminCounters(){
  $("adminCounterList").innerHTML=counterList.map(c=>`
   <div class="card" style="padding:12px;margin-top:10px">
    <div class="topline">
-    <strong>${safe(c.name||"Counter")}</strong>
+    <div>
+     <strong>${safe(c.name||"Counter")}</strong>
+     <div class="smallText">
+      STAFF: ${safe(c.counterStaffName||"Not assigned")}
+     </div>
+    </div>
     <div class="actions">
-     <button class="secondary" onclick="renameCounter('${safe(c.id)}')">RENAME</button>
-     <button class="danger" onclick="deleteCounter('${safe(c.id)}')">DELETE</button>
+     <button class="secondary"
+      onclick="renameCounter('${safe(c.id)}')">
+      EDIT COUNTER
+     </button>
+     <button class="danger"
+      onclick="deleteCounter('${safe(c.id)}')">
+      DELETE
+     </button>
     </div>
    </div>
   </div>
  `).join("");
 }
 
+
+/* EDIT COUNTER NAME AND STAFF NAME */
+
 async function renameCounter(id){
  if(userRole!=="admin")return;
+
  const c=counterList.find(x=>x.id===id);
  if(!c)return;
 
- const name=prompt("New Counter Name:",c.name||"");
+ const name=prompt("Counter Name:",c.name||"");
  if(name===null||!name.trim())return;
+
+ const staffName=prompt(
+  "ಈ Counterನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವವರ ಹೆಸರು:",
+  c.counterStaffName||""
+ );
+
+ if(staffName===null||!staffName.trim())return;
 
  try{
   await db.collection("theatres")
@@ -806,14 +672,20 @@ async function renameCounter(id){
    .doc(id)
    .update({
     name:name.trim(),
+    counterStaffName:staffName.trim(),
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
    });
-  msg("Counter renamed.");
- }catch(e){msg(e.message,"err");}
+
+  msg("Counter ಮತ್ತು Staff Name update ಆಗಿದೆ.");
+
+ }catch(e){
+  msg("Counter update error: "+e.message,"err");
+ }
 }
 
 async function deleteCounter(id){
  if(userRole!=="admin")return;
+
  const c=counterList.find(x=>x.id===id);
  if(!c||!confirm((c.name||"Counter")+" delete ಮಾಡಬೇಕೇ?"))return;
 
@@ -823,8 +695,12 @@ async function deleteCounter(id){
    .collection("counters")
    .doc(id)
    .delete();
+
   msg("Counter deleted.");
- }catch(e){msg(e.message,"err");}
+
+ }catch(e){
+  msg(e.message,"err");
+ }
 }
 
 
@@ -955,6 +831,7 @@ async function toggleDeliveryStaff(id,activate){
   });
 
   msg(activate?"Delivery Partner Activated.":"Delivery Partner Deactivated.");
+
  }catch(e){
   msg("Delivery Partner update error: "+e.message,"err");
  }
@@ -1139,13 +1016,14 @@ async function deleteItem(id){
    .collection("food_items")
    .doc(id)
    .delete();
+
   msg("Food item deleted.");
+
  }catch(e){
   msg("Delete error: "+e.message,"err");
  }
 }
 
-/* FIXED RESET FORM */
 function resetForm(){
  $("editItemId").value="";
  $("itemName").value="";
@@ -1157,8 +1035,7 @@ function resetForm(){
  $("formTitle").textContent="ADD FOOD ITEM";
  currentImageUrl="";
 }
-
-/* LIVE ORDERS */
+ /* LIVE ORDERS */
 
 function loadOrders(){
  if(orderListener)orderListener();
@@ -1544,7 +1421,8 @@ function openCashHandover(){
  setRoute("cashHandover");
 
  $("cashCounterTitle").textContent=
-  selectedTheatreName+" • "+selectedCounterName;
+  selectedTheatreName+" • "+selectedCounterName+
+  " • Staff: "+(selectedCounterStaffName||"Not assigned");
 
  showPage("cashHandoverPage");
  loadCashHandover();
@@ -1670,6 +1548,7 @@ function renderCashHandover(){
 
     <div class="smallText" style="margin-top:12px">
      COUNTER: ${safe(selectedCounterName)}<br>
+     COUNTER STAFF: ${safe(selectedCounterStaffName||"Not assigned")}<br>
      ORDERS: ${g.orders.length}
     </div>
 
@@ -1699,8 +1578,6 @@ async function confirmCashHandover(encodedIds){
   return;
  }
 
- // ಈ Dashboardನಲ್ಲಿ Counter Staff login ವ್ಯವಸ್ಥೆ ಇಲ್ಲ.
- // ಆದ್ದರಿಂದ Admin / Theatre Owner ಮಾತ್ರ confirm ಮಾಡಬಹುದು.
  if(userRole!=="admin"&&userRole!=="theatre"){
   msg("Admin ಅಥವಾ Theatre Owner ಮಾತ್ರ Cash Confirm ಮಾಡಬಹುದು.","err");
   return;
@@ -1739,10 +1616,17 @@ async function confirmCashHandover(encodedIds){
   selectedOrders[0].deliveryName||
   "Delivery Partner";
 
+ const adminName=
+  currentUser.displayName||
+  currentUser.email||
+  "Admin / Theatre Owner";
+
  const question=
   "Cash ನಿಜವಾಗಿಯೂ Counterಗೆ ಬಂದಿದೆಯೇ?\n\n"+
   "Delivery Person: "+personName+"\n"+
   "Counter: "+selectedCounterName+"\n"+
+  "Counter Staff: "+(selectedCounterStaffName||"Not assigned")+"\n"+
+  "Confirmed By: "+adminName+"\n"+
   "Orders: "+selectedOrders.length+"\n"+
   "Total Cash: ₹"+total+"\n\n"+
   "ಹಣ ಕೈಯಲ್ಲಿ ಸ್ವೀಕರಿಸಿದ ನಂತರ ಮಾತ್ರ OK ಒತ್ತಿ.";
@@ -1800,13 +1684,20 @@ async function confirmCashHandover(encodedIds){
     tx.update(item.ref,{
      cashHandoverStatus:"received",
      cashHandedOverAt:now,
+
+     // Counterಗೆ ಹಣ ಸ್ವೀಕರಿಸಿದ Admin / Owner ವಿವರ
      cashReceivedByUid:currentUser.uid,
-     cashReceivedByName:
-      currentUser.displayName||
-      currentUser.email||
-      "Counter Staff",
+     cashReceivedByName:adminName,
+
+     // ಹಣ ಸ್ವೀಕರಿಸಿದ Counter ವಿವರ
      cashReceivedCounterId:selectedCounterId,
      cashReceivedCounterName:selectedCounterName,
+     cashReceivedCounterStaffName:selectedCounterStaffName||"",
+
+     // Confirm ಮಾಡಿದ ವ್ಯಕ್ತಿಯ audit ವಿವರ
+     cashConfirmedByUid:currentUser.uid,
+     cashConfirmedByName:adminName,
+
      cashReceivedTheatreId:selectedTheatreId,
      cashHandoverUpdatedAt:now
 
