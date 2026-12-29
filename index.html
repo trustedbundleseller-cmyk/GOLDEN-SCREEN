@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -81,8 +80,7 @@ header{
 }
 .product{
  background:var(--panel);border:1px solid var(--border);
- border-radius:18px;overflow:hidden;min-width:0;
- transition:.3s;
+ border-radius:18px;overflow:hidden;min-width:0;transition:.3s;
 }
 .product:hover{
  transform:translateY(-4px);
@@ -445,10 +443,8 @@ async function loadSeat(){
   document.getElementById("loading").style.display="none";
   document.getElementById("mainContent").style.display="block";
 
-  // Load the live menu for this theatre
   loadLiveProducts();
 
-  // Restore latest order after refresh or QR scan
   const savedOrder=localStorage.getItem("gs_order_"+token);
   const urlOrder=params.get("order");
   const restoreOrder=urlOrder||savedOrder;
@@ -485,8 +481,8 @@ function loadLiveProducts(){
     const data=doc.data()||{};
     const price=Number(data.price||0);
 
-    // Ignore incomplete items
-    if(!data.name || price<=0 || !data.counterId){
+    // Counter ID is optional for customer display
+    if(!data.name || price<=0){
      return;
     }
 
@@ -496,14 +492,13 @@ function loadLiveProducts(){
      description:data.description||"",
      price:price,
      image:data.imageUrl||data.image||"",
-     counterId:data.counterId,
+     counterId:data.counterId||"",
      counterName:data.counterName||"Food Counter"
     });
    });
 
    products=updatedProducts;
 
-   // Remove deleted or inactive products from cart
    Object.keys(cart).forEach(id=>{
     if(!products.some(p=>p.id===id)){
      delete cart[id];
@@ -581,7 +576,6 @@ function quantityControl(id,qty){
   </div>`;
 }
 
-// Event delegation avoids putting product IDs inside JavaScript strings
 document.getElementById("productList").addEventListener("click",event=>{
  const button=event.target.closest("button[data-action]");
  if(!button) return;
@@ -814,7 +808,6 @@ async function submitOrder(){
  try{
   const id=makeOrderId();
 
-  // Save each item's counter details in the order
   const items=getCartItems().map(p=>({
    productId:p.id,
    name:p.name,
