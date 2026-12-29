@@ -1,114 +1,257 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090a0d">
+<meta name="theme-color" content="#B0121F">
 <title>GOLDEN SCREEN - Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
- --bg:#090a0d;--panel:#15171d;--panel2:#20232b;
- --gold:#d9b968;--gold2:#f5dfa0;--text:#f5f5f5;
- --muted:#a2a5ad;--border:#343640;
- --green:#35c98a;--red:#ff6262
+ --bg:#FBF9F9;--panel:#FFFFFF;
+ --red:#B0121F;--red-deep:#7C0A13;--red-bright:#D8262F;--red-tint:#FDF2F3;--red-line:rgba(176,18,31,.18);
+ --ink:#1B1414;--muted:#8B7F7E;--line:rgba(27,20,20,.08);
+ --green:#0E6B4F;--green-tint:#EDF7F2;--green-line:rgba(14,107,79,.25);
+ --amber:#8A5A00;--amber-tint:#FDF6E7;--amber-line:rgba(138,90,0,.22);
+ --shadow:0 12px 32px rgba(124,10,19,.07);
+ --shadow-lg:0 24px 60px rgba(124,10,19,.12);
+ --serif:'Playfair Display',Georgia,serif;
+ --sans:'Manrope',system-ui,sans-serif;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{background:#101116;border-bottom:1px solid var(--border);padding:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:20px;font-weight:900;color:var(--gold2)}
-.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:5px}
-.container{max-width:1050px;margin:auto;padding:16px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:15px}
-h2{font-size:19px;color:var(--gold2);margin:0 0 14px}
-h3{font-size:15px;margin:0 0 10px}
-p{font-size:13px;color:var(--muted);line-height:1.6}
-label{font-size:12px;color:var(--muted)}
-input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;background:#0d0f14;border:1px solid var(--border);color:white;border-radius:10px;font-size:14px}
-textarea{min-height:75px}
-button{border:0;border-radius:10px;padding:12px 16px;font-size:12px;font-weight:800;cursor:pointer}
-button:disabled{opacity:.5}
-.primary{background:var(--gold);color:#17130a}
-.secondary{background:#292d37;color:white;border:1px solid #414653}
-.danger{background:#512326;color:#ffb9b9}
-.ready{background:#153b2d;color:#9af0c9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+ margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+ background-image:
+  radial-gradient(800px 400px at 50% -14%,rgba(176,18,31,.10),transparent 70%),
+  linear-gradient(180deg,#fff 0%,#FBF9F9 40%);
+ background-repeat:no-repeat;
+ overscroll-behavior-y:contain;
+}
+svg{display:block;flex:0 0 auto}
+header{
+ background:#fff;border-bottom:1px solid var(--red-line);
+ padding:16px 18px;display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;position:relative;
+}
+header:after{
+ content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;
+ background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:.5;
+}
+.brandWrap{display:flex;align-items:center;gap:13px;min-width:0}
+.monogram{
+ width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.02em;color:var(--red);
+ border:1px solid var(--red-line);background:#fff;box-shadow:0 4px 14px rgba(176,18,31,.12);
+}
+.logo{
+ font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.1;letter-spacing:.06em;
+ background:linear-gradient(180deg,var(--red-bright),var(--red-deep));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.logo small{
+ display:block;color:var(--muted);font-size:9px;letter-spacing:.32em;
+ margin-top:6px;text-transform:uppercase;font-weight:700;
+ -webkit-text-fill-color:var(--muted);
+}
+.container{max-width:1050px;margin:auto;padding:18px}
+.card{
+ background:var(--panel);border:1px solid var(--line);border-radius:18px;
+ padding:20px;margin-bottom:16px;box-shadow:var(--shadow);
+}
+h2{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--ink);margin:0 0 14px;letter-spacing:.01em}
+h3{font-family:var(--serif);font-size:16px;font-weight:600;margin:0 0 10px;color:var(--red-deep)}
+p{font-size:13px;color:var(--muted);line-height:1.65}
+label{
+ display:block;font-size:10px;color:var(--muted);font-weight:800;
+ letter-spacing:.16em;text-transform:uppercase;margin-bottom:-4px;
+}
+input,select,textarea{
+ width:100%;padding:13px 14px;margin:8px 0 16px;background:#fff;
+ border:1px solid var(--line);color:var(--ink);border-radius:11px;font-size:14px;
+ font-family:var(--sans);transition:border-color .15s,box-shadow .15s;
+}
+input:focus,select:focus,textarea:focus{
+ outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(176,18,31,.12);
+}
+textarea{min-height:78px;resize:vertical}
+button{
+ border:0;border-radius:10px;padding:12px 16px;font-size:11px;font-weight:800;
+ letter-spacing:.1em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ transition:transform .12s ease,box-shadow .15s ease,background .15s ease;
+}
+button:active{transform:scale(.975)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:linear-gradient(180deg,var(--red-bright),var(--red));color:#fff;box-shadow:0 6px 16px rgba(176,18,31,.22)}
+.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.secondary:hover{border-color:var(--red);color:var(--red)}
+.danger{background:var(--red-tint);color:var(--red-deep);border:1px solid var(--red-line)}
+.ready{background:var(--green-tint);color:var(--green);border:1px solid var(--green-line)}
 .hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-#message{display:none;padding:12px;border-radius:10px;margin-bottom:13px;font-size:13px}
-#message.ok{display:block;background:#153b2d;color:#9af0c9}
-#message.err{display:block;background:#512326;color:#ffb9b9}
-.counterCard,.optionCard{background:linear-gradient(145deg,#20232b,#111319);border:1px solid var(--border);border-radius:15px;padding:20px;cursor:pointer}
-.counterCard:hover,.optionCard:hover{border-color:var(--gold)}
-.counterIcon,.optionCard .symbol{font-size:28px;margin-bottom:12px}
-.counterCard strong,.optionCard strong{display:block;color:var(--gold2);font-size:16px}
-.counterCard small{display:block;color:var(--muted);margin-top:7px}
-.optionCard{min-height:145px}
-.optionCard p{margin-bottom:0}
+#message{display:none;padding:13px 15px;border-radius:12px;margin-bottom:14px;font-size:13px;font-weight:600;border:1px solid}
+#message.ok{display:block;background:var(--green-tint);color:var(--green);border-color:var(--green-line)}
+#message.err{display:block;background:var(--red-tint);color:var(--red-deep);border-color:var(--red-line)}
+hr{border:0;border-top:1px solid var(--line)}
+
+.counterCard,.optionCard{
+ background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;
+ cursor:pointer;position:relative;overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s;
+}
+.counterCard:before,.optionCard:before{
+ content:'';position:absolute;inset:0 auto 0 0;width:3px;
+ background:linear-gradient(180deg,var(--red-bright),var(--red-deep));opacity:0;transition:opacity .15s;
+}
+.counterCard:hover,.optionCard:hover{border-color:var(--red-line);box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.counterCard:hover:before,.optionCard:hover:before{opacity:1}
+.counterIcon,.optionCard .symbol{
+ width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+ background:var(--red-tint);color:var(--red);margin-bottom:13px;border:1px solid var(--red-line);
+}
+.counterIcon svg,.optionCard .symbol svg{width:22px;height:22px}
+.counterCard strong,.optionCard strong{display:block;color:var(--ink);font-size:16px;font-family:var(--serif);font-weight:600}
+.counterCard small{display:block;color:var(--muted);margin-top:7px;font-size:11px}
+.counterCard small.openLink{
+ display:inline-flex;align-items:center;gap:6px;color:var(--red);margin-top:13px;
+ font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+}
+.optionCard{min-height:158px}
+.optionCard p{margin-bottom:0;font-size:12px}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .back{margin-bottom:15px}
-.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#153b2d;color:#9af0c9;font-size:10px}
-.tag.off{background:#412527;color:#ffaaaa}
-.item{display:flex;gap:13px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
-.item img{width:82px;height:76px;object-fit:cover;border-radius:10px;background:#292d37}
+.tag{
+ display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;
+ background:var(--green-tint);color:var(--green);border:1px solid var(--green-line);
+ font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+}
+.tag.off{background:var(--red-tint);color:var(--red-deep);border-color:var(--red-line)}
+
+.item{
+ display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);
+}
+.item:last-child{border-bottom:0}
+.item img{width:82px;height:76px;object-fit:cover;border-radius:11px;background:var(--red-tint);border:1px solid var(--line)}
 .itemInfo{flex:1;min-width:0}
-.itemInfo strong{color:var(--gold2);font-size:14px}
-.itemInfo small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
-.price{font-weight:900;color:var(--gold2);margin-top:7px}
-.preview{width:100%;max-height:180px;object-fit:contain;background:#0d0f14;border-radius:10px;margin:8px 0}
-.order{background:#20232b;border:1px solid var(--border);border-radius:13px;padding:15px;margin:12px 0}
+.itemInfo strong{color:var(--ink);font-size:14px;font-family:var(--serif);font-weight:600}
+.itemInfo small{display:block;color:var(--muted);margin-top:5px;font-size:11px;line-height:1.5}
+.price{font-weight:800;color:var(--red);margin-top:8px;font-size:14px}
+.preview{width:100%;max-height:180px;object-fit:contain;background:var(--red-tint);border-radius:11px;margin:8px 0;border:1px solid var(--line)}
+
+.order{
+ background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;
+ position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(124,10,19,.05);
+}
+.order:before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:var(--red)}
 .orderTop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.order strong{color:var(--gold2)}
-.orderItems{font-size:13px;line-height:1.9;color:#ddd;margin:12px 0}
+.order strong{color:var(--ink);font-family:var(--serif);font-size:15px;font-weight:600}
+.orderItems{font-size:13px;line-height:1.95;color:var(--ink);margin:12px 0;padding-left:2px}
 .orderMeta{font-size:11px;color:var(--muted);line-height:1.9}
-.orderStatus{display:inline-block;padding:6px 10px;border-radius:20px;background:#493b1b;color:var(--gold2);font-size:10px}
-.orderStatus.preparing{background:#263b52;color:#a9d5ff}
-.orderStatus.isready{background:#153b2d;color:#9af0c9}
+.orderStatus{
+ display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:20px;
+ background:var(--amber-tint);color:var(--amber);border:1px solid var(--amber-line);
+ font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+}
+.orderStatus.preparing{background:#EFF4FA;color:#1F4E7A;border-color:rgba(31,78,122,.22)}
+.orderStatus.isready{background:var(--green-tint);color:var(--green);border-color:var(--green-line)}
+
 .summaryStats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
-.statBox{background:#20232b;border:1px solid #49424a;border-radius:13px;padding:16px;text-align:center}
-.statBox strong{display:block;font-size:27px;color:var(--gold2);margin-bottom:5px}
-.statBox small{color:var(--muted);font-size:11px}
+.statBox{
+ background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;
+ box-shadow:0 4px 14px rgba(124,10,19,.05);
+}
+.statBox strong{display:block;font-size:28px;color:var(--red);margin-bottom:5px;font-family:var(--serif);font-weight:700}
+.statBox small{color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+
 .foodSummaryGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.foodSummary{display:flex;align-items:center;gap:12px;background:#20232b;border:1px solid var(--border);border-radius:12px;padding:12px;min-width:0}
-.foodSummary img,.foodEmoji{width:58px;height:58px;object-fit:cover;border-radius:9px;background:#101116}
-.foodEmoji{display:flex;align-items:center;justify-content:center;font-size:29px}
+.foodSummary{
+ display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
+ border-radius:12px;padding:12px;min-width:0;
+}
+.foodSummary img,.foodEmoji{width:56px;height:56px;object-fit:cover;border-radius:10px;background:var(--red-tint);border:1px solid var(--line)}
+.foodEmoji{display:flex;align-items:center;justify-content:center;color:var(--red)}
+.foodEmoji svg{width:24px;height:24px}
 .foodSummaryInfo{flex:1;min-width:0}
-.foodSummaryInfo strong{display:block;color:#fff;font-size:13px;overflow-wrap:anywhere}
-.foodSummaryInfo small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-.foodQty{font-size:23px;font-weight:900;color:var(--gold2)}
+.foodSummaryInfo strong{display:block;color:var(--ink);font-size:13px;overflow-wrap:anywhere;font-weight:700}
+.foodSummaryInfo small{display:block;color:var(--muted);font-size:9px;margin-top:5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+.foodQty{font-size:22px;font-weight:800;color:var(--red);font-family:var(--serif)}
+
 .sectionTitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px}
-.sectionTitle h2{margin:0}
-.readyPanel{background:#101c17;border:1px solid #286247;border-radius:15px;padding:15px;margin-top:20px}
-.readyOrder{background:#202b25;border:1px solid #286247;border-radius:12px;padding:14px;margin:10px 0}
-.readyOrder strong{color:#9af0c9}
-.emptyOrders{text-align:center;padding:22px;color:var(--muted);background:#171920;border-radius:12px;font-size:13px}
-.staffRow{background:#20232b;border:1px solid var(--border);padding:13px;border-radius:12px;margin:9px 0}
-.staffRow strong{color:var(--gold2)}
-.smallText{font-size:11px;color:var(--muted);line-height:1.8}
-.cashGroup{background:#20232b;border:1px solid #66552c;border-radius:14px;padding:15px;margin:13px 0}
-.cashGroup h3{color:var(--gold2);margin-bottom:8px}
-.cashOrderRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);font-size:12px}
-.cashTotal{display:flex;justify-content:space-between;align-items:center;padding:14px 0;color:var(--gold2);font-size:17px;font-weight:900}
-.cashPerson{color:#fff;font-size:14px;font-weight:800}
-.cashConfirm{width:100%;margin-top:10px;background:var(--green);color:#07170f}
+.sectionTitle h2{margin:0;display:flex;align-items:center;gap:9px}
+.sectionTitle h2 svg{width:17px;height:17px;color:var(--red)}
+
+.readyPanel{background:var(--green-tint);border:1px solid var(--green-line);border-radius:16px;padding:16px;margin-top:22px}
+.readyPanel .sectionTitle h2 svg{color:var(--green)}
+.readyOrder{background:#fff;border:1px solid var(--green-line);border-radius:12px;padding:14px;margin:10px 0}
+.readyOrder strong{color:var(--green)}
+.emptyOrders{
+ text-align:center;padding:26px 18px;color:var(--muted);background:#fff;
+ border:1px dashed var(--red-line);border-radius:13px;font-size:13px;
+}
+.emptyOrders strong{display:block;color:var(--ink);margin-bottom:6px;font-family:var(--serif);font-size:15px}
+.emptyIcon{
+ width:44px;height:44px;border-radius:50%;background:var(--red-tint);color:var(--red);
+ display:flex;align-items:center;justify-content:center;margin:0 auto 12px;border:1px solid var(--red-line);
+}
+.emptyIcon svg{width:20px;height:20px}
+
+.staffRow{background:#fff;border:1px solid var(--line);padding:14px;border-radius:13px;margin:10px 0}
+.staffRow strong{color:var(--ink);font-family:var(--serif);font-size:15px;font-weight:600}
+.smallText{font-size:11px;color:var(--muted);line-height:1.85}
+.smallText b{color:var(--ink);letter-spacing:.06em}
+
+.cashGroup{
+ background:#fff;border:1px solid var(--red-line);border-radius:15px;padding:16px;margin:14px 0;
+ box-shadow:0 6px 20px rgba(124,10,19,.06);position:relative;overflow:hidden;
+}
+.cashGroup:before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--red-bright),var(--red-deep))}
+.cashGroup h3{color:var(--red-deep);margin-bottom:8px}
+.cashOrderRow{
+ display:flex;justify-content:space-between;align-items:center;gap:10px;
+ padding:11px 0;border-bottom:1px dashed var(--line);font-size:12px;
+}
+.cashOrderRow strong{color:var(--ink)}
+.cashTotal{
+ display:flex;justify-content:space-between;align-items:center;padding:14px 0;
+ color:var(--red-deep);font-size:17px;font-weight:800;font-family:var(--serif);
+}
+.cashPerson{color:var(--ink);font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;font-family:var(--serif)}
+.cashPerson svg{width:16px;height:16px;color:var(--red)}
+.cashConfirm{
+ width:100%;margin-top:10px;background:linear-gradient(180deg,#12805E,var(--green));
+ color:#fff;box-shadow:0 6px 16px rgba(14,107,79,.22);
+}
 .cashConfirm:disabled{opacity:.5;cursor:not-allowed}
-.cashBadge{display:inline-block;padding:6px 10px;border-radius:20px;background:#493b1b;color:var(--gold2);font-size:10px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+.cashBadge{
+ display:inline-flex;padding:6px 11px;border-radius:20px;background:var(--amber-tint);
+ color:var(--amber);border:1px solid var(--amber-line);font-size:9px;font-weight:800;
+ letter-spacing:.12em;text-transform:uppercase;
+}
+footer{
+ text-align:center;color:#B0A5A4;font-size:9px;padding:22px;letter-spacing:.3em;text-transform:uppercase;
+}
 @media(max-width:600px){
  .grid,.foodSummaryGrid{grid-template-columns:1fr}
- .container{padding:11px}
- .card{padding:14px}
+ .container{padding:12px}
+ .card{padding:15px}
  .item{align-items:flex-start;flex-wrap:wrap}
  .item img{width:70px;height:70px}
+ .logo{font-size:17px}
+ .brandWrap{gap:10px}
 }
 </style>
 </head>
 <body>
 <header>
- <div class="logo">GS GOLDEN SCREEN<small>KITCHEN MANAGEMENT</small></div>
+ <div class="brandWrap">
+  <div class="monogram">GS</div>
+  <div class="logo">Golden Screen<small>Kitchen Management</small></div>
+ </div>
  <div class="actions">
   <span id="roleBadge" class="tag hidden"></span>
-  <button id="logoutBtn" class="secondary hidden" onclick="logout()">LOGOUT</button>
+  <button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button>
  </div>
 </header>
 
@@ -122,7 +265,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
  <input id="email" type="email" placeholder="Email address">
  <label>Password</label>
  <input id="password" type="password" placeholder="Password">
- <button class="primary" style="width:100%" onclick="login()">LOGIN</button>
+ <button class="primary" style="width:100%" onclick="login()">Login</button>
 </section>
 
 <section id="adminPage" class="card hidden">
@@ -132,13 +275,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   <option value="">Select Theatre</option>
  </select>
  <div id="adminCounterTools" class="hidden">
-  <hr style="border-color:#343640;margin:18px 0">
+  <hr style="margin:18px 0">
   <h3>Admin Counter Management</h3>
   <label>New Counter Name</label>
   <input id="newCounterName" placeholder="Example: Counter 1">
   <label>Counterನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವವರ ಹೆಸರು</label>
   <input id="newCounterStaffName" placeholder="Example: Ravi">
-  <button class="primary" onclick="addCounter()">+ ADD COUNTER</button>
+  <button class="primary" onclick="addCounter()">+ Add Counter</button>
   <div id="adminCounterList"></div>
  </div>
 </section>
@@ -147,79 +290,121 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
  <div class="card">
   <div class="topline">
    <div><h2 id="welcomeTitle">THEATRE KITCHEN</h2><p id="welcomeSub">Choose your counter</p></div>
-   <span class="tag">ACTIVE COUNTERS</span>
+   <span class="tag">Active Counters</span>
   </div>
   <div id="counterGrid" class="grid"></div>
   <p id="noCounters" class="hidden">Admin ಇನ್ನೂ ಯಾವುದೇ Active Counter create ಮಾಡಿಲ್ಲ.</p>
  </div>
  <section id="deliveryAdminCard" class="card hidden">
-  <div class="topline"><h2>🚚 DELIVERY PARTNER MANAGEMENT</h2><span class="tag">YOUR THEATRE</span></div>
+  <div class="topline">
+   <h2 style="display:flex;align-items:center;gap:9px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:var(--red)"><path d="M14 17V6a1 1 0 0 0-1-1H2v11a1 1 0 0 0 1 1h1"/><path d="M14 9h4l3 3v4a1 1 0 0 1-1 1h-1"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>
+    Delivery Partner Management
+   </h2>
+   <span class="tag">Your Theatre</span>
+  </div>
   <p>ನಿಮ್ಮ Theatreಗೆ Delivery Partners ಸೇರಿಸಿ. ಅವರ ID create ಮಾಡಿ, Activate ಅಥವಾ Deactivate ಮಾಡಬಹುದು.</p>
   <label>Delivery Partner Name</label><input id="staffName" placeholder="Delivery Partner Name">
   <label>Phone Number (Optional)</label><input id="staffPhone" type="tel" placeholder="Phone number">
-  <button class="primary" onclick="createDeliveryStaff()">+ ADD DELIVERY PARTNER</button>
-  <hr style="border-color:#343640;margin:20px 0">
-  <div class="sectionTitle"><h2>YOUR DELIVERY PARTNERS</h2><span class="tag">PARTNER LIST</span></div>
+  <button class="primary" onclick="createDeliveryStaff()">+ Add Delivery Partner</button>
+  <hr style="margin:20px 0">
+  <div class="sectionTitle"><h2>Your Delivery Partners</h2><span class="tag">Partner List</span></div>
   <div id="staffList"><p>Loading Delivery Partners...</p></div>
  </section>
 </section>
 
 <section id="counterMenuPage" class="hidden">
- <button class="secondary back" onclick="goCounters()">← BACK TO COUNTERS</button>
+ <button class="secondary back" onclick="goCounters()">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+  Back to Counters
+ </button>
  <div class="card">
   <h2 id="counterMenuTitle">COUNTER</h2>
   <p id="counterStaffLabel">Counter Staff: Not assigned</p>
   <p>ನಿಮಗೆ ಬೇಕಾದ ವಿಭಾಗ ಆಯ್ಕೆ ಮಾಡಿ.</p>
   <div class="grid">
-   <div class="optionCard" onclick="openOrders()"><div class="symbol">📋</div><strong>ORDERS</strong><p>ಈ Counterಗೆ ಬಂದ Orders ನೋಡಿ ಮತ್ತು Ready ಮಾಡಿ.</p></div>
-   <div class="optionCard" onclick="openItems()"><div class="symbol">🍔</div><strong>ITEM ADD / REMOVE</strong><p>Food Items ಸೇರಿಸಿ, Edit ಮಾಡಿ ಅಥವಾ Delete ಮಾಡಿ.</p></div>
-   <div class="optionCard" onclick="openCashHandover()"><div class="symbol">💰</div><strong>CASH HANDOVER</strong><p>Delivery Partnerರಿಂದ Counterಗೆ ಬಂದಿರುವ Cash ನೋಡಿ ಮತ್ತು Receive Confirm ಮಾಡಿ.</p></div>
+   <div class="optionCard" onclick="openOrders()">
+    <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8"/><path d="M9 4H6a2 2 0 0 0-2 2v2h5"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></div>
+    <strong>Orders</strong><p>ಈ Counterಗೆ ಬಂದ Orders ನೋಡಿ ಮತ್ತು Ready ಮಾಡಿ.</p>
+   </div>
+   <div class="optionCard" onclick="openItems()">
+    <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16"/><path d="M5.5 9 7 19.2A2 2 0 0 0 9 21h6a2 2 0 0 0 2-1.8L18.5 9"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M12 13v3"/></svg></div>
+    <strong>Item Add / Remove</strong><p>Food Items ಸೇರಿಸಿ, Edit ಮಾಡಿ ಅಥವಾ Delete ಮಾಡಿ.</p>
+   </div>
+   <div class="optionCard" onclick="openCashHandover()">
+    <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg></div>
+    <strong>Cash Handover</strong><p>Delivery Partnerರಿಂದ Counterಗೆ ಬಂದಿರುವ Cash ನೋಡಿ ಮತ್ತು Receive Confirm ಮಾಡಿ.</p>
+   </div>
   </div>
  </div>
 </section>
 
 <section id="ordersPage" class="hidden">
- <button class="secondary back" onclick="goCounterMenu()">← BACK</button>
+ <button class="secondary back" onclick="goCounterMenu()">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+  Back
+ </button>
  <div class="card">
-  <div class="topline"><h2 id="ordersTitle">LIVE ORDERS</h2><span class="tag">LIVE</span></div>
-  <div class="sectionTitle"><h2>📦 PENDING PREPARATION</h2><span class="tag">NEW + PREPARING</span></div>
+  <div class="topline"><h2 id="ordersTitle">LIVE ORDERS</h2><span class="tag">Live</span></div>
+  <div class="sectionTitle">
+   <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg> Pending Preparation</h2>
+   <span class="tag">New + Preparing</span>
+  </div>
   <div class="summaryStats">
-   <div class="statBox"><strong id="activeOrderCount">0</strong><small>ACTIVE ORDERS</small></div>
-   <div class="statBox"><strong id="activeItemCount">0</strong><small>TOTAL ITEMS TO PREPARE</small></div>
+   <div class="statBox"><strong id="activeOrderCount">0</strong><small>Active Orders</small></div>
+   <div class="statBox"><strong id="activeItemCount">0</strong><small>Items to Prepare</small></div>
   </div>
   <div id="foodSummaryGrid" class="foodSummaryGrid"><p>Loading summary...</p></div>
-  <hr style="border-color:#343640;margin:22px 0">
-  <div class="sectionTitle"><h2>📋 LIVE ORDERS</h2><span class="tag">PENDING</span></div>
+  <hr style="margin:22px 0">
+  <div class="sectionTitle">
+   <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8"/><path d="M9 4H6a2 2 0 0 0-2 2v2h5"/></svg> Live Orders</h2>
+   <span class="tag">Pending</span>
+  </div>
   <label>Filter Active Orders</label>
   <select id="statusFilter" onchange="renderOrders()">
    <option value="">All Active Orders</option><option value="New">New</option><option value="Preparing">Preparing</option>
   </select>
   <div id="orderList"><p>Orders loading...</p></div>
   <div class="readyPanel">
-   <div class="sectionTitle"><h2>✅ READY FOR DELIVERY</h2><span class="tag" id="readyOrderCount">0 READY</span></div>
+   <div class="sectionTitle">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Ready for Delivery</h2>
+    <span class="tag" id="readyOrderCount">0 Ready</span>
+   </div>
    <div id="readyOrderList"><p>No ready orders.</p></div>
   </div>
  </div>
 </section>
 
 <section id="cashHandoverPage" class="hidden">
- <button class="secondary back" onclick="goCounterMenu()">← BACK</button>
+ <button class="secondary back" onclick="goCounterMenu()">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+  Back
+ </button>
  <div class="card">
-  <div class="topline"><h2>💰 CASH HANDOVER</h2><span class="tag">COUNTER CASH</span></div>
+  <div class="topline">
+   <h2 style="display:flex;align-items:center;gap:9px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:var(--red)"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg>
+    Cash Handover
+   </h2>
+   <span class="tag">Counter Cash</span>
+  </div>
   <p id="cashCounterTitle">Delivery Partnerರಿಂದ Counterಗೆ ಬರಬೇಕಾದ ಹಣ.</p>
   <div class="summaryStats">
-   <div class="statBox"><strong id="cashPendingTotal">₹0</strong><small>TOTAL CASH PENDING</small></div>
-   <div class="statBox"><strong id="cashPendingCount">0</strong><small>PENDING ORDERS</small></div>
+   <div class="statBox"><strong id="cashPendingTotal">₹0</strong><small>Total Cash Pending</small></div>
+   <div class="statBox"><strong id="cashPendingCount">0</strong><small>Pending Orders</small></div>
   </div>
   <div id="cashHandoverList"><div class="emptyOrders">Loading Cash Details...</div></div>
  </div>
 </section>
 
 <section id="itemsPage" class="hidden">
- <button class="secondary back" onclick="goCounterMenu()">← BACK</button>
+ <button class="secondary back" onclick="goCounterMenu()">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+  Back
+ </button>
  <section class="card">
-  <div class="topline"><h2 id="itemsTitle">FOOD ITEMS</h2><span class="tag">MENU MANAGEMENT</span></div>
-  <button class="primary" onclick="showItemForm()">+ ADD NEW ITEM</button>
+  <div class="topline"><h2 id="itemsTitle">FOOD ITEMS</h2><span class="tag">Menu Management</span></div>
+  <button class="primary" onclick="showItemForm()">+ Add New Item</button>
   <div id="itemList"><p>Loading items...</p></div>
  </section>
  <section id="itemFormCard" class="card hidden">
@@ -233,13 +418,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   <label>Food Photo</label><input id="itemImage" type="file" accept="image/*" onchange="previewImage()">
   <img id="imagePreview" class="preview hidden" alt="Food preview">
   <div class="actions">
-   <button id="saveBtn" class="primary" onclick="saveItem()">SAVE ITEM</button>
-   <button class="secondary" onclick="hideItemForm()">CANCEL</button>
+   <button id="saveBtn" class="primary" onclick="saveItem()">Save Item</button>
+   <button class="secondary" onclick="hideItemForm()">Cancel</button>
   </div>
  </section>
 </section>
 </div>
-<footer>GOLDEN SCREEN • PREMIUM KITCHEN MANAGEMENT</footer>
+<footer>Golden Screen • Premium Kitchen Management</footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -291,6 +476,26 @@ let assignTimer=null;
 
 const $=id=>document.getElementById(id);
 
+/* PREMIUM ICON SET */
+const ICON_PLATE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.2"/></svg>';
+const ICON_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const ICON_TRUCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17V6a1 1 0 0 0-1-1H2v11a1 1 0 0 0 1 1h1"/><path d="M14 9h4l3 3v4a1 1 0 0 1-1 1h-1"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>';
+const ICON_ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>';
+
+/* SCROLL TAP GUARD */
+let isScrolling=false;
+let scrollTimer=null;
+window.addEventListener("scroll",()=>{
+ isScrolling=true;
+ clearTimeout(scrollTimer);
+ scrollTimer=setTimeout(()=>{isScrolling=false;},140);
+},{passive:true});
+document.addEventListener("click",event=>{
+ if(!isScrolling) return;
+ const tag=event.target.tagName;
+ if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA") return;
+ event.stopPropagation();
+},true);
 
 /* COMMON FUNCTIONS */
 
@@ -569,10 +774,10 @@ function renderCounters(){
 
  box.innerHTML=counterList.map(c=>`
   <div class="counterCard" onclick="openCounter('${safe(c.id)}')">
-   <div class="counterIcon">🍽️</div>
+   <div class="counterIcon">${ICON_PLATE}</div>
    <strong>${safe(c.name||"Counter")}</strong>
    <small>Staff: ${safe(c.counterStaffName||"Not assigned")}</small>
-   <small>OPEN COUNTER →</small>
+   <small class="openLink">Open Counter ${ICON_ARROW}</small>
   </div>
  `).join("");
 }
@@ -624,10 +829,10 @@ function renderAdminCounters(){
  if(userRole!=="admin")return;
 
  $("adminCounterList").innerHTML=counterList.map(c=>`
-  <div class="card" style="padding:12px;margin-top:10px">
+  <div class="card" style="padding:14px;margin-top:10px">
    <div class="topline">
     <div>
-     <strong>${safe(c.name||"Counter")}</strong>
+     <strong style="font-family:var(--serif);font-size:15px">${safe(c.name||"Counter")}</strong>
      <div class="smallText">
       STAFF: ${safe(c.counterStaffName||"Not assigned")}
      </div>
@@ -635,11 +840,11 @@ function renderAdminCounters(){
     <div class="actions">
      <button class="secondary"
       onclick="renameCounter('${safe(c.id)}')">
-      EDIT COUNTER
+      Edit Counter
      </button>
      <button class="danger"
       onclick="deleteCounter('${safe(c.id)}')">
-      DELETE
+      Delete
      </button>
     </div>
    </div>
@@ -787,21 +992,21 @@ function loadDeliveryStaff(){
         ${s.active===false?"INACTIVE":"ACTIVE"}
        </span>
       </div>
-      <div class="smallText">
+      <div class="smallText" style="margin-top:8px">
        DELIVERY ID: <b>${safe(s.id)}</b><br>
        Phone: ${safe(s.phone||"Not added")}<br>
        Account: ${s.uid?"CLAIMED / LOGIN DONE":"NOT CLAIMED - LOGIN REQUIRED"}
       </div>
-      <div class="actions" style="margin-top:9px">
-       <button class="secondary" onclick="copyDeliveryId('${safe(s.id)}')">COPY ID</button>
+      <div class="actions" style="margin-top:10px">
+       <button class="secondary" onclick="copyDeliveryId('${safe(s.id)}')">Copy ID</button>
        <button class="${s.active===false?"ready":"danger"}"
         onclick="toggleDeliveryStaff('${safe(s.id)}',${s.active===false})">
-        ${s.active===false?"ACTIVATE":"DEACTIVATE"}
+        ${s.active===false?"Activate":"Deactivate"}
        </button>
       </div>
      </div>
     `).join("")
-    :"<div class='emptyOrders'>ಇನ್ನೂ Delivery Partners ಸೇರಿಸಿಲ್ಲ. + ADD DELIVERY PARTNER ಒತ್ತಿ.</div>";
+    :"<div class='emptyOrders'>ಇನ್ನೂ Delivery Partners ಸೇರಿಸಿಲ್ಲ. + Add Delivery Partner ಒತ್ತಿ.</div>";
 
   },e=>msg("Delivery Partner list error: "+e.message,"err"));
 }
@@ -882,13 +1087,13 @@ function renderItems(){
     <strong>${safe(p.name||"Food Item")}</strong>
     <small>${safe(p.description||"")}</small>
     <div class="price">₹${Number(p.price||0)}</div>
-    <span class="tag ${p.active===true?"":"off"}">
+    <span class="tag ${p.active===true?"":"off"}" style="margin-top:8px">
      ${p.active===true?"AVAILABLE":"OUT OF STOCK"}
     </span>
    </div>
    <div class="actions">
-    <button class="secondary" onclick="editItem('${safe(p.id)}')">EDIT</button>
-    <button class="danger" onclick="deleteItem('${safe(p.id)}')">DELETE</button>
+    <button class="secondary" onclick="editItem('${safe(p.id)}')">Edit</button>
+    <button class="danger" onclick="deleteItem('${safe(p.id)}')">Delete</button>
    </div>
   </div>
  `).join("");
@@ -1129,15 +1334,15 @@ function renderOrders(){
     ?`<img src="${safe(item.image)}"
        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
        alt="${safe(item.name)}">
-       <div class="foodEmoji" style="display:none">🍽️</div>`
-    :`<div class="foodEmoji">🍽️</div>`;
+       <div class="foodEmoji" style="display:none">${ICON_PLATE}</div>`
+    :`<div class="foodEmoji">${ICON_PLATE}</div>`;
 
    return `
     <div class="foodSummary">
      ${image}
      <div class="foodSummaryInfo">
       <strong>${safe(item.name)}</strong>
-      <small>NEED TO PREPARE</small>
+      <small>Need to prepare</small>
      </div>
      <div class="foodQty">${item.qty}</div>
     </div>
@@ -1171,11 +1376,11 @@ function renderOrders(){
    const next=status==="New"
     ?`<button class="primary"
        onclick="updateOrderStatus('${safe(order.id)}','Preparing')">
-       START PREPARING
+       Start Preparing
       </button>`
     :`<button class="ready"
        onclick="updateOrderStatus('${safe(order.id)}','Ready')">
-       MARK READY
+       Mark Ready
       </button>`;
 
    return `
@@ -1235,7 +1440,7 @@ function renderOrders(){
         ${safe(readyTime)}
        </div>
       </div>
-      <span class="orderStatus isready">READY ✓</span>
+      <span class="orderStatus isready">READY ${ICON_CHECK}</span>
      </div>
      <div class="orderItems">${items||"Items details unavailable"}</div>
      ${delivery}
@@ -1488,9 +1693,9 @@ function renderCashHandover(){
  if(!orders.length){
   $("cashHandoverList").innerHTML=`
    <div class="emptyOrders">
-    <div style="font-size:30px;margin-bottom:8px">✅</div>
+    <div class="emptyIcon">${ICON_CHECK}</div>
     <strong>No Pending Cash</strong>
-    <p>ಈ Counterಗೆ Delivery Partnerರಿಂದ ಬರಬೇಕಾದ Cash ಬಾಕಿ ಇಲ್ಲ.</p>
+    <p style="margin:0">ಈ Counterಗೆ Delivery Partnerರಿಂದ ಬರಬೇಕಾದ Cash ಬಾಕಿ ಇಲ್ಲ.</p>
    </div>
   `;
   return;
@@ -1541,10 +1746,10 @@ function renderCashHandover(){
    <div class="cashGroup">
     <div class="topline">
      <div>
-      <div class="cashPerson">🚚 ${safe(g.name)}</div>
-      <div class="smallText">DELIVERY ID: ${safe(g.deliveryId)}</div>
+      <div class="cashPerson">${ICON_TRUCK} ${safe(g.name)}</div>
+      <div class="smallText" style="margin-top:6px">DELIVERY ID: ${safe(g.deliveryId)}</div>
      </div>
-     <span class="cashBadge">CASH PENDING</span>
+     <span class="cashBadge">Cash Pending</span>
     </div>
 
     <div class="smallText" style="margin-top:12px">
@@ -1553,17 +1758,17 @@ function renderCashHandover(){
      ORDERS: ${g.orders.length}
     </div>
 
-    <hr style="border-color:#343640;margin:12px 0">
+    <hr style="margin:12px 0">
     ${orderRows}
 
     <div class="cashTotal">
-     <span>TOTAL CASH</span>
+     <span>Total Cash</span>
      <span>₹${g.total.toLocaleString("en-IN")}</span>
     </div>
 
     <button class="cashConfirm"
      onclick="confirmCashHandover('${ids}')">
-     ✓ CONFIRM CASH RECEIVED
+     ${ICON_CHECK} Confirm Cash Received
     </button>
    </div>
   `;
@@ -1686,23 +1891,18 @@ async function confirmCashHandover(encodedIds){
      cashHandoverStatus:"received",
      cashHandedOverAt:now,
 
-     // Counterಗೆ ಹಣ ಸ್ವೀಕರಿಸಿದ Admin / Owner ವಿವರ
      cashReceivedByUid:currentUser.uid,
      cashReceivedByName:adminName,
 
-     // ಹಣ ಸ್ವೀಕರಿಸಿದ Counter ವಿವರ
      cashReceivedCounterId:selectedCounterId,
      cashReceivedCounterName:selectedCounterName,
      cashReceivedCounterStaffName:selectedCounterStaffName||"",
 
-     // Confirm ಮಾಡಿದ ವ್ಯಕ್ತಿಯ audit ವಿವರ
      cashConfirmedByUid:currentUser.uid,
      cashConfirmedByName:adminName,
 
      cashReceivedTheatreId:selectedTheatreId,
      cashHandoverUpdatedAt:now
-
-     // paymentStatus ಅನ್ನು ಬದಲಾಯಿಸುವುದಿಲ್ಲ.
     });
    });
   });
