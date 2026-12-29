@@ -1,477 +1,145 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#D8262F">
-<title>GOLDEN SCREEN - Kitchen</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#b51220">
+<title>GOLDEN CINEMA - Kitchen</title>
 <style>
-:root{
- --bg:#FFFFFF;--panel:#FFFFFF;
- --red:#D8262F;--red-deep:#A80E1A;--red-bright:#F0333C;--red-tint:#FEF2F2;--red-line:#F3C9CB;
- --ink:#0A0A0A;--ink-2:#2B2B2B;--muted:#7A7A7A;--line:#E9E9E9;--line-2:#F2F2F2;
- --green:#0B7A57;--green-tint:#EEF9F4;--green-line:#BFE6D8;
- --amber:#8A5A00;--amber-tint:#FFF8E8;--amber-line:#F0DDB4;
- --shadow:0 2px 10px rgba(0,0,0,.05);
- --shadow-lg:0 14px 40px rgba(0,0,0,.10);
- --display:'Archivo',system-ui,sans-serif;
- --body:'Inter',system-ui,sans-serif;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{
- margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
- font-size:14px;overscroll-behavior-y:contain;
-}
-svg{display:block;flex:0 0 auto}
-
-/* ---------- RED HEADER ---------- */
-header{
- background:linear-gradient(135deg,var(--red-bright),var(--red) 45%,var(--red-deep));
- padding:16px 18px;display:flex;justify-content:space-between;align-items:center;
- gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:20;
- box-shadow:0 6px 22px rgba(168,14,26,.28);
-}
-.brandWrap{display:flex;align-items:center;gap:12px;min-width:0}
-.monogram{
- width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
- font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:-.02em;
- color:var(--red);background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.18);
-}
-.logo{
- font-family:var(--display);font-size:21px;font-weight:900;line-height:1;
- letter-spacing:-.035em;text-transform:uppercase;color:#fff;
-}
-.logo small{
- display:block;color:rgba(255,255,255,.72);font-size:8.5px;letter-spacing:.28em;
- margin-top:7px;text-transform:uppercase;font-weight:700;font-family:var(--body);
-}
-header .actions .tag{
- background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.32);
-}
-header .secondary{
- background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.34);
-}
-header .secondary:hover{background:#fff;color:var(--red);border-color:#fff}
-
-.container{max-width:1050px;margin:auto;padding:18px}
-
-.card{
- background:var(--panel);border:1px solid var(--line);border-radius:16px;
- padding:20px;margin-bottom:16px;box-shadow:var(--shadow);
-}
-h2{
- font-family:var(--display);font-size:19px;font-weight:800;color:var(--ink);
- margin:0 0 14px;letter-spacing:-.02em;line-height:1.15;
-}
-h3{
- font-family:var(--display);font-size:16px;font-weight:800;margin:0 0 10px;
- color:var(--ink);letter-spacing:-.02em;
-}
-p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 12px}
-label{
- display:block;font-family:var(--display);font-size:9.5px;color:var(--muted);
- font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:-4px;
-}
-input,select,textarea{
- width:100%;padding:13px 14px;margin:8px 0 16px;background:#FAFAFA;
- border:1px solid var(--line);color:var(--ink);border-radius:10px;font-size:14px;
- font-family:var(--body);font-weight:500;transition:border-color .15s,box-shadow .15s,background .15s;
-}
-input:focus,select:focus,textarea:focus{
- outline:none;background:#fff;border-color:var(--red);box-shadow:0 0 0 3px rgba(216,38,47,.13);
-}
-textarea{min-height:78px;resize:vertical}
-button{
- border:0;border-radius:10px;padding:12px 16px;font-size:11px;font-weight:800;
- font-family:var(--display);letter-spacing:.09em;text-transform:uppercase;cursor:pointer;
- display:inline-flex;align-items:center;justify-content:center;gap:8px;
- transition:transform .12s ease,box-shadow .15s ease,background .15s ease;
-}
-button:active{transform:scale(.97)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.primary{background:var(--red);color:#fff;box-shadow:0 4px 14px rgba(216,38,47,.28)}
-.primary:hover{background:var(--red-deep)}
-.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.secondary:hover{border-color:var(--red);color:var(--red)}
-.danger{background:var(--red-tint);color:var(--red-deep);border:1px solid var(--red-line)}
-.ready{background:var(--green-tint);color:var(--green);border:1px solid var(--green-line)}
+:root{--red:#bd1422;--bg:#f4f4f4;--white:#fff;--text:#222;--muted:#777;--border:#e7e7e7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text);padding-bottom:25px}
+header{background:var(--red);color:white;padding:17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:20px;font-weight:900}.logo small{display:block;font-size:10px;letter-spacing:2px;margin-top:3px}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer;background:var(--red);color:white}
+button:disabled{opacity:.5}
+.dark{background:#333}.green{background:#16834b}.orange{background:#e18b16}.gray{background:#777}
+input,select{width:100%;padding:13px;border:1px solid var(--border);border-radius:8px;margin:7px 0 14px;font-size:14px}
+label{font-size:13px;font-weight:bold;color:#555}
+.container{max-width:1050px;margin:auto;padding:15px}
+.card{background:white;border-radius:12px;padding:17px;margin-bottom:15px;border:1px solid var(--border)}
+h2{font-size:19px;margin:0 0 14px;color:var(--red)}
 .hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-#message{display:none;padding:13px 15px;border-radius:11px;margin-bottom:14px;font-size:13px;font-weight:600;border:1px solid}
-#message.ok{display:block;background:var(--green-tint);color:var(--green);border-color:var(--green-line)}
-#message.err{display:block;background:var(--red-tint);color:var(--red-deep);border-color:var(--red-line)}
-hr{border:0;border-top:1px solid var(--line-2)}
-
-.counterCard,.optionCard{
- background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;
- cursor:pointer;position:relative;overflow:hidden;
- transition:border-color .15s,box-shadow .15s,transform .15s;
-}
-.counterCard:before,.optionCard:before{
- content:'';position:absolute;inset:0 auto 0 0;width:4px;background:var(--red);
- opacity:0;transition:opacity .15s;
-}
-.counterCard:hover,.optionCard:hover{border-color:var(--red-line);box-shadow:var(--shadow-lg);transform:translateY(-2px)}
-.counterCard:hover:before,.optionCard:hover:before{opacity:1}
-.counterIcon,.optionCard .symbol{
- width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
- background:var(--red-tint);color:var(--red);margin-bottom:13px;border:1px solid var(--red-line);
-}
-.counterIcon svg,.optionCard .symbol svg{width:22px;height:22px}
-.counterCard strong,.optionCard strong{
- display:block;color:var(--ink);font-size:17px;font-family:var(--display);
- font-weight:800;letter-spacing:-.025em;line-height:1.2;
-}
-.counterCard small{display:block;color:var(--muted);margin-top:7px;font-size:11.5px}
-.counterCard small.openLink{
- display:inline-flex;align-items:center;gap:6px;color:var(--red);margin-top:14px;
- font-family:var(--display);font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
-}
-.counterCard small.openLink svg{width:12px;height:12px}
-.optionCard{min-height:158px}
-.optionCard p{margin-bottom:0;font-size:12px}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.back{margin-bottom:15px}
-.tag{
- display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;
- background:var(--green-tint);color:var(--green);border:1px solid var(--green-line);
- font-family:var(--display);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
-}
-.tag.off{background:var(--red-tint);color:var(--red-deep);border-color:var(--red-line)}
-
-/* ---------- BIG PREMIUM NUMBERS ---------- */
-.statBox strong,.foodQty,.cashTotal span:last-child,.price,.cashPending{
- font-family:var(--display);font-weight:900;letter-spacing:-.045em;
- font-variant-numeric:tabular-nums;font-feature-settings:"tnum";
-}
-
-.item{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line-2)}
-.item:last-child{border-bottom:0}
-.item img{width:82px;height:76px;object-fit:cover;border-radius:11px;background:var(--red-tint);border:1px solid var(--line)}
-.itemInfo{flex:1;min-width:0}
-.itemInfo strong{color:var(--ink);font-size:15px;font-family:var(--display);font-weight:800;letter-spacing:-.02em}
-.itemInfo small{display:block;color:var(--muted);margin-top:5px;font-size:11px;line-height:1.5}
-.price{color:var(--red);margin-top:8px;font-size:18px}
-.preview{width:100%;max-height:180px;object-fit:contain;background:var(--red-tint);border-radius:11px;margin:8px 0;border:1px solid var(--line)}
-
-.order{
- background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;
- position:relative;overflow:hidden;box-shadow:var(--shadow);
-}
-.order:before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:var(--red)}
-.orderTop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.order strong{color:var(--ink);font-family:var(--display);font-size:16px;font-weight:800;letter-spacing:-.025em}
-.orderItems{font-size:13px;line-height:1.95;color:var(--ink-2);margin:12px 0;padding-left:2px;font-weight:500}
-.orderMeta{font-size:11px;color:var(--muted);line-height:1.9}
-.orderStatus{
- display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:20px;
- background:var(--amber-tint);color:var(--amber);border:1px solid var(--amber-line);
- font-family:var(--display);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
-}
-.orderStatus.preparing{background:#EEF4FC;color:#1B4B7A;border-color:#C3D8EE}
-.orderStatus.isready{background:var(--green-tint);color:var(--green);border-color:var(--green-line)}
-.orderStatus svg{width:11px;height:11px}
-
-.summaryStats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
-.statBox{
- background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;
- box-shadow:var(--shadow);
-}
-.statBox strong{display:block;font-size:34px;color:var(--red);margin-bottom:4px;line-height:1}
-.statBox small{
- color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
- font-weight:800;font-family:var(--display);
-}
-
-.foodSummaryGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.foodSummary{
- display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
- border-radius:12px;padding:12px;min-width:0;
-}
-.foodSummary img,.foodEmoji{
- width:56px;height:56px;object-fit:cover;border-radius:10px;
- background:var(--red-tint);border:1px solid var(--line);
-}
-.foodEmoji{display:flex;align-items:center;justify-content:center;color:var(--red)}
-.foodEmoji svg{width:24px;height:24px}
-.foodSummaryInfo{flex:1;min-width:0}
-.foodSummaryInfo strong{
- display:block;color:var(--ink);font-size:13px;overflow-wrap:anywhere;
- font-weight:700;font-family:var(--display);letter-spacing:-.01em;
-}
-.foodSummaryInfo small{
- display:block;color:var(--muted);font-size:9px;margin-top:5px;
- letter-spacing:.1em;text-transform:uppercase;font-weight:800;font-family:var(--display);
-}
-.foodQty{font-size:26px;color:var(--red);line-height:1}
-
-.sectionTitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px}
-.sectionTitle h2{margin:0;display:flex;align-items:center;gap:9px}
-.sectionTitle h2 svg{width:17px;height:17px;color:var(--red)}
-
-.readyPanel{background:var(--green-tint);border:1px solid var(--green-line);border-radius:16px;padding:16px;margin-top:22px}
-.readyPanel .sectionTitle h2 svg{color:var(--green)}
-.readyOrder{background:#fff;border:1px solid var(--green-line);border-radius:12px;padding:14px;margin:10px 0}
-.readyOrder strong{color:var(--green)}
-
-.emptyOrders{
- text-align:center;padding:26px 18px;color:var(--muted);background:#fff;
- border:1px dashed var(--red-line);border-radius:13px;font-size:13px;
-}
-.emptyOrders strong{
- display:block;color:var(--ink);margin-bottom:6px;
- font-family:var(--display);font-size:16px;font-weight:800;letter-spacing:-.02em;
-}
-.emptyIcon{
- width:44px;height:44px;border-radius:50%;background:var(--red-tint);color:var(--red);
- display:flex;align-items:center;justify-content:center;margin:0 auto 12px;border:1px solid var(--red-line);
-}
-.emptyIcon svg{width:20px;height:20px}
-
-.staffRow{background:#fff;border:1px solid var(--line);padding:14px;border-radius:13px;margin:10px 0}
-.staffRow strong{color:var(--ink);font-family:var(--display);font-size:16px;font-weight:800;letter-spacing:-.02em}
-.smallText{font-size:11px;color:var(--muted);line-height:1.85}
-.smallText b{color:var(--ink);letter-spacing:.05em;font-family:var(--display);font-weight:800}
-
-.cashGroup{
- background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0;
- box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
-}
-.cashGroup:before{content:'';position:absolute;inset:0 0 auto 0;height:4px;background:var(--red)}
-.cashGroup h3{color:var(--ink);margin-bottom:8px}
-.cashOrderRow{
- display:flex;justify-content:space-between;align-items:center;gap:10px;
- padding:11px 0;border-bottom:1px dashed var(--line);font-size:12px;
-}
-.cashOrderRow strong{color:var(--ink);font-family:var(--display);font-weight:800;letter-spacing:-.01em}
-.cashOrderRow strong:last-child{color:var(--red);font-size:15px}
-.cashTotal{
- display:flex;justify-content:space-between;align-items:center;padding:14px 0;
- color:var(--ink);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;
- font-family:var(--display);
-}
-.cashTotal span:last-child{font-size:26px;color:var(--red);letter-spacing:-.045em;text-transform:none}
-.cashPerson{
- color:var(--ink);font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;
- font-family:var(--display);letter-spacing:-.025em;
-}
-.cashPerson svg{width:17px;height:17px;color:var(--red)}
-.cashConfirm{
- width:100%;margin-top:10px;background:var(--green);color:#fff;
- box-shadow:0 4px 14px rgba(11,122,87,.26);
-}
-.cashConfirm:hover{background:#096247}
-.cashConfirm:disabled{opacity:.5;cursor:not-allowed}
-.cashBadge{
- display:inline-flex;padding:6px 11px;border-radius:20px;background:var(--amber-tint);
- color:var(--amber);border:1px solid var(--amber-line);font-family:var(--display);
- font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
-}
-footer{
- text-align:center;color:#B4B4B4;font-size:9px;padding:24px;
- letter-spacing:.3em;text-transform:uppercase;font-family:var(--display);font-weight:700;
-}
-@media(max-width:600px){
- .grid,.foodSummaryGrid{grid-template-columns:1fr}
- .container{padding:12px}
- .card{padding:15px}
- .item{align-items:flex-start;flex-wrap:wrap}
- .item img{width:70px;height:70px}
- .logo{font-size:18px}
- .statBox strong{font-size:30px}
-}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{padding:15px;background:#fff1f2;border-radius:10px}
+.stat b{font-size:24px;color:var(--red);display:block}
+.stat small{color:#777}
+.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:15px}
+.tabs button{white-space:nowrap;background:#ddd;color:#333}
+.tabs button.active{background:var(--red);color:white}
+.msg{padding:12px;border-radius:8px;font-size:13px;margin-top:10px;word-break:break-word}
+.err{background:#ffeded;color:#a00}.ok{background:#e7f8ed;color:#126a35}
+.product{display:flex;gap:12px;align-items:center;border:1px solid var(--border);padding:10px;border-radius:10px;margin:10px 0}
+.product img{width:75px;height:75px;object-fit:cover;border-radius:8px;background:#eee}
+.productInfo{flex:1;min-width:0}.productInfo b{display:block;margin-bottom:6px}
+.productInfo small{color:#777}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.actions button{padding:8px 10px;font-size:11px}
+.order{border:1px solid var(--border);border-left:5px solid var(--red);padding:13px;border-radius:10px;margin:12px 0}
+.orderTop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.orderItems{background:#f7f7f7;border-radius:8px;padding:10px;margin:10px 0;font-size:13px}
+.badge{font-size:11px;background:#fff0d9;color:#8b4c00;padding:5px 8px;border-radius:20px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.row{display:block}}
 </style>
 </head>
 <body>
+
 <header>
- <div class="brandWrap">
-  <div class="monogram">GS</div>
-  <div class="logo">Golden Screen<small>Kitchen Management</small></div>
- </div>
- <div class="actions">
-  <span id="roleBadge" class="tag hidden"></span>
-  <button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button>
- </div>
+ <div class="logo">GOLDEN CINEMA<small>KITCHEN MANAGEMENT</small></div>
+ <button id="logoutBtn" class="dark hidden" onclick="logout()">LOGOUT</button>
 </header>
 
 <div class="container">
-<div id="message"></div>
 
-<section id="loginPage" class="card">
- <h2>Kitchen Login</h2>
- <p>Theatre Email ಮತ್ತು Password ಬಳಸಿ Login ಮಾಡಿ.</p>
- <label>Email Address</label>
- <input id="email" type="email" placeholder="Email address">
- <label>Password</label>
+<section id="loginBox" class="card" style="max-width:430px;margin:40px auto">
+ <h2>THEATRE LOGIN</h2>
+ <label>THEATRE EMAIL</label>
+ <input id="email" type="email" placeholder="Theatre login email">
+ <label>PASSWORD</label>
  <input id="password" type="password" placeholder="Password">
- <button class="primary" style="width:100%" onclick="login()">Login</button>
+ <button style="width:100%" id="loginBtn" onclick="login()">LOGIN</button>
+ <div id="loginMsg"></div>
 </section>
 
-<section id="adminPage" class="card hidden">
- <h2>Select Theatre</h2>
- <label>Theatre</label>
- <select id="theatreSelect" onchange="adminSelectTheatre()">
-  <option value="">Select Theatre</option>
+<section id="staffBox" class="card hidden">
+ <h2>COUNTER STAFF ENTRY</h2>
+ <p id="theatreTitle"></p>
+ <label>SELECT COUNTER</label>
+ <select id="counterSelect">
+  <option value="">Select Counter</option>
  </select>
- <div id="adminCounterTools" class="hidden">
-  <hr style="margin:18px 0">
-  <h3>Admin Counter Management</h3>
-  <label>New Counter Name</label>
-  <input id="newCounterName" placeholder="Example: Counter 1">
-  <label>Counterನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವವರ ಹೆಸರು</label>
-  <input id="newCounterStaffName" placeholder="Example: Ravi">
-  <button class="primary" onclick="addCounter()">+ Add Counter</button>
-  <div id="adminCounterList"></div>
- </div>
+ <label>STAFF NAME</label>
+ <input id="staffName" placeholder="Enter your name">
+ <button style="width:100%" onclick="enterDashboard()">OPEN COUNTER DASHBOARD</button>
+ <div id="staffMsg"></div>
 </section>
 
-<section id="counterPage" class="hidden">
+<section id="dashboard" class="hidden">
  <div class="card">
-  <div class="topline">
-   <div><h2 id="welcomeTitle">THEATRE KITCHEN</h2><p id="welcomeSub">Choose your counter</p></div>
-   <span class="tag">Active Counters</span>
-  </div>
-  <div id="counterGrid" class="grid"></div>
-  <p id="noCounters" class="hidden">Admin ಇನ್ನೂ ಯಾವುದೇ Active Counter create ಮಾಡಿಲ್ಲ.</p>
+  <b id="welcome"></b>
+  <div style="font-size:12px;color:#777;margin-top:5px" id="counterInfo"></div>
  </div>
- <section id="deliveryAdminCard" class="card hidden">
-  <div class="topline">
-   <h2 style="display:flex;align-items:center;gap:9px">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:var(--red)"><path d="M14 17V6a1 1 0 0 0-1-1H2v11a1 1 0 0 0 1 1h1"/><path d="M14 9h4l3 3v4a1 1 0 0 1-1 1h-1"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>
-    Delivery Partner Management
-   </h2>
-   <span class="tag">Your Theatre</span>
-  </div>
-  <p>ನಿಮ್ಮ Theatreಗೆ Delivery Partners ಸೇರಿಸಿ. ಅವರ ID create ಮಾಡಿ, Activate ಅಥವಾ Deactivate ಮಾಡಬಹುದು.</p>
-  <label>Delivery Partner Name</label><input id="staffName" placeholder="Delivery Partner Name">
-  <label>Phone Number (Optional)</label><input id="staffPhone" type="tel" placeholder="Phone number">
-  <button class="primary" onclick="createDeliveryStaff()">+ Add Delivery Partner</button>
-  <hr style="margin:20px 0">
-  <div class="sectionTitle"><h2>Your Delivery Partners</h2><span class="tag">Partner List</span></div>
-  <div id="staffList"><p>Loading Delivery Partners...</p></div>
- </section>
-</section>
 
-<section id="counterMenuPage" class="hidden">
- <button class="secondary back" onclick="goCounters()">
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-  Back to Counters
- </button>
- <div class="card">
-  <h2 id="counterMenuTitle">COUNTER</h2>
-  <p id="counterStaffLabel">Counter Staff: Not assigned</p>
-  <p>ನಿಮಗೆ ಬೇಕಾದ ವಿಭಾಗ ಆಯ್ಕೆ ಮಾಡಿ.</p>
-  <div class="grid">
-   <div class="optionCard" onclick="openOrders()">
-    <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8"/><path d="M9 4H6a2 2 0 0 0-2 2v2h5"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></div>
-    <strong>Orders</strong><p>ಈ Counterಗೆ ಬಂದ Orders ನೋಡಿ ಮತ್ತು Ready ಮಾಡಿ.</p>
-   </div>
-   <div class="optionCard" onclick="openItems()">
-    <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16"/><path d="M5.5 9 7 19.2A2 2 0 0 0 9 21h6a2 2 0 0 0 2-1.8L18.5 9"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M12 13v3"/></svg></div>
-    <strong>Item Add / Remove</strong><p>Food Items ಸೇರಿಸಿ, Edit ಮಾಡಿ ಅಥವಾ Delete ಮಾಡಿ.</p>
-   </div>
-   <div class="optionCard" onclick="openCashHandover()">
-    <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg></div>
-    <strong>Cash Handover</strong><p>Delivery Partnerರಿಂದ Counterಗೆ ಬಂದಿರುವ Cash ನೋಡಿ ಮತ್ತು Receive Confirm ಮಾಡಿ.</p>
-   </div>
+ <div class="grid">
+  <div class="stat"><b id="newCount">0</b><small>New Orders</small></div>
+  <div class="stat"><b id="readyCount">0</b><small>Ready Orders</small></div>
+  <div class="stat"><b id="salesTotal">₹0</b><small>Total Order Sales</small></div>
+  <div class="stat"><b id="productCount">0</b><small>Food Items</small></div>
+ </div>
+
+ <div class="tabs" style="margin-top:18px">
+  <button class="active" onclick="showTab('orders',this)">ORDERS</button>
+  <button onclick="showTab('products',this)">FOOD MENU</button>
+  <button onclick="showTab('summary',this)">ITEM SUMMARY</button>
+ </div>
+
+ <div id="ordersTab">
+  <div class="card">
+   <h2>LIVE CUSTOMER ORDERS</h2>
+   <div id="ordersList">Loading orders...</div>
   </div>
  </div>
-</section>
 
-<section id="ordersPage" class="hidden">
- <button class="secondary back" onclick="goCounterMenu()">
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-  Back
- </button>
- <div class="card">
-  <div class="topline"><h2 id="ordersTitle">LIVE ORDERS</h2><span class="tag">Live</span></div>
-  <div class="sectionTitle">
-   <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg> Pending Preparation</h2>
-   <span class="tag">New + Preparing</span>
+ <div id="productsTab" class="hidden">
+  <div class="card">
+   <h2>ADD FOOD ITEM</h2>
+   <label>ITEM NAME</label>
+   <input id="pName" placeholder="Burger">
+   <label>PRICE (₹)</label>
+   <input id="pPrice" type="number" min="0" step="0.01" placeholder="100">
+   <label>FOOD IMAGE URL</label>
+   <input id="pImage" type="url" placeholder="https://example.com/food.jpg">
+   <label>COUNTER</label>
+   <select id="productCounter">
+    <option value="">Select Counter</option>
+   </select>
+   <button id="saveProductBtn" onclick="saveProduct()">SAVE FOOD ITEM</button>
+   <button id="cancelEditBtn" class="gray hidden" onclick="cancelEdit()">CANCEL EDIT</button>
+   <div id="productMsg"></div>
   </div>
-  <div class="summaryStats">
-   <div class="statBox"><strong id="activeOrderCount">0</strong><small>Active Orders</small></div>
-   <div class="statBox"><strong id="activeItemCount">0</strong><small>Items to Prepare</small></div>
+
+  <div class="card">
+   <h2>THEATRE FOOD MENU</h2>
+   <div id="productList">Loading...</div>
   </div>
-  <div id="foodSummaryGrid" class="foodSummaryGrid"><p>Loading summary...</p></div>
-  <hr style="margin:22px 0">
-  <div class="sectionTitle">
-   <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8"/><path d="M9 4H6a2 2 0 0 0-2 2v2h5"/></svg> Live Orders</h2>
-   <span class="tag">Pending</span>
-  </div>
-  <label>Filter Active Orders</label>
-  <select id="statusFilter" onchange="renderOrders()">
-   <option value="">All Active Orders</option><option value="New">New</option><option value="Preparing">Preparing</option>
-  </select>
-  <div id="orderList"><p>Orders loading...</p></div>
-  <div class="readyPanel">
-   <div class="sectionTitle">
-    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Ready for Delivery</h2>
-    <span class="tag" id="readyOrderCount">0 Ready</span>
-   </div>
-   <div id="readyOrderList"><p>No ready orders.</p></div>
+ </div>
+
+ <div id="summaryTab" class="hidden">
+  <div class="card">
+   <h2>TOTAL ITEMS TO PREPARE</h2>
+   <p style="font-size:12px;color:#777">Active ordersನಲ್ಲಿ ಇರುವ ಒಟ್ಟು item quantity.</p>
+   <div id="itemSummary">No active orders</div>
   </div>
  </div>
 </section>
 
-<section id="cashHandoverPage" class="hidden">
- <button class="secondary back" onclick="goCounterMenu()">
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-  Back
- </button>
- <div class="card">
-  <div class="topline">
-   <h2 style="display:flex;align-items:center;gap:9px">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:var(--red)"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg>
-    Cash Handover
-   </h2>
-   <span class="tag">Counter Cash</span>
-  </div>
-  <p id="cashCounterTitle">Delivery Partnerರಿಂದ Counterಗೆ ಬರಬೇಕಾದ ಹಣ.</p>
-  <div class="summaryStats">
-   <div class="statBox"><strong id="cashPendingTotal">₹0</strong><small>Total Cash Pending</small></div>
-   <div class="statBox"><strong id="cashPendingCount">0</strong><small>Pending Orders</small></div>
-  </div>
-  <div id="cashHandoverList"><div class="emptyOrders">Loading Cash Details...</div></div>
- </div>
-</section>
-
-<section id="itemsPage" class="hidden">
- <button class="secondary back" onclick="goCounterMenu()">
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-  Back
- </button>
- <section class="card">
-  <div class="topline"><h2 id="itemsTitle">FOOD ITEMS</h2><span class="tag">Menu Management</span></div>
-  <button class="primary" onclick="showItemForm()">+ Add New Item</button>
-  <div id="itemList"><p>Loading items...</p></div>
- </section>
- <section id="itemFormCard" class="card hidden">
-  <h2 id="formTitle">Add Food Item</h2><input type="hidden" id="editItemId">
-  <label>Item Name</label><input id="itemName" placeholder="Example: Water Bottle">
-  <label>Description</label><textarea id="itemDescription" placeholder="Item details"></textarea>
-  <div class="grid">
-   <div><label>Price (₹)</label><input id="itemPrice" type="number" min="1" placeholder="40"></div>
-   <div><label>Availability</label><select id="itemActive"><option value="true">Available</option><option value="false">Out of Stock</option></select></div>
-  </div>
-  <label>Food Photo</label><input id="itemImage" type="file" accept="image/*" onchange="previewImage()">
-  <img id="imagePreview" class="preview hidden" alt="Food preview">
-  <div class="actions">
-   <button id="saveBtn" class="primary" onclick="saveItem()">Save Item</button>
-   <button class="secondary" onclick="hideItemForm()">Cancel</button>
-  </div>
- </section>
-</section>
 </div>
-<footer>Golden Screen • Premium Kitchen Management</footer>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 
 <script>
 const firebaseConfig={
@@ -484,1479 +152,338 @@ const firebaseConfig={
 };
 
 firebase.initializeApp(firebaseConfig);
-
 const auth=firebase.auth();
 const db=firebase.firestore();
-const storage=firebase.storage();
-
-const ADMIN_UID="CZWt9YYU84Q1upwxkDwIvQHQoR92";
 
 let currentUser=null;
-let userRole="";
-let selectedTheatreId="";
-let selectedTheatreName="";
-let selectedCounterId="";
-let selectedCounterName="";
-let selectedCounterStaffName="";
+let theatreId=null;
+let theatre=null;
+let counterId=null;
+let counterName="";
+let staffName="";
+let products=[];
+let orders=[];
+let editingId=null;
+let stopProducts=null;
+let stopOrders=null;
+let stopCounters=null;
+let counters=[];
 
-let theatreList=[];
-let counterList=[];
-let itemList=[];
-let orderList=[];
-let allTheatreOrders=[];
-let currentImageUrl="";
-
-let counterListener=null;
-let itemListener=null;
-let orderListener=null;
-let staffListener=null;
-let cashListener=null;
-
-let cashHandoverOrders=[];
-
-let autoAssignRunning=false;
-let assignTimer=null;
-
-const $=id=>document.getElementById(id);
-
-/* PREMIUM ICON SET */
-const ICON_PLATE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.2"/></svg>';
-const ICON_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
-const ICON_TRUCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17V6a1 1 0 0 0-1-1H2v11a1 1 0 0 0 1 1h1"/><path d="M14 9h4l3 3v4a1 1 0 0 1-1 1h-1"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>';
-const ICON_ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>';
-
-/* SCROLL TAP GUARD */
-let isScrolling=false;
-let scrollTimer=null;
-window.addEventListener("scroll",()=>{
- isScrolling=true;
- clearTimeout(scrollTimer);
- scrollTimer=setTimeout(()=>{isScrolling=false;},140);
-},{passive:true});
-document.addEventListener("click",event=>{
- if(!isScrolling) return;
- const tag=event.target.tagName;
- if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA") return;
- event.stopPropagation();
-},true);
-
-/* COMMON FUNCTIONS */
-
-function msg(message,type="ok"){
- const el=$("message");
- el.textContent=message;
- el.className=type;
- el.style.display="block";
- window.scrollTo({top:0,behavior:"smooth"});
- setTimeout(()=>{el.style.display="none";},5000);
+function msg(id,text,type="ok"){
+ const el=document.getElementById(id);
+ el.className="msg "+type;
+ el.textContent=text;
 }
 
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function login(){
- const email=$("email").value.trim();
- const password=$("password").value;
- if(!email||!password){
-  msg("Email ಮತ್ತು Password ನಮೂದಿಸಿ.","err");
-  return;
- }
- auth.signInWithEmailAndPassword(email,password)
-  .catch(e=>msg(e.message,"err"));
-}
-
-function logout(){auth.signOut();}
-
-function stopListeners(){
- [
-  counterListener,itemListener,orderListener,
-  staffListener,cashListener
- ].forEach(fn=>{if(fn)fn();});
-
- counterListener=null;
- itemListener=null;
- orderListener=null;
- staffListener=null;
- cashListener=null;
- cashHandoverOrders=[];
-
- if(assignTimer){
-  clearTimeout(assignTimer);
-  assignTimer=null;
+async function login(){
+ const email=document.getElementById("email").value.trim().toLowerCase();
+ const password=document.getElementById("password").value;
+ if(!email||!password){msg("loginMsg","Email ಮತ್ತು Password ನಮೂದಿಸಿ.","err");return;}
+ const btn=document.getElementById("loginBtn");
+ btn.disabled=true;btn.textContent="CONNECTING...";
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+ }catch(e){
+  console.error(e);msg("loginMsg",e.code+" : "+e.message,"err");
+ }finally{
+  btn.disabled=false;btn.textContent="LOGIN";
  }
 }
-
-function hideAllPages(){
- [
-  "loginPage","adminPage","counterPage","counterMenuPage",
-  "ordersPage","itemsPage","cashHandoverPage"
- ].forEach(id=>$(id).classList.add("hidden"));
-}
-
-function showPage(id){
- hideAllPages();
- $(id).classList.remove("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function setRoute(page){
- const url=new URL(location.href);
- url.searchParams.set("page",page);
- url.searchParams.set("counterId",selectedCounterId);
- history.pushState({},"",url);
-}
-
-function goCounters(){
- stopListeners();
- selectedCounterId="";
- selectedCounterName="";
- selectedCounterStaffName="";
- setRoute("counters");
- loadCounters();
- showPage("counterPage");
-}
-
-function goCounterMenu(){
- stopListeners();
- setRoute("counter");
- $("counterMenuTitle").textContent=selectedCounterName;
- $("counterStaffLabel").textContent=
-  "Counter Staff: "+(selectedCounterStaffName||"Not assigned");
- showPage("counterMenuPage");
-}
-
-function openOrders(){
- setRoute("orders");
- $("ordersTitle").textContent=selectedCounterName+" - ORDERS";
- showPage("ordersPage");
- loadOrders();
-}
-
-function openItems(){
- setRoute("items");
- $("itemsTitle").textContent=selectedCounterName+" - FOOD ITEMS";
- showPage("itemsPage");
- loadItems();
-}
-
-function openCounter(id){
- const c=counterList.find(x=>x.id===id);
- if(!c)return;
-
- selectedCounterId=id;
- selectedCounterName=c.name||"Counter";
- selectedCounterStaffName=c.counterStaffName||"";
-
- $("counterMenuTitle").textContent=selectedCounterName;
- $("counterStaffLabel").textContent=
-  "Counter Staff: "+(selectedCounterStaffName||"Not assigned");
-
- setRoute("counter");
- showPage("counterMenuPage");
-}
-
-function resetState(){
- stopListeners();
- selectedTheatreId="";
- selectedTheatreName="";
- selectedCounterId="";
- selectedCounterName="";
- selectedCounterStaffName="";
- theatreList=[];
- counterList=[];
- itemList=[];
- orderList=[];
- allTheatreOrders=[];
-}
-
-
-/* AUTHENTICATION */
 
 auth.onAuthStateChanged(async user=>{
- resetState();
+ stopListeners();
  currentUser=user;
+ document.getElementById("loginBox").classList.toggle("hidden",!!user);
+ document.getElementById("logoutBtn").classList.toggle("hidden",!user);
+ document.getElementById("staffBox").classList.add("hidden");
+ document.getElementById("dashboard").classList.add("hidden");
+ if(user)await loadTheatre();
+});
 
- $("logoutBtn").classList.toggle("hidden",!user);
- $("roleBadge").classList.add("hidden");
-
- if(!user){
-  userRole="";
-  $("deliveryAdminCard").classList.add("hidden");
-  showPage("loginPage");
-  return;
- }
-
+async function loadTheatre(){
  try{
-  if(user.uid===ADMIN_UID){
-   userRole="admin";
-   $("roleBadge").textContent="ADMIN LOGIN";
-   $("roleBadge").classList.remove("hidden");
-   await loadTheatres();
-   showPage("adminPage");
-   return;
-  }
-
-  userRole="theatre";
-  $("roleBadge").textContent="THEATRE LOGIN";
-  $("roleBadge").classList.remove("hidden");
-
-  const snap=await db.collection("theatres")
-   .where("ownerUid","==",user.uid)
-   .limit(1)
-   .get();
+  const snap=await db.collection("food_theatres")
+   .where("ownerEmail","==",currentUser.email.toLowerCase()).limit(1).get();
 
   if(snap.empty){
-   msg("ಈ Loginಗೆ Theatre link ಆಗಿಲ್ಲ. Adminರನ್ನು ಸಂಪರ್ಕಿಸಿ.","err");
    await auth.signOut();
+   msg("loginMsg","ಈ emailಗೆ Theatre registration ಸಿಗಲಿಲ್ಲ. Super Admin ಪರಿಶೀಲಿಸಿ.","err");
    return;
   }
 
   const doc=snap.docs[0];
-  const theatre={id:doc.id,...doc.data()};
-
-  if(theatre.active===false){
-   msg("Theatre account inactive ಆಗಿದೆ.","err");
+  theatreId=doc.id;
+  theatre=doc.data();
+  if(theatre.active!==true){
    await auth.signOut();
+   msg("loginMsg","ಈ Theatre account inactive ಆಗಿದೆ.","err");
    return;
   }
 
-  selectedTheatreId=theatre.id;
-  selectedTheatreName=theatre.name||"Theatre";
-
-  $("welcomeTitle").textContent=selectedTheatreName;
-  $("welcomeSub").textContent="ನಿಮ್ಮ Counter ಆಯ್ಕೆ ಮಾಡಿ";
-  $("deliveryAdminCard").classList.remove("hidden");
-
+  document.getElementById("theatreTitle").textContent=theatre.name+" - "+(theatre.address||"");
+  document.getElementById("staffBox").classList.remove("hidden");
   loadCounters();
-  loadDeliveryStaff();
-  showPage("counterPage");
-
  }catch(e){
-  msg("Login error: "+e.message,"err");
+  console.error(e);
+  await auth.signOut().catch(()=>{});
+  msg("loginMsg","Theatre access failed: "+e.message,"err");
  }
-});
-
-
-/* THEATRE MANAGEMENT */
-
-async function loadTheatres(){
- const snap=await db.collection("theatres").get();
-
- theatreList=snap.docs.map(d=>({
-  id:d.id,...d.data()
- })).filter(t=>t.active!==false);
-
- $("theatreSelect").innerHTML=
-  '<option value="">Select Theatre</option>'+
-  theatreList.map(t=>
-   `<option value="${safe(t.id)}">${safe(t.name||t.id)}</option>`
-  ).join("");
 }
-
-async function adminSelectTheatre(){
- const id=$("theatreSelect").value;
- const theatre=theatreList.find(t=>t.id===id);
-
- stopListeners();
- selectedTheatreId=id;
- selectedTheatreName=theatre?.name||"";
- selectedCounterId="";
- selectedCounterName="";
- selectedCounterStaffName="";
-
- $("adminCounterTools").classList.toggle("hidden",!id);
- $("deliveryAdminCard").classList.toggle("hidden",!id);
-
- if(!id){
-  showPage("adminPage");
-  return;
- }
-
- $("welcomeTitle").textContent=selectedTheatreName;
- $("welcomeSub").textContent="ನಿಮ್ಮ Counter ಆಯ್ಕೆ ಮಾಡಿ";
-
- loadCounters();
- loadDeliveryStaff();
- showPage("counterPage");
-}
-
-
-/* COUNTERS */
 
 function loadCounters(){
- if(!selectedTheatreId)return;
- if(counterListener)counterListener();
-
- counterListener=db.collection("theatres")
-  .doc(selectedTheatreId)
-  .collection("counters")
-  .onSnapshot(snap=>{
-   counterList=snap.docs.map(d=>({
-    id:d.id,...d.data()
-   })).filter(c=>c.active!==false);
-
-   renderCounters();
-   if(userRole==="admin")renderAdminCounters();
-
-  },e=>msg("Counter load error: "+e.message,"err"));
-}
-
-function renderCounters(){
- const box=$("counterGrid");
-
- if(!counterList.length){
-  box.innerHTML="";
-  $("noCounters").classList.remove("hidden");
-  return;
- }
-
- $("noCounters").classList.add("hidden");
-
- box.innerHTML=counterList.map(c=>`
-  <div class="counterCard" onclick="openCounter('${safe(c.id)}')">
-   <div class="counterIcon">${ICON_PLATE}</div>
-   <strong>${safe(c.name||"Counter")}</strong>
-   <small>Staff: ${safe(c.counterStaffName||"Not assigned")}</small>
-   <small class="openLink">Open Counter ${ICON_ARROW}</small>
-  </div>
- `).join("");
-}
-
-
-/* ADD COUNTER WITH STAFF NAME */
-
-async function addCounter(){
- if(userRole!=="admin"||!selectedTheatreId)return;
-
- const name=$("newCounterName").value.trim();
- const staffName=$("newCounterStaffName").value.trim();
-
- if(!name){
-  msg("Counter Name ನಮೂದಿಸಿ.","err");
-  return;
- }
-
- if(!staffName){
-  msg("Counterನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವವರ ಹೆಸರು ನಮೂದಿಸಿ.","err");
-  return;
- }
-
- try{
-  await db.collection("theatres")
-   .doc(selectedTheatreId)
-   .collection("counters")
-   .add({
-    name:name,
-    counterStaffName:staffName,
-    active:true,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
-
-  $("newCounterName").value="";
-  $("newCounterStaffName").value="";
-  msg("Counter ಮತ್ತು Staff Name ಯಶಸ್ವಿಯಾಗಿ ಸೇರಿಸಲಾಗಿದೆ.");
-
- }catch(e){
-  msg("Counter add error: "+e.message,"err");
- }
-}
-
-
-/* ADMIN COUNTER LIST */
-
-function renderAdminCounters(){
- if(userRole!=="admin")return;
-
- $("adminCounterList").innerHTML=counterList.map(c=>`
-  <div class="card" style="padding:14px;margin-top:10px">
-   <div class="topline">
-    <div>
-     <strong style="font-family:var(--display);font-size:16px;font-weight:800;letter-spacing:-.02em">${safe(c.name||"Counter")}</strong>
-     <div class="smallText">
-      STAFF: ${safe(c.counterStaffName||"Not assigned")}
-     </div>
-    </div>
-    <div class="actions">
-     <button class="secondary"
-      onclick="renameCounter('${safe(c.id)}')">
-      Edit Counter
-     </button>
-     <button class="danger"
-      onclick="deleteCounter('${safe(c.id)}')">
-      Delete
-     </button>
-    </div>
-   </div>
-  </div>
- `).join("");
-}
-
-
-/* EDIT COUNTER NAME AND STAFF NAME */
-
-async function renameCounter(id){
- if(userRole!=="admin")return;
-
- const c=counterList.find(x=>x.id===id);
- if(!c)return;
-
- const name=prompt("Counter Name:",c.name||"");
- if(name===null||!name.trim())return;
-
- const staffName=prompt(
-  "ಈ Counterನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವವರ ಹೆಸರು:",
-  c.counterStaffName||""
- );
-
- if(staffName===null||!staffName.trim())return;
-
- try{
-  await db.collection("theatres")
-   .doc(selectedTheatreId)
-   .collection("counters")
-   .doc(id)
-   .update({
-    name:name.trim(),
-    counterStaffName:staffName.trim(),
-    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
-
-  msg("Counter ಮತ್ತು Staff Name update ಆಗಿದೆ.");
-
- }catch(e){
-  msg("Counter update error: "+e.message,"err");
- }
-}
-
-async function deleteCounter(id){
- if(userRole!=="admin")return;
-
- const c=counterList.find(x=>x.id===id);
- if(!c||!confirm((c.name||"Counter")+" delete ಮಾಡಬೇಕೇ?"))return;
-
- try{
-  await db.collection("theatres")
-   .doc(selectedTheatreId)
-   .collection("counters")
-   .doc(id)
-   .delete();
-
-  msg("Counter deleted.");
-
- }catch(e){
-  msg(e.message,"err");
- }
-}
-
-
-/* DELIVERY PARTNER MANAGEMENT */
-
-function canManageDelivery(){
- return (userRole==="admin"||userRole==="theatre")&&!!selectedTheatreId;
-}
-
-function makeDeliveryId(){
- return "GS"+Math.floor(1000+Math.random()*9000);
-}
-
-async function createDeliveryStaff(){
- if(!canManageDelivery()){
-  msg("ನಿಮ್ಮ Theatre login ಅಗತ್ಯ.","err");
-  return;
- }
-
- const name=$("staffName").value.trim();
- const phone=$("staffPhone").value.trim();
-
- if(!name){
-  msg("Delivery Partner Name ನಮೂದಿಸಿ.","err");
-  return;
- }
-
- try{
-  let id="";
-  let created=false;
-
-  for(let n=0;n<15;n++){
-   id=makeDeliveryId();
-   const ref=db.collection("delivery_staff").doc(id);
-   const snap=await ref.get();
-
-   if(!snap.exists){
-    await ref.set({
-     deliveryId:id,
-     name,
-     phone,
-     theatreId:selectedTheatreId,
-     theatreName:selectedTheatreName,
-     active:true,
-     uid:null,
-     createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-    created=true;
-    break;
-   }
-  }
-
-  if(!created)throw new Error("Unique ID create ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
-
-  $("staffName").value="";
-  $("staffPhone").value="";
-  msg("Delivery Partner ID Created: "+id);
-
- }catch(e){
-  msg("Delivery Partner create error: "+e.message,"err");
- }
-}
-
-function loadDeliveryStaff(){
- if(!canManageDelivery())return;
- if(staffListener)staffListener();
-
- $("staffList").innerHTML="<p>Loading Delivery Partners...</p>";
-
- staffListener=db.collection("delivery_staff")
-  .where("theatreId","==",selectedTheatreId)
-  .onSnapshot(snap=>{
-   const staff=snap.docs.map(d=>({
-    id:d.id,...d.data()
-   }));
-
-   $("staffList").innerHTML=staff.length
-    ?staff.map(s=>`
-     <div class="staffRow">
-      <div class="topline">
-       <strong>${safe(s.name||"Delivery Partner")}</strong>
-       <span class="tag ${s.active===false?"off":""}">
-        ${s.active===false?"INACTIVE":"ACTIVE"}
-       </span>
-      </div>
-      <div class="smallText" style="margin-top:8px">
-       DELIVERY ID: <b>${safe(s.id)}</b><br>
-       Phone: ${safe(s.phone||"Not added")}<br>
-       Account: ${s.uid?"CLAIMED / LOGIN DONE":"NOT CLAIMED - LOGIN REQUIRED"}
-      </div>
-      <div class="actions" style="margin-top:10px">
-       <button class="secondary" onclick="copyDeliveryId('${safe(s.id)}')">Copy ID</button>
-       <button class="${s.active===false?"ready":"danger"}"
-        onclick="toggleDeliveryStaff('${safe(s.id)}',${s.active===false})">
-        ${s.active===false?"Activate":"Deactivate"}
-       </button>
-      </div>
-     </div>
-    `).join("")
-    :"<div class='emptyOrders'>ಇನ್ನೂ Delivery Partners ಸೇರಿಸಿಲ್ಲ. + Add Delivery Partner ಒತ್ತಿ.</div>";
-
-  },e=>msg("Delivery Partner list error: "+e.message,"err"));
-}
-
-function copyDeliveryId(id){
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(id)
-   .then(()=>msg("Delivery ID copied: "+id))
-   .catch(()=>msg("Delivery ID: "+id));
- }else{
-  msg("Delivery ID: "+id);
- }
-}
-
-async function toggleDeliveryStaff(id,activate){
- if(!canManageDelivery())return;
-
- if(!confirm(
-  activate
-   ?"ಈ Delivery Partner ಅನ್ನು Activate ಮಾಡಬೇಕೇ?"
-   :"ಈ Delivery Partner ಅನ್ನು Deactivate ಮಾಡಬೇಕೇ?"
- ))return;
-
- try{
-  await db.collection("delivery_staff").doc(id).update({
-   active:activate,
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+ if(stopCounters)stopCounters();
+ stopCounters=db.collection("food_counters")
+ .where("theatreId","==",theatreId)
+ .onSnapshot(snap=>{
+  counters=snap.docs.map(d=>({id:d.id,...d.data()}));
+  const select=document.getElementById("counterSelect");
+  const productSelect=document.getElementById("productCounter");
+  select.innerHTML='<option value="">Select Counter</option>';
+  productSelect.innerHTML='<option value="">Select Counter</option>';
+  counters.forEach(c=>{
+   if(c.active===false)return;
+   const o1=new Option(c.name,c.id);
+   const o2=new Option(c.name,c.id);
+   select.add(o1);productSelect.add(o2);
   });
+ },e=>msg("staffMsg","Counter load error: "+e.message,"err"));
+}
 
-  msg(activate?"Delivery Partner Activated.":"Delivery Partner Deactivated.");
-
- }catch(e){
-  msg("Delivery Partner update error: "+e.message,"err");
+function enterDashboard(){
+ counterId=document.getElementById("counterSelect").value;
+ staffName=document.getElementById("staffName").value.trim();
+ if(!counterId||!staffName){
+  msg("staffMsg","Counter ಮತ್ತು Staff Name ನಮೂದಿಸಿ.","err");return;
  }
+ const c=counters.find(x=>x.id===counterId);
+ counterName=c?c.name:"Counter";
+ document.getElementById("welcome").textContent="Welcome, "+staffName;
+ document.getElementById("counterInfo").textContent=theatre.name+" / "+counterName;
+ document.getElementById("staffBox").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ startListeners();
 }
 
-
-/* FOOD ITEMS */
-
-function showItemForm(){
- resetForm();
- $("itemFormCard").classList.remove("hidden");
- $("itemFormCard").scrollIntoView({behavior:"smooth"});
-}
-
-function hideItemForm(){
- $("itemFormCard").classList.add("hidden");
- resetForm();
-}
-
-function loadItems(){
- if(itemListener)itemListener();
-
- $("itemList").innerHTML="<p>Loading items...</p>";
-
- itemListener=db.collection("theatres")
-  .doc(selectedTheatreId)
-  .collection("food_items")
-  .where("counterId","==",selectedCounterId)
+function startListeners(){
+ stopListeners();
+ stopProducts=db.collection("food_products")
+  .where("theatreId","==",theatreId)
   .onSnapshot(snap=>{
-   itemList=snap.docs.map(d=>({
-    id:d.id,...d.data()
-   }));
-   renderItems();
-  },e=>msg("Food items load error: "+e.message,"err"));
+   products=snap.docs.map(d=>({id:d.id,...d.data()}));
+   renderProducts();
+   document.getElementById("productCount").textContent=products.filter(p=>p.active!==false).length;
+  },e=>console.error("Product listener",e));
+
+ stopOrders=db.collection("food_orders")
+  .where("theatreId","==",theatreId)
+  .onSnapshot(snap=>{
+   orders=snap.docs.map(d=>({id:d.id,...d.data()}));
+   renderOrders();
+   renderSummary();
+  },e=>{
+   console.error("Order listener",e);
+   document.getElementById("ordersList").textContent="Order loading failed: "+e.message;
+  });
 }
 
-function renderItems(){
- if(!itemList.length){
-  $("itemList").innerHTML="<p>ಈ Counterನಲ್ಲಿ ಇನ್ನೂ Items ಇಲ್ಲ. Add New Item click ಮಾಡಿ.</p>";
-  return;
- }
-
- $("itemList").innerHTML=itemList.map(p=>`
-  <div class="item">
-   <img src="${safe(p.imageUrl||"")}" onerror="this.style.display='none'" alt="Food">
-   <div class="itemInfo">
-    <strong>${safe(p.name||"Food Item")}</strong>
-    <small>${safe(p.description||"")}</small>
-    <div class="price">₹${Number(p.price||0)}</div>
-    <span class="tag ${p.active===true?"":"off"}" style="margin-top:8px">
-     ${p.active===true?"AVAILABLE":"OUT OF STOCK"}
-    </span>
-   </div>
-   <div class="actions">
-    <button class="secondary" onclick="editItem('${safe(p.id)}')">Edit</button>
-    <button class="danger" onclick="deleteItem('${safe(p.id)}')">Delete</button>
-   </div>
-  </div>
- `).join("");
+function stopListeners(){
+ if(stopProducts){stopProducts();stopProducts=null;}
+ if(stopOrders){stopOrders();stopOrders=null;}
+ if(stopCounters){stopCounters();stopCounters=null;}
 }
 
-function previewImage(){
- const file=$("itemImage").files[0];
- const preview=$("imagePreview");
-
- if(!file){
-  preview.classList.add("hidden");
-  return;
- }
-
- if(!file.type.startsWith("image/")){
-  msg("Image file ಮಾತ್ರ ಆಯ್ಕೆ ಮಾಡಿ.","err");
-  $("itemImage").value="";
-  return;
- }
-
- if(file.size>5*1024*1024){
-  msg("Photo size 5 MB ಒಳಗೆ ಇರಬೇಕು.","err");
-  $("itemImage").value="";
-  return;
- }
-
- preview.src=URL.createObjectURL(file);
- preview.classList.remove("hidden");
+function showTab(tab,button){
+ ["orders","products","summary"].forEach(x=>{
+  document.getElementById(x+"Tab").classList.toggle("hidden",x!==tab);
+ });
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
 }
 
-async function saveItem(){
- if(!selectedTheatreId||!selectedCounterId)return;
+function renderProducts(){
+ const el=document.getElementById("productList");
+ if(!products.length){el.textContent="No food items added.";return;}
+ el.innerHTML="";
+ products.forEach(p=>{
+  const wrap=document.createElement("div");wrap.className="product";
+  const img=document.createElement("img");
+  img.src=p.image||"https://placehold.co/100?text=Food";
+  img.onerror=()=>img.src="https://placehold.co/100?text=Food";
+  const info=document.createElement("div");info.className="productInfo";
+  const title=document.createElement("b");title.textContent=p.name||"Food";
+  const price=document.createElement("small");price.textContent="₹"+Number(p.price||0)+" • "+(p.active===false?"OUT OF STOCK":"AVAILABLE");
+  const counter=document.createElement("small");
+  const c=counters.find(x=>x.id===p.counterId);
+  counter.textContent=" • "+(c?c.name:"No counter");
+  const actions=document.createElement("div");actions.className="actions";
+  const edit=document.createElement("button");edit.className="dark";edit.textContent="EDIT";edit.onclick=()=>editProduct(p.id);
+  const toggle=document.createElement("button");toggle.className=p.active===false?"green":"orange";
+  toggle.textContent=p.active===false?"ENABLE":"OUT OF STOCK";
+  toggle.onclick=()=>toggleProduct(p);
+  const remove=document.createElement("button");remove.className="gray";remove.textContent="REMOVE";remove.onclick=()=>removeProduct(p.id);
+  actions.append(edit,toggle,remove);
+  info.append(title,price,counter,actions);
+  wrap.append(img,info);el.append(wrap);
+ });
+}
 
- const id=$("editItemId").value;
- const name=$("itemName").value.trim();
- const description=$("itemDescription").value.trim();
- const price=Number($("itemPrice").value);
- const active=$("itemActive").value==="true";
- const file=$("itemImage").files[0];
+async function saveProduct(){
+ const name=document.getElementById("pName").value.trim();
+ const price=Number(document.getElementById("pPrice").value);
+ const image=document.getElementById("pImage").value.trim();
+ const productCounterId=document.getElementById("productCounter").value;
 
- if(!name||!Number.isFinite(price)||price<=0){
-  msg("Item Name ಮತ್ತು ಸರಿಯಾದ Price ನಮೂದಿಸಿ.","err");
-  return;
+ if(!name||!Number.isFinite(price)||price<=0||!productCounterId){
+  msg("productMsg","Item name, valid price ಮತ್ತು counter ಆಯ್ಕೆಮಾಡಿ.","err");return;
  }
 
- const btn=$("saveBtn");
+ const btn=document.getElementById("saveProductBtn");
  btn.disabled=true;
- btn.textContent="SAVING...";
-
  try{
-  let imageUrl=currentImageUrl;
-
-  if(file){
-   if(!file.type.startsWith("image/")||file.size>5*1024*1024){
-    throw new Error("Image 5 MB ಒಳಗೆ ಇರಬೇಕು.");
-   }
-
-   const fileName=Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-   const ref=storage.ref().child("theatreFood/"+selectedTheatreId+"/"+fileName);
-   const upload=await ref.put(file);
-   imageUrl=await upload.ref.getDownloadURL();
-  }
-
   const data={
-   name,description,price,active,imageUrl,
-   counterId:selectedCounterId,
-   counterName:selectedCounterName,
-   theatreId:selectedTheatreId,
-   theatreName:selectedTheatreName,
+   theatreId,
+   counterId:productCounterId,
+   name,price,image,
+   active:true,
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   };
-
-  const ref=db.collection("theatres")
-   .doc(selectedTheatreId)
-   .collection("food_items");
-
-  if(id){
-   await ref.doc(id).update(data);
-   msg("Food item updated.");
+  if(editingId){
+   await db.collection("food_products").doc(editingId).update(data);
+   msg("productMsg","Food item updated successfully.");
   }else{
    data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-   await ref.add(data);
-   msg("New food item added.");
+   data.createdBy=currentUser.uid;
+   await db.collection("food_products").add(data);
+   msg("productMsg","Food item added successfully.");
   }
-
-  hideItemForm();
-
+  cancelEdit();
  }catch(e){
-  msg("Save error: "+e.message,"err");
- }finally{
-  btn.disabled=false;
-  btn.textContent="SAVE ITEM";
- }
+  console.error(e);msg("productMsg","Save failed: "+e.message,"err");
+ }finally{btn.disabled=false;}
 }
 
-function editItem(id){
- const p=itemList.find(x=>x.id===id);
- if(!p)return;
-
- $("editItemId").value=id;
- $("itemName").value=p.name||"";
- $("itemDescription").value=p.description||"";
- $("itemPrice").value=p.price||"";
- $("itemActive").value=String(p.active===true);
- currentImageUrl=p.imageUrl||"";
-
- if(currentImageUrl){
-  $("imagePreview").src=currentImageUrl;
-  $("imagePreview").classList.remove("hidden");
- }else{
-  $("imagePreview").classList.add("hidden");
- }
-
- $("formTitle").textContent="EDIT FOOD ITEM";
- $("itemFormCard").classList.remove("hidden");
- $("itemFormCard").scrollIntoView({behavior:"smooth"});
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ editingId=id;
+ document.getElementById("pName").value=p.name||"";
+ document.getElementById("pPrice").value=p.price||"";
+ document.getElementById("pImage").value=p.image||"";
+ document.getElementById("productCounter").value=p.counterId||"";
+ document.getElementById("saveProductBtn").textContent="UPDATE ITEM";
+ document.getElementById("cancelEditBtn").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-async function deleteItem(id){
- const p=itemList.find(x=>x.id===id);
- if(!p||!confirm((p.name||"Food Item")+" Delete ಮಾಡಬೇಕೇ?"))return;
+function cancelEdit(){
+ editingId=null;
+ ["pName","pPrice","pImage"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("productCounter").value="";
+ document.getElementById("saveProductBtn").textContent="SAVE FOOD ITEM";
+ document.getElementById("cancelEditBtn").classList.add("hidden");
+}
 
+async function toggleProduct(p){
  try{
-  await db.collection("theatres")
-   .doc(selectedTheatreId)
-   .collection("food_items")
-   .doc(id)
-   .delete();
-
-  msg("Food item deleted.");
-
- }catch(e){
-  msg("Delete error: "+e.message,"err");
- }
+  await db.collection("food_products").doc(p.id).update({
+   active:p.active===false,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+ }catch(e){msg("productMsg",e.message,"err");}
 }
 
-function resetForm(){
- $("editItemId").value="";
- $("itemName").value="";
- $("itemDescription").value="";
- $("itemPrice").value="";
- $("itemActive").value="true";
- $("itemImage").value="";
- $("imagePreview").classList.add("hidden");
- $("formTitle").textContent="ADD FOOD ITEM";
- currentImageUrl="";
-}
- /* LIVE ORDERS */
-
-function loadOrders(){
- if(orderListener)orderListener();
-
- $("orderList").innerHTML="<p>Orders loading...</p>";
-
- orderListener=db.collection("food_orders")
-  .where("theatreId","==",selectedTheatreId)
-  .onSnapshot(snap=>{
-   allTheatreOrders=snap.docs.map(d=>({
-    id:d.id,...d.data()
-   }));
-
-   orderList=allTheatreOrders.filter(order=>{
-    if(order.counterId)return order.counterId===selectedCounterId;
-
-    return Array.isArray(order.items)&&
-     order.items.some(i=>i.counterId===selectedCounterId);
-   });
-
-   orderList.sort((a,b)=>
-    timestampMs(b.createdAt)-timestampMs(a.createdAt)
-   );
-
-   renderOrders();
-   runAutoAssignment();
-
-  },e=>msg("Orders load error: "+e.message,"err"));
-}
-
-function getCounterItems(order){
- const items=Array.isArray(order.items)?order.items:[];
- return items.filter(item=>
-  !item.counterId||item.counterId===selectedCounterId
- );
-}
-
-function getOrderQuantity(order){
- return (Array.isArray(order.items)?order.items:[])
-  .reduce((sum,item)=>
-   sum+Math.max(0,Number(item.quantity||item.qty||1)),0
-  );
+async function removeProduct(id){
+ if(!confirm("ಈ Food Item delete ಮಾಡಬೇಕೇ?"))return;
+ try{
+  await db.collection("food_products").doc(id).delete();
+ }catch(e){msg("productMsg",e.message,"err");}
 }
 
 function renderOrders(){
- const activeOrders=orderList.filter(o=>
-  ["New","Preparing"].includes(o.status||"New")
- );
+ const el=document.getElementById("ordersList");
+ const active=orders.filter(o=>!["delivered","cancelled"].includes(o.orderStatus));
+ const fresh=active.filter(o=>o.orderStatus==="pending");
+ const ready=active.filter(o=>o.orderStatus==="ready");
+ document.getElementById("newCount").textContent=fresh.length;
+ document.getElementById("readyCount").textContent=ready.length;
+ document.getElementById("salesTotal").textContent="₹"+orders.reduce((s,o)=>s+Number(o.totalAmount||0),0).toFixed(2);
 
- const readyOrders=orderList.filter(o=>
-  (o.status||"New")==="Ready"
- );
+ if(!active.length){el.textContent="No active orders.";return;}
+ el.innerHTML="";
+ active.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ active.forEach(o=>{
+  const box=document.createElement("div");box.className="order";
+  const top=document.createElement("div");top.className="orderTop";
+  const heading=document.createElement("b");
+  heading.textContent="Seat "+o.seatNumber+" / Screen "+o.screenId;
+  const badge=document.createElement("span");badge.className="badge";badge.textContent=(o.orderStatus||"pending").toUpperCase();
+  top.append(heading,badge);
 
- const totals={};
- let totalQuantity=0;
-
- activeOrders.forEach(order=>
-  getCounterItems(order).forEach(item=>{
-   const name=(item.name||item.itemName||"Food Item").trim();
-   const qty=Number(item.quantity||item.qty||1);
-   if(qty<=0)return;
-
-   const key=name.toLowerCase();
-
-   if(!totals[key]){
-    totals[key]={
-     name,qty:0,
-     image:item.imageUrl||item.image||item.photoUrl||""
-    };
-   }
-
-   totals[key].qty+=qty;
-
-   if(!totals[key].image){
-    totals[key].image=item.imageUrl||item.image||item.photoUrl||"";
-   }
-
-   totalQuantity+=qty;
-  })
- );
-
- $("activeOrderCount").textContent=activeOrders.length;
- $("activeItemCount").textContent=totalQuantity;
-
- const summaryItems=Object.values(totals).sort((a,b)=>b.qty-a.qty);
-
- $("foodSummaryGrid").innerHTML=summaryItems.length
-  ?summaryItems.map(item=>{
-   const image=item.image
-    ?`<img src="${safe(item.image)}"
-       onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
-       alt="${safe(item.name)}">
-       <div class="foodEmoji" style="display:none">${ICON_PLATE}</div>`
-    :`<div class="foodEmoji">${ICON_PLATE}</div>`;
-
-   return `
-    <div class="foodSummary">
-     ${image}
-     <div class="foodSummaryInfo">
-      <strong>${safe(item.name)}</strong>
-      <small>Need to prepare</small>
-     </div>
-     <div class="foodQty">${item.qty}</div>
-    </div>
-   `;
-  }).join("")
-  :`<div class="emptyOrders" style="grid-column:1/-1">
-     ಈಗ ಯಾವುದೇ Pending Items ಇಲ್ಲ.
-    </div>`;
-
- const filter=$("statusFilter").value;
- const filtered=activeOrders.filter(o=>
-  !filter||(o.status||"New")===filter
- );
-
- $("orderList").innerHTML=filtered.length
-  ?filtered.map(order=>{
-   const status=order.status||"New";
-
-   const created=order.createdAt?.toDate
-    ?order.createdAt.toDate().toLocaleString("en-IN")
-    :"Recently";
-
-   const itemHtml=getCounterItems(order).map(i=>`
-    <div>
-     • ${safe(i.name||i.itemName||"Food Item")}
-     × ${Number(i.quantity||i.qty||1)}
-     — ₹${Number(i.price||0)*Number(i.quantity||i.qty||1)}
-    </div>
-   `).join("");
-
-   const next=status==="New"
-    ?`<button class="primary"
-       onclick="updateOrderStatus('${safe(order.id)}','Preparing')">
-       Start Preparing
-      </button>`
-    :`<button class="ready"
-       onclick="updateOrderStatus('${safe(order.id)}','Ready')">
-       Mark Ready
-      </button>`;
-
-   return `
-    <div class="order">
-     <div class="orderTop">
-      <div>
-       <strong>Order: ${safe(order.orderId||order.id)}</strong>
-       <div class="orderMeta">
-        Seat: ${safe(order.seatLabel||order.seat||"Not specified")}<br>
-        Screen: ${safe(order.screenName||"Not specified")}<br>
-        ${safe(created)}
-       </div>
-      </div>
-      <span class="orderStatus ${status==="Preparing"?"preparing":""}">
-       ${safe(status)}
-      </span>
-     </div>
-     <div class="orderItems">${itemHtml||"Items details unavailable"}</div>
-     <div class="orderMeta">
-      Total: ₹${Number(order.total||0)}<br>
-      Payment: ${safe(order.paymentMethod||"")}
-      • ${safe(order.paymentStatus||"")}
-     </div>
-     <div class="actions" style="margin-top:12px">${next}</div>
-    </div>
-   `;
-  }).join("")
-  :`<div class="emptyOrders">ಈಗ ಯಾವುದೇ Pending Orders ಇಲ್ಲ.</div>`;
-
- $("readyOrderCount").textContent=readyOrders.length+" READY";
-
- $("readyOrderList").innerHTML=readyOrders.length
-  ?readyOrders.map(order=>{
-   const items=getCounterItems(order).map(i=>`
-    <div>
-     • ${safe(i.name||i.itemName||"Food Item")}
-     × ${Number(i.quantity||i.qty||1)}
-    </div>
-   `).join("");
-
-   const readyTime=order.readyAt?.toDate
-    ?order.readyAt.toDate().toLocaleString("en-IN")
-    :"Ready";
-
-   const delivery=order.deliveryPersonUid
-    ?`<span class="tag">ASSIGNED: ${safe(order.deliveryName||order.deliveryId||"Delivery")}</span>`
-    :`<span class="tag off">WAITING FOR DELIVERY ASSIGNMENT</span>`;
-
-   return `
-    <div class="readyOrder">
-     <div class="orderTop">
-      <div>
-       <strong>ORDER ID: ${safe(order.orderId||order.id)}</strong>
-       <div class="orderMeta" style="margin-top:7px">
-        Seat: ${safe(order.seatLabel||order.seat||"Not specified")}<br>
-        Screen: ${safe(order.screenName||"Not specified")}<br>
-        ${safe(readyTime)}
-       </div>
-      </div>
-      <span class="orderStatus isready">READY ${ICON_CHECK}</span>
-     </div>
-     <div class="orderItems">${items||"Items details unavailable"}</div>
-     ${delivery}
-    </div>
-   `;
-  }).join("")
-  :`<div class="emptyOrders">ಇನ್ನೂ Ready Orders ಇಲ್ಲ.</div>`;
-}
-
-
-/* UPDATE ORDER STATUS */
-
-async function updateOrderStatus(orderId,newStatus){
- if(!["New","Preparing","Ready"].includes(newStatus))return;
-
- try{
-  const data={
-   status:newStatus,
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  };
-
-  if(newStatus==="Ready"){
-   data.readyAt=firebase.firestore.FieldValue.serverTimestamp();
-  }
-
-  await db.collection("food_orders").doc(orderId).update(data);
-  msg("Order status updated: "+newStatus);
-
- }catch(e){
-  msg("Order update error: "+e.message,"err");
- }
-}
-
-
-/* AUTOMATIC DELIVERY BATCH ASSIGNMENT */
-
-function timestampMs(value){
- if(!value)return 0;
- if(typeof value.toMillis==="function")return value.toMillis();
- if(value.seconds)return value.seconds*1000;
- return 0;
-}
-
-function runAutoAssignment(){
- if(userRole!=="admin"&&userRole!=="theatre")return;
- if(!selectedTheatreId||autoAssignRunning)return;
-
- if(assignTimer){
-  clearTimeout(assignTimer);
-  assignTimer=null;
- }
-
- const pending=allTheatreOrders.filter(o=>
-  o.status==="Ready"&&!o.deliveryPersonUid&&o.deliveryStatus!=="Assigned"
- );
-
- if(!pending.length)return;
-
- const small=pending.filter(o=>getOrderQuantity(o)<=2);
- const big=pending.filter(o=>getOrderQuantity(o)>2);
-
- const smallReady=small.length>=5;
- const bigReady=big.length>=3;
-
- const readyTimes=pending.map(o=>timestampMs(o.readyAt)).filter(t=>t>0);
- const oldest=readyTimes.length?Math.min(...readyTimes):0;
- const expired=oldest>0&&(Date.now()-oldest)>=120000;
-
- if(smallReady||bigReady||expired){
-  assignReadyBatches({small,big,smallReady,bigReady,expired})
-   .catch(e=>console.error("Auto assignment:",e));
-  return;
- }
-
- const wait=oldest?Math.max(1000,120000-(Date.now()-oldest)):120000;
- assignTimer=setTimeout(()=>runAutoAssignment(),wait);
-}
-
-async function assignReadyBatches(groups){
- if(autoAssignRunning)return;
- autoAssignRunning=true;
-
- try{
-  const staffSnap=await db.collection("delivery_staff")
-   .where("theatreId","==",selectedTheatreId)
-   .get();
-
-  let staff=staffSnap.docs.map(d=>({
-   id:d.id,...d.data()
-  })).filter(s=>s.active!==false&&s.uid);
-
-  if(!staff.length){
-   console.warn("No active, claimed delivery staff available.");
-   return;
-  }
-
-  const activeOrders=allTheatreOrders.filter(o=>
-   o.deliveryPersonUid&&["Assigned","PickedUp"].includes(o.deliveryStatus)
-  );
-
-  const loads={};
-  staff.forEach(s=>{
-   loads[s.uid]=activeOrders.filter(o=>o.deliveryPersonUid===s.uid).length;
+  const details=document.createElement("div");details.className="orderItems";
+  (o.items||[]).forEach(i=>{
+   const line=document.createElement("div");
+   line.textContent=i.name+" × "+i.quantity+" = ₹"+Number(i.subtotal||0).toFixed(2);
+   details.append(line);
   });
 
-  const batches=[];
+  const payment=document.createElement("p");
+  payment.style.fontSize="12px";
+  payment.textContent="Payment: "+(o.paymentMethod||"-")+" / "+(o.paymentStatus||"-")+" / Delivery: "+(o.deliveryType||"-");
 
-  if(groups.smallReady)batches.push({orders:groups.small.slice(0,5),type:"SMALL"});
-  if(groups.bigReady)batches.push({orders:groups.big.slice(0,3),type:"BIG"});
+  const amount=document.createElement("b");
+  amount.textContent="Total: ₹"+Number(o.totalAmount||0).toFixed(2);
 
-  if(groups.expired){
-   const already=new Set(batches.flatMap(b=>b.orders.map(o=>o.id)));
-   const remaining=[...groups.small,...groups.big].filter(o=>!already.has(o.id));
-   if(remaining.length)batches.push({orders:remaining,type:"TIME"});
+  const actions=document.createElement("div");actions.className="actions";
+  if(o.orderStatus==="pending"){
+   const prepare=document.createElement("button");prepare.className="orange";prepare.textContent="PREPARING";
+   prepare.onclick=()=>updateOrder(o.id,"preparing");
+   actions.append(prepare);
   }
-
-  for(const batch of batches){
-   if(!batch.orders.length)continue;
-
-   staff.sort((a,b)=>(loads[a.uid]||0)-(loads[b.uid]||0));
-
-   const person=staff[0];
-   if(!person)continue;
-
-   const batchId="GSB-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
-   let assigned=0;
-
-   for(const order of batch.orders){
-    const ref=db.collection("food_orders").doc(order.id);
-
-    try{
-     let didAssign=false;
-
-     await db.runTransaction(async tx=>{
-      const snap=await tx.get(ref);
-      if(!snap.exists)return;
-
-      const data=snap.data();
-      if(data.status!=="Ready"||data.deliveryPersonUid)return;
-
-      tx.update(ref,{
-       deliveryPersonUid:person.uid,
-       deliveryId:person.id,
-       deliveryName:person.name||"Delivery Partner",
-       deliveryBatchId:batchId,
-       deliveryStatus:"Assigned",
-       assignedAt:firebase.firestore.FieldValue.serverTimestamp(),
-       updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-      });
-
-      didAssign=true;
-     });
-
-     if(didAssign)assigned++;
-    }catch(e){
-     console.error("Could not assign order",order.id,e);
-    }
-   }
-
-   if(assigned){
-    loads[person.uid]=(loads[person.uid]||0)+assigned;
-    console.log("Assigned",assigned,"orders to",person.name);
-   }
+  if(o.orderStatus==="pending"||o.orderStatus==="preparing"){
+   const readyBtn=document.createElement("button");readyBtn.className="green";readyBtn.textContent="READY";
+   readyBtn.onclick=()=>updateOrder(o.id,"ready");
+   actions.append(readyBtn);
   }
-
- }catch(e){
-  console.error("Delivery assignment error:",e);
- }finally{
-  autoAssignRunning=false;
- }
-}
-
-
-/* ==========================================
-   CASH HANDOVER - COUNTER DASHBOARD
-========================================== */
-
-function openCashHandover(){
- if(!selectedTheatreId||!selectedCounterId){
-  msg("ಮೊದಲು Counter ಆಯ್ಕೆ ಮಾಡಿ.","err");
-  return;
- }
-
- setRoute("cashHandover");
-
- $("cashCounterTitle").textContent=
-  selectedTheatreName+" • "+selectedCounterName+
-  " • Staff: "+(selectedCounterStaffName||"Not assigned");
-
- showPage("cashHandoverPage");
- loadCashHandover();
-}
-
-
-/* LOAD PENDING CASH */
-
-function loadCashHandover(){
- if(!selectedTheatreId||!selectedCounterId)return;
-
- if(cashListener){
-  cashListener();
-  cashListener=null;
- }
-
- $("cashHandoverList").innerHTML=
-  '<div class="emptyOrders">Loading Cash Details...</div>';
-
- cashListener=db.collection("food_orders")
-  .where("theatreId","==",selectedTheatreId)
-  .onSnapshot(snap=>{
-   cashHandoverOrders=snap.docs.map(d=>({
-    id:d.id,...d.data()
-   })).filter(o=>{
-    const status=String(o.cashHandoverStatus||"").toLowerCase();
-    const counterId=o.cashHandoverCounterId||o.counterId;
-    const theatreId=o.cashHandoverTheatreId||o.theatreId;
-
-    return status==="pending"
-     &&counterId===selectedCounterId
-     &&theatreId===selectedTheatreId;
-   });
-
-   cashHandoverOrders.sort((a,b)=>
-    timestampMs(b.cashCollectedAt||b.deliveredAt)-
-    timestampMs(a.cashCollectedAt||a.deliveredAt)
-   );
-
-   renderCashHandover();
-
-  },e=>{
-   msg("Cash Handover load error: "+e.message,"err");
-   $("cashHandoverList").innerHTML=
-    '<div class="emptyOrders">Cash Details load ಆಗಲಿಲ್ಲ. Firestore Rules ಪರಿಶೀಲಿಸಿ.</div>';
-  });
-}
-
-
-/* DISPLAY CASH GROUPED BY DELIVERY PERSON */
-
-function renderCashHandover(){
- const orders=cashHandoverOrders;
-
- const total=orders.reduce((sum,o)=>
-  sum+Math.max(0,Number(o.cashHandoverAmount??o.total??0)),0
- );
-
- $("cashPendingTotal").textContent="₹"+total.toLocaleString("en-IN");
- $("cashPendingCount").textContent=orders.length;
-
- if(!orders.length){
-  $("cashHandoverList").innerHTML=`
-   <div class="emptyOrders">
-    <div class="emptyIcon">${ICON_CHECK}</div>
-    <strong>No Pending Cash</strong>
-    <p style="margin:0">ಈ Counterಗೆ Delivery Partnerರಿಂದ ಬರಬೇಕಾದ Cash ಬಾಕಿ ಇಲ್ಲ.</p>
-   </div>
-  `;
-  return;
- }
-
- const groups={};
-
- orders.forEach(o=>{
-  const personId=o.cashCollectedBy||o.deliveryPersonUid||o.deliveryId||"unknown";
-  const personName=o.cashCollectedByName||o.deliveryName||o.deliveryId||"Delivery Partner";
-
-  if(!groups[personId]){
-   groups[personId]={
-    id:personId,
-    name:personName,
-    deliveryId:o.deliveryId||"N/A",
-    orders:[],
-    total:0
-   };
-  }
-
-  const amount=Math.max(0,Number(o.cashHandoverAmount??o.total??0));
-  groups[personId].orders.push(o);
-  groups[personId].total+=amount;
+  box.append(top,details,payment,amount,actions);el.append(box);
  });
-
- $("cashHandoverList").innerHTML=Object.values(groups).map(g=>{
-  const orderRows=g.orders.map(o=>{
-   const amount=Math.max(0,Number(o.cashHandoverAmount??o.total??0));
-   const collected=o.cashCollectedAt?.toDate
-    ?o.cashCollectedAt.toDate().toLocaleString("en-IN")
-    :"Time unavailable";
-
-   return `
-    <div class="cashOrderRow">
-     <div>
-      <strong>${safe(o.orderId||o.id)}</strong>
-      <div class="smallText">Collected: ${safe(collected)}</div>
-     </div>
-     <strong>₹${amount.toLocaleString("en-IN")}</strong>
-    </div>
-   `;
-  }).join("");
-
-  const ids=encodeURIComponent(JSON.stringify(g.orders.map(o=>o.id)));
-
-  return `
-   <div class="cashGroup">
-    <div class="topline">
-     <div>
-      <div class="cashPerson">${ICON_TRUCK} ${safe(g.name)}</div>
-      <div class="smallText" style="margin-top:6px">DELIVERY ID: ${safe(g.deliveryId)}</div>
-     </div>
-     <span class="cashBadge">Cash Pending</span>
-    </div>
-
-    <div class="smallText" style="margin-top:12px">
-     COUNTER: ${safe(selectedCounterName)}<br>
-     COUNTER STAFF: ${safe(selectedCounterStaffName||"Not assigned")}<br>
-     ORDERS: ${g.orders.length}
-    </div>
-
-    <hr style="margin:12px 0">
-    ${orderRows}
-
-    <div class="cashTotal">
-     <span>Total Cash</span>
-     <span>₹${g.total.toLocaleString("en-IN")}</span>
-    </div>
-
-    <button class="cashConfirm"
-     onclick="confirmCashHandover('${ids}')">
-     ${ICON_CHECK} Confirm Cash Received
-    </button>
-   </div>
-  `;
- }).join("");
 }
 
-
-/* CONFIRM CASH RECEIVED */
-
-async function confirmCashHandover(encodedIds){
- if(!currentUser||!selectedTheatreId||!selectedCounterId){
-  msg("Login ಮತ್ತು Counter ಪರಿಶೀಲಿಸಿ.","err");
-  return;
- }
-
- if(userRole!=="admin"&&userRole!=="theatre"){
-  msg("Admin ಅಥವಾ Theatre Owner ಮಾತ್ರ Cash Confirm ಮಾಡಬಹುದು.","err");
-  return;
- }
-
- let ids=[];
+async function updateOrder(id,status){
  try{
-  ids=JSON.parse(decodeURIComponent(encodedIds));
- }catch(e){
-  msg("Order details ತಪ್ಪಾಗಿದೆ.","err");
-  return;
- }
-
- if(!Array.isArray(ids)||!ids.length)return;
-
- if(new Set(ids).size!==ids.length){
-  msg("Duplicate Orders ಕಂಡುಬಂದಿವೆ.","err");
-  return;
- }
-
- const selectedOrders=ids.map(id=>
-  cashHandoverOrders.find(o=>o.id===id)
- ).filter(Boolean);
-
- if(selectedOrders.length!==ids.length){
-  msg("ಕೆಲವು Orders ಈಗಾಗಲೇ Update ಆಗಿವೆ. ಮತ್ತೆ Refresh ಮಾಡಿ.","err");
-  return;
- }
-
- const total=selectedOrders.reduce((sum,o)=>
-  sum+Math.max(0,Number(o.cashHandoverAmount??o.total??0)),0
- );
-
- const personName=
-  selectedOrders[0].cashCollectedByName||
-  selectedOrders[0].deliveryName||
-  "Delivery Partner";
-
- const adminName=
-  currentUser.displayName||
-  currentUser.email||
-  "Admin / Theatre Owner";
-
- const question=
-  "Cash ನಿಜವಾಗಿಯೂ Counterಗೆ ಬಂದಿದೆಯೇ?\n\n"+
-  "Delivery Person: "+personName+"\n"+
-  "Counter: "+selectedCounterName+"\n"+
-  "Counter Staff: "+(selectedCounterStaffName||"Not assigned")+"\n"+
-  "Confirmed By: "+adminName+"\n"+
-  "Orders: "+selectedOrders.length+"\n"+
-  "Total Cash: ₹"+total+"\n\n"+
-  "ಹಣ ಕೈಯಲ್ಲಿ ಸ್ವೀಕರಿಸಿದ ನಂತರ ಮಾತ್ರ OK ಒತ್ತಿ.";
-
- if(!confirm(question))return;
-
- try{
-  const refs=ids.map(id=>db.collection("food_orders").doc(id));
-
-  await db.runTransaction(async tx=>{
-   const snaps=[];
-
-   // READ ALL DOCUMENTS FIRST
-   for(const ref of refs){
-    snaps.push(await tx.get(ref));
-   }
-
-   const validOrders=[];
-
-   // VALIDATE ALL BEFORE WRITING
-   snaps.forEach((snap,index)=>{
-    if(!snap.exists){
-     throw new Error("ಒಂದು Order ಸಿಗಲಿಲ್ಲ. ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ.");
-    }
-
-    const o=snap.data();
-    const status=String(o.cashHandoverStatus||"").toLowerCase();
-
-    const counterId=o.cashHandoverCounterId||o.counterId;
-    const theatreId=o.cashHandoverTheatreId||o.theatreId;
-
-    if(status!=="pending"){
-     throw new Error("ಒಂದು ಅಥವಾ ಹೆಚ್ಚು Orders ಈಗಾಗಲೇ Confirm ಆಗಿವೆ.");
-    }
-
-    if(counterId!==selectedCounterId){
-     throw new Error("Order ಬೇರೆ Counterಗೆ ಸೇರಿದೆ.");
-    }
-
-    if(theatreId!==selectedTheatreId){
-     throw new Error("Order ಬೇರೆ Theatreಗೆ ಸೇರಿದೆ.");
-    }
-
-    if(!o.cashCollectedBy&&!o.deliveryPersonUid&&!o.deliveryId){
-     throw new Error("Delivery Person ವಿವರ ಸಿಗಲಿಲ್ಲ.");
-    }
-
-    validOrders.push({ref:refs[index],data:o});
-   });
-
-   const now=firebase.firestore.FieldValue.serverTimestamp();
-
-   // UPDATE AFTER ALL VALIDATIONS
-   validOrders.forEach(item=>{
-    tx.update(item.ref,{
-     cashHandoverStatus:"received",
-     cashHandedOverAt:now,
-
-     cashReceivedByUid:currentUser.uid,
-     cashReceivedByName:adminName,
-
-     cashReceivedCounterId:selectedCounterId,
-     cashReceivedCounterName:selectedCounterName,
-     cashReceivedCounterStaffName:selectedCounterStaffName||"",
-
-     cashConfirmedByUid:currentUser.uid,
-     cashConfirmedByName:adminName,
-
-     cashReceivedTheatreId:selectedTheatreId,
-     cashHandoverUpdatedAt:now
-    });
-   });
+  await db.collection("food_orders").doc(id).update({
+   orderStatus:status,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+   updatedBy:currentUser.uid,
+   counterId,
+   counterName,
+   staffName
   });
-
-  msg("Cash Received Successfully! ₹"+total.toLocaleString("en-IN"));
-
- }catch(e){
-  msg("Cash confirmation error: "+e.message,"err");
- }
+ }catch(e){alert("Order update failed: "+e.message);}
 }
 
+function renderSummary(){
+ const totals={};
+ orders.filter(o=>["pending","preparing"].includes(o.orderStatus))
+ .forEach(o=>(o.items||[]).forEach(i=>{
+  const name=i.name||"Item";
+  totals[name]=(totals[name]||0)+Number(i.quantity||0);
+ }));
+ const el=document.getElementById("itemSummary");
+ const entries=Object.entries(totals);
+ if(!entries.length){el.textContent="No items waiting for preparation.";return;}
+ el.innerHTML="";
+ entries.sort((a,b)=>b[1]-a[1]).forEach(([name,qty])=>{
+  const row=document.createElement("div");
+  row.style.cssText="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #eee";
+  const n=document.createElement("b");n.textContent=name;
+  const q=document.createElement("strong");q.style.color="var(--red)";q.textContent=qty+" Qty";
+  row.append(n,q);el.append(row);
+ });
+}
+
+async function logout(){
+ stopListeners();
+ await auth.signOut();
+}
 </script>
 </body>
 </html>
