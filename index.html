@@ -81,7 +81,7 @@ header{
 .errorBox{
   background:#fff0f0;border:1px solid #ffcaca;color:#9c1420;
   padding:12px;border-radius:9px;font-size:12px;margin:12px 0;
-  display:none;
+  display:none;overflow-wrap:anywhere;
 }
 .bottom{
   position:fixed;bottom:0;left:0;right:0;background:var(--red);
@@ -127,6 +127,7 @@ header{
   position:fixed;top:15px;left:50%;transform:translateX(-50%);
   background:#222;color:white;padding:12px 18px;border-radius:8px;
   display:none;z-index:50;font-size:13px;max-width:90%;
+  overflow-wrap:anywhere;
 }
 .successModal{text-align:center}
 .successIcon{
@@ -201,7 +202,6 @@ header{
     onclick="openDelivery()" disabled>CONTINUE →</button>
 </div>
 
-<!-- DELIVERY -->
 <div class="overlay" id="deliveryModal">
   <div class="modal">
     <button class="close" onclick="closeModal('deliveryModal')">×</button>
@@ -228,7 +228,6 @@ header{
   </div>
 </div>
 
-<!-- PAYMENT -->
 <div class="overlay" id="paymentModal">
   <div class="modal">
     <button class="close" onclick="closeModal('paymentModal')">×</button>
@@ -258,7 +257,6 @@ header{
   </div>
 </div>
 
-<!-- SUCCESS -->
 <div class="overlay" id="successModal">
   <div class="modal successModal">
     <div class="successIcon">✓</div>
@@ -287,10 +285,14 @@ const firebaseConfig = {
   appId: "1:968177098208:web:3a912b2768600b5d219f85"
 };
 
-firebase.initializeApp(firebaseConfig);
+// Use a separate Firebase app for customer authentication.
+const customerApp = firebase.initializeApp(
+  firebaseConfig,
+  "goldenCinemaCustomer"
+);
 
-const db = firebase.firestore();
-const auth = firebase.auth();
+const db = customerApp.firestore();
+const auth = customerApp.auth();
 
 const params = new URLSearchParams(location.search);
 const theatreId = params.get("theatre");
@@ -310,7 +312,7 @@ function toast(message) {
   const el = document.getElementById("toast");
   el.textContent = message;
   el.style.display = "block";
-  setTimeout(() => el.style.display = "none", 3000);
+  setTimeout(() => el.style.display = "none", 6000);
 }
 
 function showError(message) {
@@ -340,8 +342,22 @@ function selectPayment(type) {
 }
 
 async function ensureAnonymousLogin() {
-  if (auth.currentUser) return auth.currentUser;
+  let user = auth.currentUser;
+
+  if (user && user.isAnonymous) {
+    return user;
+  }
+
+  if (user && !user.isAnonymous) {
+    await auth.signOut();
+  }
+
   const result = await auth.signInAnonymously();
+
+  if (!result.user || !result.user.isAnonymous) {
+    throw new Error("Anonymous customer login failed.");
+  }
+
   return result.user;
 }
 
@@ -370,8 +386,8 @@ async function loadTheatre() {
       theatreData.address || "-";
 
   } catch (error) {
-    console.error(error);
-    showError("Unable to load theatre details. Please try again.");
+    console.error("Theatre loading error:", error);
+    showError("Unable to load theatre details: " + error.message);
   }
 }
 
@@ -397,9 +413,9 @@ async function loadMenu() {
     renderMenu();
 
   } catch (error) {
-    console.error(error);
+    console.error("Menu loading error:", error);
     grid.innerHTML = '<div class="empty">Menu loading failed.</div>';
-    showError("Unable to load the food menu. Please check database permissions.");
+    showError("Unable to load the food menu. " + error.message);
   }
 }
 
@@ -531,7 +547,11 @@ async function placeOrder() {
   button.textContent = "PLACING ORDER...";
 
   try {
-    await ensureAnonymousLogin();
+    const customer = await ensureAnonymousLogin();
+
+    if (!customer.isAnonymous) {
+      throw new Error("Customer authentication is not anonymous.");
+    }
 
     const items = products
       .filter(product => cart[product.id] > 0)
@@ -562,7 +582,7 @@ async function placeOrder() {
     const orderRef = await db.collection("food_orders").add(order);
 
     document.getElementById("successDetails").innerHTML = `
-      <div><strong>Order ID:</strong> ${orderRef.id}</div>
+      <div><strong>Order ID:</strong> ${escapeHTML(orderRef.id)}</div>
       <div><strong>Theatre:</strong> ${escapeHTML(theatreData.name || "GOLDEN CINEMA")}</div>
       <div><strong>Screen:</strong> ${escapeHTML(screenId)}</div>
       <div><strong>Seat:</strong> ${escapeHTML(seatNumber)}</div>
@@ -585,13 +605,10 @@ async function placeOrder() {
   } catch (error) {
     console.error("Order submission error:", error);
 
-    if (error.code === "permission-denied") {
-      toast("Order permission denied. Check Firestore Rules.");
-    } else if (error.code === "auth/operation-not-allowed") {
-      toast("Please enable Anonymous Authentication in Firebase.");
-    } else {
-      toast("Order could not be submitted. Please try again.");
-    }
+    const errorCode = error.code || "unknown";
+    const errorMessage = error.message || "Please try again.";
+
+    toast("Order Error: " + errorCode + " - " + errorMessage);
 
   } finally {
     placingOrder = false;
