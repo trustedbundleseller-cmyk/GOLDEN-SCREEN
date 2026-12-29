@@ -9,36 +9,21 @@
 
 <style>
 :root{
- --bg:#090a0d;
- --panel:#15171d;
- --gold:#d9b968;
- --gold2:#f5dfa0;
- --text:#f5f5f5;
- --muted:#a2a5ad;
- --border:#343640;
- --green:#35c98a;
- --red:#ff6262;
+ --bg:#090a0d;--panel:#15171d;--gold:#d9b968;
+ --gold2:#f5dfa0;--text:#f5f5f5;--muted:#a2a5ad;
+ --border:#343640;--green:#35c98a;--red:#ff6262;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 header{
  background:#101116;border-bottom:1px solid var(--border);
  padding:17px;display:flex;justify-content:space-between;
  align-items:center;gap:12px;flex-wrap:wrap
 }
 .logo{font-size:20px;font-weight:900;color:var(--gold2)}
-.logo small{
- display:block;color:var(--muted);font-size:10px;
- letter-spacing:3px;margin-top:5px
-}
+.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:5px}
 .container{max-width:850px;margin:auto;padding:15px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:15px;padding:18px;margin-bottom:14px
-}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:18px;margin-bottom:14px}
 h2{font-size:19px;color:var(--gold2);margin:0 0 13px}
 p{font-size:13px;color:var(--muted);line-height:1.6}
 label{font-size:12px;color:var(--muted)}
@@ -47,68 +32,33 @@ input{
  background:#0d0f14;border:1px solid var(--border);
  color:white;border-radius:10px;font-size:17px
 }
-button{
- border:0;border-radius:10px;padding:13px 16px;
- font-size:12px;font-weight:900;cursor:pointer
-}
+button{border:0;border-radius:10px;padding:13px 16px;font-size:12px;font-weight:900;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
 .primary{background:var(--gold);color:#17130a}
 .secondary{background:#292d37;color:white;border:1px solid #414653}
 .pickup{background:#263b52;color:#b7dcff}
 .delivered{background:#153b2d;color:#9af0c9}
 .hidden{display:none!important}
-.tag{
- display:inline-block;padding:6px 10px;border-radius:20px;
- background:#153b2d;color:#9af0c9;font-size:10px
-}
+.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#153b2d;color:#9af0c9;font-size:10px}
 .tag.blue{background:#263b52;color:#b7dcff}
-.tag.gold{background:#49391d;color:#ffdc8b}
-.order{
- background:#20232b;border:1px solid var(--border);
- border-radius:13px;padding:15px;margin:12px 0
-}
-.orderTop{
- display:flex;justify-content:space-between;
- gap:10px;flex-wrap:wrap
-}
+.order{background:#20232b;border:1px solid var(--border);border-radius:13px;padding:15px;margin:12px 0}
+.orderTop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .order strong{color:var(--gold2)}
-.meta{
- font-size:12px;color:var(--muted);
- line-height:1.9;margin-top:8px
-}
+.meta{font-size:12px;color:var(--muted);line-height:1.9;margin-top:8px}
 .items{font-size:13px;line-height:1.9;margin:12px 0;color:#eee}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .actions button{flex:1}
-.empty{
- text-align:center;padding:25px;background:#20232b;
- border-radius:12px;color:var(--muted);font-size:13px
-}
-#message{
- display:none;padding:12px;border-radius:10px;
- margin-bottom:12px;font-size:13px
-}
+.empty{text-align:center;padding:25px;background:#20232b;border-radius:12px;color:var(--muted);font-size:13px}
+#message{display:none;padding:12px;border-radius:10px;margin-bottom:12px;font-size:13px}
 #message.ok{display:block;background:#153b2d;color:#9af0c9}
 #message.err{display:block;background:#512326;color:#ffb9b9}
-.stats{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:10px;margin:14px 0
-}
-.stat{
- background:#20232b;border:1px solid var(--border);
- padding:15px;border-radius:12px;text-align:center
-}
-.stat strong{
- display:block;font-size:23px;color:var(--gold2);
- overflow-wrap:anywhere
-}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.stat{background:#20232b;border:1px solid var(--border);padding:15px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:23px;color:var(--gold2);overflow-wrap:anywhere}
 .stat small{font-size:10px;color:var(--muted)}
 .stat.cash strong{color:#ffca70}
 .stat.prepaid strong{color:#75caff}
-.stat.orders strong{color:var(--gold2)}
-.paymentBox{
- background:#171a21;border:1px solid var(--border);
- border-radius:10px;padding:13px;margin-top:12px
-}
+.paymentBox{background:#171a21;border:1px solid var(--border);border-radius:10px;padding:13px;margin-top:12px}
 .paymentTitle{font-size:11px;color:var(--muted);letter-spacing:1px}
 .paymentAmount{font-size:23px;font-weight:900;margin-top:6px}
 .cashText{color:#ffca70}
@@ -165,30 +115,26 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
    </div>
 
    <div class="stats">
-
-    <div class="stat orders">
+    <div class="stat">
      <strong id="assignedCount">0</strong>
      <small>ASSIGNED ORDERS</small>
     </div>
-
-    <div class="stat orders">
+    <div class="stat">
      <strong id="pickedCount">0</strong>
      <small>PICKED UP</small>
     </div>
-
     <div class="stat prepaid">
      <strong id="prepaidTotal">₹0</strong>
      <small>PREPAID AMOUNT</small>
     </div>
-
     <div class="stat cash">
      <strong id="cashPending">₹0</strong>
      <small>CASH TO COLLECT</small>
     </div>
-
    </div>
 
    <p>Cash to Collect ಎಂದರೆ ಇನ್ನೂ customer ನಿಂದ collect ಮಾಡಬೇಕಿರುವ ಹಣ.</p>
+   <p>Cash collect ಮಾಡಿ Delivered ಮಾಡಿದ ನಂತರ ಆ ಹಣ Counter Cash Handover ಲೆಕ್ಕಕ್ಕೆ ಸೇರುತ್ತದೆ.</p>
   </div>
 
   <div class="card">
@@ -237,30 +183,20 @@ let messageTimer=null;
 const $=id=>document.getElementById(id);
 
 function message(text,type="ok"){
-
  const el=$("message");
-
  el.textContent=text;
  el.className=type;
  el.style.display="block";
-
  window.scrollTo({top:0,behavior:"smooth"});
-
  clearTimeout(messageTimer);
-
  messageTimer=setTimeout(()=>{
   el.style.display="none";
  },5000);
 }
 
 function safe(v){
-
  return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
@@ -269,21 +205,17 @@ function money(v){
 }
 
 function isCashOrder(order){
-
  const method=String(order.paymentMethod||"").toLowerCase();
-
  return method==="cash" ||
         method==="cod" ||
         method.includes("cash on delivery");
 }
 
 function isPaid(order){
-
  return String(order.paymentStatus||"").toLowerCase()==="success";
 }
 
 function stopOrderListener(){
-
  if(orderListener){
   orderListener();
   orderListener=null;
@@ -291,16 +223,13 @@ function stopOrderListener(){
 }
 
 function showDashboard(){
-
  $("loginPage").classList.add("hidden");
  $("dashboard").classList.remove("hidden");
  $("logoutBtn").classList.remove("hidden");
 }
 
 function showLogin(){
-
  stopOrderListener();
-
  $("dashboard").classList.add("hidden");
  $("loginPage").classList.remove("hidden");
  $("logoutBtn").classList.add("hidden");
@@ -348,12 +277,10 @@ async function deliveryLogin(){
   }
 
   if(!staff.uid){
-
    await ref.update({
     uid:user.uid,
     claimedAt:firebase.firestore.FieldValue.serverTimestamp()
    });
-
   }
 
   deliveryProfile={
@@ -374,17 +301,12 @@ async function deliveryLogin(){
   message("Login successful.");
 
  }catch(e){
-
   message(e.message,"err");
-
  }finally{
-
   loginBusy=false;
   $("loginBtn").disabled=false;
   $("loginBtn").textContent="LOGIN";
-
  }
-
 }
 
 function listenOrders(){
@@ -414,22 +336,14 @@ function listenOrders(){
    renderOrders(orders);
 
   },e=>{
-
    message("Orders load error: "+e.message,"err");
-
   });
-
 }
 
 function renderOrders(orders){
 
- const assigned=orders.filter(
-  o=>o.deliveryStatus==="Assigned"
- ).length;
-
- const picked=orders.filter(
-  o=>o.deliveryStatus==="PickedUp"
- ).length;
+ const assigned=orders.filter(o=>o.deliveryStatus==="Assigned").length;
+ const picked=orders.filter(o=>o.deliveryStatus==="PickedUp").length;
 
  const cashPending=orders
   .filter(o=>isCashOrder(o) && !isPaid(o))
@@ -445,10 +359,8 @@ function renderOrders(orders){
  $("prepaidTotal").textContent=money(prepaidTotal);
 
  if(!orders.length){
-
   $("activeOrders").innerHTML=
    '<div class="empty">ಈಗ ನಿಮಗೆ Active Orders ಇಲ್ಲ. ಹೊಸ Orders ಬಂದಾಗ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</div>';
-
   return;
  }
 
@@ -457,11 +369,8 @@ function renderOrders(orders){
   const items=Array.isArray(order.items)?order.items:[];
 
   const itemHtml=items.map(i=>{
-
    const qty=Number(i.quantity||i.qty||1);
-
    return `<div>• ${safe(i.name||i.itemName||"Food Item")} × ${qty}</div>`;
-
   }).join("");
 
   const isPicked=order.deliveryStatus==="PickedUp";
@@ -475,37 +384,25 @@ function renderOrders(orders){
   let paymentHtml="";
 
   if(cash){
-
    paymentHtml=`
     <div class="paymentBox">
      <div class="paymentTitle">CASH TO COLLECT</div>
-
-     <div class="paymentAmount cashText">
-      ${money(order.total)}
-     </div>
-
+     <div class="paymentAmount cashText">${money(order.total)}</div>
      <div class="paymentStatus ${paid?'successText':'pendingText'}">
       ${paid?'✓ CASH COLLECTED – SUCCESS':'PENDING – COLLECT CASH'}
      </div>
     </div>
    `;
-
   }else{
-
    paymentHtml=`
     <div class="paymentBox">
      <div class="paymentTitle">ONLINE PAYMENT</div>
-
-     <div class="paymentAmount prepaidText">
-      ${money(order.total)}
-     </div>
-
+     <div class="paymentAmount prepaidText">${money(order.total)}</div>
      <div class="paymentStatus ${paid?'successText':'pendingText'}">
       ${paid?'✓ PREPAID – SUCCESS':'ONLINE PAYMENT – NOT CONFIRMED'}
      </div>
     </div>
    `;
-
   }
 
   const button=isPicked
@@ -514,17 +411,14 @@ function renderOrders(orders){
 
   return `
    <div class="order">
-
     <div class="orderTop">
      <div>
       <strong>ORDER: ${safe(order.orderId||order.id)}</strong>
-
       <div class="meta">
        Theatre: ${safe(order.theatreName||deliveryProfile.theatreName)}<br>
        Counter: ${safe(order.counterName||"")}
       </div>
      </div>
-
      <span class="tag ${isPicked?'blue':''}">
       ${isPicked?'PICKED UP':'ASSIGNED'}
      </span>
@@ -536,25 +430,15 @@ function renderOrders(orders){
      Ready: ${safe(time)}
     </div>
 
-    <div class="items">
-     ${itemHtml||"Item details unavailable"}
-    </div>
-
-    <div class="meta">
-     Order Total: ${money(order.total)}
-    </div>
-
+    <div class="items">${itemHtml||"Item details unavailable"}</div>
+    <div class="meta">Order Total: ${money(order.total)}</div>
     ${paymentHtml}
 
-    <div class="actions">
-     ${button}
-    </div>
-
+    <div class="actions">${button}</div>
    </div>
   `;
 
  }).join("");
-
 }
 
 async function pickupOrder(orderId){
@@ -581,10 +465,12 @@ async function pickupOrder(orderId){
    if(o.deliveryStatus!=="Assigned")
     throw new Error("ಈ Order ಈಗ Pickup ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.");
 
+   const now=firebase.firestore.FieldValue.serverTimestamp();
+
    tx.update(ref,{
     deliveryStatus:"PickedUp",
-    pickedUpAt:firebase.firestore.FieldValue.serverTimestamp(),
-    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+    pickedUpAt:now,
+    updatedAt:now
    });
 
   });
@@ -592,22 +478,18 @@ async function pickupOrder(orderId){
   message("Order Pickup confirmed.");
 
  }catch(e){
-
   message("Pickup error: "+e.message,"err");
-
  }
-
 }
 
+// CASH COLLECTION + COUNTER HANDOVER
 async function markDelivered(orderId){
 
- if(!currentUser)return;
+ if(!currentUser || !deliveryProfile)return;
 
  try{
 
   const ref=db.collection("food_orders").doc(orderId);
-
-  // First read order details
   const firstSnap=await ref.get();
 
   if(!firstSnap.exists){
@@ -625,15 +507,14 @@ async function markDelivered(orderId){
   }
 
   const cash=isCashOrder(firstOrder);
+  const alreadyPaid=isPaid(firstOrder);
 
-  if(cash && !isPaid(firstOrder)){
-
-   const amount=money(firstOrder.total);
+  if(cash && !alreadyPaid){
 
    if(!confirm(
-    "Customer ನಿಂದ "+amount+
+    "Customer ನಿಂದ "+money(firstOrder.total)+
     " Cash collect ಮಾಡಿದ್ದೀರಾ?\n\n"+
-    "OK ಒತ್ತಿದರೆ CASH COLLECTED – SUCCESS ಆಗುತ್ತದೆ."
+    "OK ಒತ್ತಿದರೆ Cash Collected ಎಂದು save ಆಗುತ್ತದೆ ಮತ್ತು ಈ ಹಣ Counterಗೆ ಕೊಡಬೇಕಾದ ಲೆಕ್ಕಕ್ಕೆ ಸೇರುತ್ತದೆ."
    )){
     return;
    }
@@ -643,14 +524,15 @@ async function markDelivered(orderId){
    if(!confirm("Customerಗೆ Order ತಲುಪಿದೆಯೇ? Delivered ಎಂದು Confirm ಮಾಡಬೇಕೇ?")){
     return;
    }
-
   }
 
   await db.runTransaction(async tx=>{
 
    const snap=await tx.get(ref);
 
-   if(!snap.exists)throw new Error("Order ಸಿಗಲಿಲ್ಲ.");
+   if(!snap.exists){
+    throw new Error("Order ಸಿಗಲಿಲ್ಲ.");
+   }
 
    const o=snap.data();
 
@@ -677,8 +559,19 @@ async function markDelivered(orderId){
     }
 
     updates.paymentStatus="success";
+
+    // Cash collection details
     updates.cashCollectedAt=now;
     updates.cashCollectedBy=currentUser.uid;
+    updates.cashCollectedByName=deliveryProfile.name;
+
+    // Kitchen Cash Handover details
+    updates.cashHandoverStatus="pending";
+    updates.cashHandoverAmount=Number(o.total||0);
+    updates.cashHandoverCounterId=o.counterId||"";
+    updates.cashHandoverCounterName=o.counterName||"Counter";
+    updates.cashHandoverTheatreId=o.theatreId||deliveryProfile.theatreId;
+    updates.cashHandoverTheatreName=o.theatreName||deliveryProfile.theatreName;
 
    }
 
@@ -687,17 +580,14 @@ async function markDelivered(orderId){
   });
 
   message(
-   cash
-    ?"Order Delivered. Cash Collected – SUCCESS."
-    :"Order Delivered successfully."
+   cash && !alreadyPaid
+    ? "Delivered! Cash Collected. "+money(firstOrder.total)+" ಅನ್ನು Counterಗೆ ಕೊಡಬೇಕಾದ ಲೆಕ್ಕಕ್ಕೆ ಸೇರಿಸಲಾಗಿದೆ."
+    : "Order Delivered successfully."
   );
 
  }catch(e){
-
   message("Delivery update error: "+e.message,"err");
-
  }
-
 }
 
 async function logout(){
@@ -712,24 +602,19 @@ async function logout(){
  }catch(e){}
 
  showLogin();
-
 }
 
 auth.onAuthStateChanged(user=>{
 
  if(!user){
-
   currentUser=null;
   showLogin();
-
  }else{
-
   currentUser=user;
 
   if(deliveryProfile){
    listenOrders();
   }
-
  }
 
 });
