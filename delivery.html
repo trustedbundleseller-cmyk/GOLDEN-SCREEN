@@ -1,4 +1,4 @@
-
+<!-- ============ delivery.html ============ -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,28 +7,37 @@
 <meta name="theme-color" content="#b51220">
 <title>GOLDEN CINEMA - Delivery</title>
 <style>
-:root{--red:#bd1422;--bg:#f4f4f4;--white:#fff;--text:#222;--muted:#777;--border:#e7e7e7}
+:root{--red:#bd1422;--red-dark:#8f0d18;--bg:#f4f4f4;--white:#fff;--text:#222;--muted:#777;--border:#e7e7e7;--green:#16834b;--blue:#1b4b7a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
-header{background:var(--red);color:white;padding:17px;display:flex;justify-content:space-between;align-items:center}
+header{background:var(--red);color:#fff;padding:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo{font-size:20px;font-weight:900}
 .logo small{display:block;font-size:10px;letter-spacing:2px;margin-top:3px}
-button{border:0;border-radius:8px;padding:12px 15px;font-weight:bold;cursor:pointer;background:var(--red);color:white}
-button:disabled{opacity:.5}
-.dark{background:#333}.green{background:#16834b}
-input{width:100%;padding:14px;border:1px solid #ddd;border-radius:8px;margin:8px 0 15px;font-size:18px;letter-spacing:4px}
+button{border:0;border-radius:8px;padding:12px 15px;font-weight:bold;cursor:pointer;background:var(--red);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+.dark{background:#333}.green{background:var(--green)}.blue{background:var(--blue)}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:8px;margin:8px 0 15px;font-size:18px;letter-spacing:4px;text-align:center}
 label{font-size:13px;font-weight:bold;color:#555}
 .container{max-width:750px;margin:auto;padding:15px}
-.card{background:white;border-radius:12px;padding:18px;margin-bottom:15px;border:1px solid var(--border)}
+.card{background:#fff;border-radius:12px;padding:18px;margin-bottom:15px;border:1px solid var(--border)}
 h2{font-size:19px;margin:0 0 14px;color:var(--red)}
 .hidden{display:none!important}
 .msg{padding:12px;border-radius:8px;font-size:13px;margin-top:10px;word-break:break-word}
 .err{background:#ffeded;color:#a00}.ok{background:#e7f8ed;color:#126a35}
-.order{background:white;border:1px solid #ddd;border-left:5px solid var(--red);padding:15px;border-radius:10px;margin:13px 0}
+.order{background:#fff;border:1px solid #ddd;border-left:5px solid var(--red);padding:15px;border-radius:10px;margin:13px 0}
+.order.out{border-left-color:var(--green)}
 .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.badge{font-size:11px;background:#fff0d9;color:#8b4c00;padding:6px 9px;border-radius:20px}
+.badge{font-size:11px;background:#fff0d9;color:#8b4c00;padding:6px 9px;border-radius:20px;font-weight:bold}
+.badge.out{background:#e7f8ed;color:#126a35}
 .items{background:#f7f7f7;padding:12px;border-radius:8px;margin:12px 0;font-size:14px}
 .small{font-size:12px;color:#777}
+.kv{font-size:13px;line-height:1.9}
+.kv b{color:#222}
+.team{background:#f2f0fb;border:1px solid #ded7f5;border-radius:8px;padding:10px;margin:10px 0;font-size:12.5px;color:#4a2578}
+.statRow{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--red)}
+.stat span{font-size:10px;color:#777;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -42,8 +51,8 @@ h2{font-size:19px;margin:0 0 14px;color:var(--red)}
 
 <section id="loginBox" class="card" style="max-width:420px;margin:45px auto">
  <h2>DELIVERY PARTNER LOGIN</h2>
- <label>4-DIGIT DELIVERY ID</label>
- <input id="deliveryPin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit ID">
+ <label>4-DIGIT PIN</label>
+ <input id="deliveryPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
  <button id="loginBtn" style="width:100%" onclick="login()">LOGIN</button>
  <div id="loginMsg"></div>
 </section>
@@ -52,9 +61,14 @@ h2{font-size:19px;margin:0 0 14px;color:var(--red)}
  <div class="card">
   <h2 id="partnerName">Welcome</h2>
   <div class="small" id="partnerInfo"></div>
+  <div class="statRow" style="margin-top:14px">
+   <div class="stat"><b id="activeCount">0</b><span>ACTIVE ORDERS</span></div>
+   <div class="stat"><b id="tripCount">0</b><span>ACTIVE TRIPS</span></div>
+  </div>
  </div>
  <div class="card">
-  <h2>MY READY ORDERS</h2>
+  <h2>MY DELIVERY ORDERS</h2>
+  <div class="small" style="margin-bottom:10px">Assigned orders ಮತ್ತು pickup ಮಾಡಿದ orders ಮಾತ್ರ ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.</div>
   <div id="ordersList">Loading orders...</div>
  </div>
 </section>
@@ -79,63 +93,65 @@ firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth();
 const db=firebase.firestore();
 
-let partner=null;
-let partnerId=null;
-let stopOrders=null;
+let partner=null,partnerId=null,stopOrders=null;
 
 async function hashPin(pin){
  const bytes=new TextEncoder().encode(pin);
  const digest=await crypto.subtle.digest("SHA-256",bytes);
- return Array.from(new Uint8Array(digest))
-  .map(b=>b.toString(16).padStart(2,"0")).join("");
+ return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
-
 function showMsg(id,text,type="ok"){
  const el=document.getElementById(id);
  el.className="msg "+type;
  el.textContent=text;
 }
+function stKey(o){return (o.orderStatus||o.status||"").toLowerCase().replace(/\s+/g,"_");}
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function tsMs(v){if(!v)return 0;if(typeof v.toMillis==="function")return v.toMillis();if(v.seconds)return v.seconds*1000;return 0;}
 
 async function login(){
  const pin=document.getElementById("deliveryPin").value.trim();
  if(!/^\d{4}$/.test(pin)){
-  showMsg("loginMsg","Enter a valid 4-digit Delivery ID.","err");
+  showMsg("loginMsg","4 ಅಂಕಿಯ PIN ನಮೂದಿಸಿ.","err");
   return;
  }
-
  const btn=document.getElementById("loginBtn");
- btn.disabled=true;
- btn.textContent="PLEASE WAIT...";
+ btn.disabled=true;btn.textContent="PLEASE WAIT...";
 
  try{
-  if(!auth.currentUser || !auth.currentUser.isAnonymous){
+  if(!auth.currentUser||!auth.currentUser.isAnonymous){
    await auth.signOut().catch(()=>{});
    await auth.signInAnonymously();
   }
 
   partnerId=await hashPin(pin);
-  const snap=await db.collection("food_staff").doc(partnerId).get();
+  const snap=await db.collection("food_staff")
+   .where("pinHash","==",partnerId).limit(1).get();
 
-  if(!snap.exists || snap.data().active!==true ||
-     snap.data().role!=="delivery"){
-   throw new Error("Invalid or inactive Delivery ID.");
-  }
+  if(snap.empty)throw new Error("Invalid PIN.");
+  const doc=snap.docs[0];
+  const data=doc.data();
 
-  partner={id:snap.id,...snap.data()};
+  if(data.active!==true)throw new Error("This partner is inactive. Contact theatre.");
+  if(data.role!=="delivery")throw new Error("Invalid PIN.");
+
+  partner={id:doc.id,...data};
+
   document.getElementById("loginBox").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
   document.getElementById("logoutBtn").classList.remove("hidden");
   document.getElementById("partnerName").textContent="Welcome, "+partner.name;
   document.getElementById("partnerInfo").textContent=
-   (partner.theatreName||"Theatre")+" / "+(partner.counterName||"Counter");
+   (partner.theatreName||"Theatre")+" • shared across all counters";
 
   loadOrders();
  }catch(e){
   console.error(e);
   showMsg("loginMsg",e.message||"Login failed.","err");
  }finally{
-  btn.disabled=false;
-  btn.textContent="LOGIN";
+  btn.disabled=false;btn.textContent="LOGIN";
  }
 }
 
@@ -143,16 +159,16 @@ function loadOrders(){
  if(stopOrders)stopOrders();
 
  stopOrders=db.collection("food_orders")
-  .where("assignedDeliveryStaff","==",partnerId)
+  .where("assignedDeliveryStaff","array-contains",partner.id)
   .onSnapshot(snap=>{
    const orders=snap.docs.map(d=>({id:d.id,...d.data()}))
-    .filter(o=>o.orderStatus==="ready"||o.orderStatus==="out_for_delivery");
+    .filter(o=>["assigned","out_for_delivery"].includes(stKey(o)));
 
+   orders.sort((a,b)=>tsMs(a.assignedAt||a.createdAt)-tsMs(b.assignedAt||b.createdAt));
    renderOrders(orders);
   },e=>{
    console.error(e);
-   document.getElementById("ordersList").textContent=
-    "Unable to load orders: "+e.message;
+   document.getElementById("ordersList").textContent="Unable to load orders: "+e.message;
   });
 }
 
@@ -160,83 +176,159 @@ function renderOrders(orders){
  const el=document.getElementById("ordersList");
  el.innerHTML="";
 
+ document.getElementById("activeCount").textContent=orders.length;
+ document.getElementById("tripCount").textContent=
+  new Set(orders.flatMap(o=>o.deliveryTripIds||[])).size;
+
  if(!orders.length){
-  el.textContent="No orders assigned to you right now.";
+  el.textContent="ಈಗ ನಿಮಗೆ Assigned Orders ಇಲ್ಲ.";
   return;
  }
 
- orders.sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
-
  orders.forEach(o=>{
+  const s=stKey(o);
+  const out=s==="out_for_delivery";
+
   const box=document.createElement("div");
-  box.className="order";
+  box.className="order"+(out?" out":"");
 
   const top=document.createElement("div");
   top.className="top";
 
   const title=document.createElement("b");
-  title.textContent="Seat "+(o.seatNumber||"-")+" / Screen "+(o.screenId||"-");
+  title.textContent="Seat "+(o.seatLabel||o.seatNumber||"—");
 
   const badge=document.createElement("span");
-  badge.className="badge";
-  badge.textContent=(o.orderStatus||"ready").toUpperCase();
+  badge.className="badge"+(out?" out":"");
+  badge.textContent=out?"OUT FOR DELIVERY":"ASSIGNED";
 
   top.append(title,badge);
 
-  const info=document.createElement("p");
-  info.className="small";
-  info.textContent="Order ID: "+o.id;
+  const kv=document.createElement("div");
+  kv.className="kv";
+  kv.innerHTML=
+   "<b>Order ID:</b> "+safe(o.orderId||o.id)+"<br>"+
+   "<b>Theatre:</b> "+safe(o.theatreName||"—")+"<br>"+
+   "<b>Counter:</b> "+safe(o.counterName||"—")+"<br>"+
+   "<b>Screen:</b> "+safe(o.screenName||o.screenId||"—")+"<br>"+
+   "<b>Seat:</b> "+safe(o.seatLabel||o.seatNumber||"—")+"<br>"+
+   "<b>Delivery type:</b> "+safe(o.deliveryMethod||"—")+"<br>"+
+   "<b>Payment:</b> "+safe(o.paymentMethod||"cash")+" / "+safe(o.paymentStatus||"pending");
 
   const items=document.createElement("div");
   items.className="items";
-
   (o.items||[]).forEach(i=>{
    const line=document.createElement("div");
-   line.textContent=(i.name||"Item")+" × "+(i.quantity||1);
+   line.textContent=(i.name||"Item")+" × "+(i.quantity||i.qty||1)+" — ₹"+(Number(i.price||0)*Number(i.quantity||i.qty||1));
    items.append(line);
   });
 
   const amount=document.createElement("b");
-  amount.textContent="Total: ₹"+Number(o.totalAmount||0).toFixed(2);
+  amount.textContent="Total: ₹"+Number(o.totalAmount??o.total??0).toFixed(2);
+
+  const team=document.createElement("div");
+  team.className="team";
+  team.innerHTML="<b>TEAM:</b> "+safe((o.assignedDeliveryNames||[]).join(" • ")||"—")+
+   "<br><b>TRIP:</b> "+safe((o.deliveryTripIds||[]).map(t=>t.slice(-6).toUpperCase()).join(", ")||"—");
+
+  box.append(top,kv,items,amount,team);
 
   const btn=document.createElement("button");
-  btn.className="green";
   btn.style.width="100%";
-  btn.style.marginTop="13px";
-  btn.textContent="MARK AS DELIVERED";
-  btn.onclick=()=>markDelivered(o.id,btn);
+  btn.style.marginTop="12px";
 
-  box.append(top,info,items,amount,btn);
+  if(!out){
+   btn.className="blue";
+   btn.textContent="PICKUP ORDER";
+   btn.onclick=()=>pickupOrder(o.id,btn);
+  }else{
+   btn.className="green";
+   btn.textContent="MARK AS DELIVERED";
+   btn.onclick=()=>markDelivered(o.id,btn);
+  }
+
+  box.append(btn);
   el.append(box);
  });
+
+ const locked=orders.some(o=>stKey(o)==="out_for_delivery");
+ document.getElementById("partnerInfo").textContent=
+  (partner.theatreName||"Theatre")+(locked?" • trip locked":" • team may change before pickup");
+}
+
+async function pickupOrder(id,btn){
+ if(!confirm("Pickup ಮಾಡಿದ್ದೀರಾ? Pickup ನಂತರ team lock ಆಗುತ್ತದೆ."))return;
+
+ btn.disabled=true;btn.textContent="UPDATING...";
+
+ try{
+  await db.runTransaction(async tx=>{
+   const ref=db.collection("food_orders").doc(id);
+   const snap=await tx.get(ref);
+   if(!snap.exists)throw new Error("Order ಸಿಗಲಿಲ್ಲ.");
+
+   const o=snap.data();
+   const s=stKey(o);
+
+   if(s==="out_for_delivery")throw new Error("ಈಗಾಗಲೇ Pickup ಆಗಿದೆ.");
+   if(s!=="assigned")throw new Error("Order ಇನ್ನೂ Assigned ಆಗಿಲ್ಲ.");
+   if(!(o.assignedDeliveryStaff||[]).includes(partner.id))throw new Error("ಇದು ನಿಮ್ಮ Order ಅಲ್ಲ.");
+
+   tx.update(ref,{
+    status:"Out for Delivery",orderStatus:"out_for_delivery",
+    pickedUpAt:firebase.firestore.FieldValue.serverTimestamp(),
+    pickedUpBy:partner.id,pickedUpByName:partner.name,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+
+   (o.deliveryTripIds||[]).forEach(tid=>{
+    tx.update(db.collection("food_delivery_trips").doc(tid),{locked:true});
+   });
+  });
+ }catch(e){
+  alert("Pickup failed: "+e.message);
+  btn.disabled=false;btn.textContent="PICKUP ORDER";
+ }
 }
 
 async function markDelivered(id,btn){
- if(!confirm("Confirm that this order has been delivered?"))return;
+ if(!confirm("Order Deliver ಆಗಿದೆಯೇ?"))return;
 
- btn.disabled=true;
- btn.textContent="UPDATING...";
+ btn.disabled=true;btn.textContent="UPDATING...";
 
  try{
-  await db.collection("food_orders").doc(id).update({
-   orderStatus:"delivered",
-   deliveredAt:firebase.firestore.FieldValue.serverTimestamp(),
-   deliveredBy:auth.currentUser.uid,
-   deliveryPartnerId:partnerId,
-   deliveryPartnerName:partner.name
+  await db.runTransaction(async tx=>{
+   const ref=db.collection("food_orders").doc(id);
+   const snap=await tx.get(ref);
+   if(!snap.exists)throw new Error("Order ಸಿಗಲಿಲ್ಲ.");
+
+   const o=snap.data();
+   if(stKey(o)==="delivered")throw new Error("ಈಗಾಗಲೇ Delivered.");
+   if(!(o.assignedDeliveryStaff||[]).includes(partner.id))throw new Error("ಇದು ನಿಮ್ಮ Order ಅಲ್ಲ.");
+
+   tx.update(ref,{
+    status:"Delivered",orderStatus:"delivered",
+    deliveredAt:firebase.firestore.FieldValue.serverTimestamp(),
+    deliveredBy:partner.id,deliveredByName:partner.name,
+    deliveryPartnerId:partner.id,deliveryPartnerName:partner.name,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+
+   (o.assignedDeliveryStaff||[]).forEach(pid=>{
+    tx.update(db.collection("food_staff").doc(pid),{
+     activeOrderCount:firebase.firestore.FieldValue.increment(-1)
+    });
+   });
   });
  }catch(e){
-  console.error(e);
   alert("Update failed: "+e.message);
-  btn.disabled=false;
-  btn.textContent="MARK AS DELIVERED";
+  btn.disabled=false;btn.textContent="MARK AS DELIVERED";
  }
 }
 
 async function logout(){
  if(stopOrders){stopOrders();stopOrders=null;}
- partner=null;
- partnerId=null;
+ partner=null;partnerId=null;
  await auth.signOut();
  document.getElementById("dashboard").classList.add("hidden");
  document.getElementById("logoutBtn").classList.add("hidden");
