@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a0d">
 <title>GOLDEN CINEMA - Super Admin</title>
 
@@ -17,74 +17,70 @@
 body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
 header{
  background:#111318;border-bottom:1px solid var(--border);
- padding:16px;display:flex;align-items:center;justify-content:space-between;
- position:sticky;top:0;z-index:5
+ padding:15px;display:flex;align-items:center;justify-content:space-between;
+ position:sticky;top:0;z-index:10
 }
 .brand{font-size:20px;font-weight:900;color:var(--gold)}
-.brand small{display:block;font-size:10px;color:#aaa;letter-spacing:3px}
+.brand small{display:block;font-size:10px;color:#aaa;letter-spacing:3px;margin-top:4px}
 button{
- border:0;border-radius:8px;padding:12px 16px;
+ border:0;border-radius:8px;padding:12px 15px;
  background:var(--gold);color:#17130a;font-weight:bold;cursor:pointer
 }
 button:disabled{opacity:.5;cursor:not-allowed}
 button.red{background:var(--red);color:white}
 button.dark{background:var(--panel2);color:white}
-button.green{background:#17663c;color:white}
+button.green{background:#17683c;color:white}
 input,select,textarea{
  width:100%;padding:13px;margin:7px 0 13px;
  background:#0d0f13;color:white;border:1px solid var(--border);
- border-radius:8px;outline:none;font-family:Arial,sans-serif
+ border-radius:8px;outline:none;font:inherit
 }
 textarea{min-height:110px;resize:vertical}
 label{font-size:13px;color:var(--gold2)}
 h2{font-size:19px;color:var(--gold)}
-h3{font-size:16px;color:var(--gold2)}
+h3{font-size:15px;color:var(--gold2)}
 p{line-height:1.5}
 .hidden{display:none!important}
-.container{max-width:1100px;margin:auto;padding:16px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:13px;padding:17px;margin-bottom:15px
-}
+.container{max-width:1150px;margin:auto;padding:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:17px;margin-bottom:15px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .stat{background:var(--panel2);padding:15px;border-radius:10px}
 .stat b{font-size:23px;color:var(--gold)}
 .stat small{display:block;color:var(--muted);margin-top:5px}
-.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:15px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:20px 0 15px}
 .tabs button{white-space:nowrap}
 .tabs button.active{background:var(--red);color:white}
 .tablewrap{overflow:auto}
 table{width:100%;border-collapse:collapse;min-width:650px}
 th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border);font-size:13px}
 th{color:var(--gold)}
-.msg{padding:12px;border-radius:8px;margin:10px 0;font-size:13px;overflow-wrap:anywhere}
+.msg{padding:12px;border-radius:8px;margin:10px 0;font-size:13px;word-break:break-word}
 .ok{background:#123b27;color:#a8f0c5}
 .err{background:#4a1720;color:#ffc2c8}
 .link{color:var(--gold2);word-break:break-all;font-size:12px}
-.searchbox{margin-top:15px;background:#171a21;border:1px solid var(--gold)}
+.searchbox{font-size:16px;border:1px solid var(--gold);padding:15px}
 .small{font-size:12px;color:var(--muted)}
-.badge{display:inline-block;padding:5px 9px;border-radius:6px;background:#292d36;color:var(--gold2);font-size:11px}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.actions button{padding:9px 11px;font-size:12px}
-.seat-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:9px}
-.seat-item{background:#20232b;padding:10px;border-radius:8px;text-align:center;font-size:12px}
-.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
-.qr-card{background:#fff;color:#111;border-radius:9px;padding:12px;text-align:center;break-inside:avoid}
-.qr-card img{width:115px;height:115px;display:block;margin:8px auto}
-.qr-card b{font-size:13px}
-.qr-card small{display:block;font-size:10px;word-break:break-all}
-@media(max-width:600px){
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#292d36;font-size:11px;color:var(--gold2)}
+.seatitem{background:#20232b;padding:10px;border-radius:8px;margin:5px 0;font-size:12px}
+.qrgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qrbox{background:white;color:#111;text-align:center;padding:12px;border-radius:8px;break-inside:avoid}
+.qrbox canvas,.qrbox img{max-width:100%;height:auto!important}
+.qrbox strong{display:block;margin:5px 0;font-size:13px}
+.qrbox small{font-size:10px;word-break:break-all}
+@media(max-width:650px){
  .grid{grid-template-columns:1fr}
  .brand{font-size:17px}
+ .qrgrid{grid-template-columns:repeat(2,1fr)}
  header{padding:12px}
- .container{padding:10px}
 }
 @media print{
  body{background:white;color:black}
- header,.no-print,#dashboardTitle{display:none!important}
+ header,.container>*:not(#printArea),#printArea>h2,#printArea>p{display:none!important}
  #printArea{display:block!important}
- .qr-grid{grid-template-columns:repeat(3,1fr)}
- .qr-card{border:1px solid #ddd;margin:5px}
+ #qrGrid{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px}
+ .qrbox{border:1px solid #ddd}
 }
 </style>
 </head>
@@ -113,22 +109,26 @@ th{color:var(--gold)}
 
 <section id="dashboard" class="hidden">
 
- <h2 id="dashboardTitle">SUPER ADMIN DASHBOARD</h2>
+ <h2>SUPER ADMIN DASHBOARD</h2>
 
  <div class="grid">
   <div class="stat"><b id="theatreCount">0</b><small>Total Theatres</small></div>
   <div class="stat"><b id="activeCount">0</b><small>Active Theatres</small></div>
+  <div class="stat"><b id="counterCount">0</b><small>Total Kitchen Counters</small></div>
+  <div class="stat"><b id="screenCount">0</b><small>Total Screens</small></div>
  </div>
 
- <div class="tabs no-print" style="margin-top:20px">
+ <div class="tabs">
   <button class="active" onclick="showTab('theatres',this)">THEATRES</button>
+  <button onclick="showTab('management',this)">SCREEN / SEAT QR</button>
+  <button onclick="showTab('counters',this)">KITCHEN COUNTERS</button>
   <button onclick="showTab('commission',this)">COMMISSION</button>
  </div>
 
+ <!-- THEATRES -->
  <div id="theatresTab">
 
-  <!-- ADD THEATRE -->
-  <div class="card no-print">
+  <div class="card">
    <h2>ADD NEW THEATRE</h2>
 
    <label>THEATRE NAME</label>
@@ -147,75 +147,128 @@ th{color:var(--gold)}
    <div id="theatreMsg"></div>
   </div>
 
-  <!-- SEARCH -->
-  <div class="card no-print">
+  <div class="card">
    <h2>SEARCH THEATRE</h2>
-   <input id="searchInput" class="searchbox"
-    placeholder="Search Theatre Name or 6-digit Theatre ID..."
+   <input id="theatreSearch" class="searchbox"
+    placeholder="Search theatre name or 6-digit Theatre ID..."
     oninput="renderTheatres()">
-   <div class="small">Theatre name ಅಥವಾ 6-digit ID ನಮೂದಿಸಿ.</div>
   </div>
 
-  <!-- THEATRE LIST -->
-  <div class="card no-print">
+  <div class="card">
    <h2>THEATRE PARTNERS</h2>
    <div class="tablewrap">
     <table>
      <thead>
       <tr>
-       <th>Theatre ID</th>
-       <th>Theatre</th>
+       <th>Theatre / ID</th>
        <th>Location</th>
        <th>Status</th>
-       <th>Kitchen</th>
+       <th>Kitchen Link</th>
        <th>Manage</th>
       </tr>
      </thead>
      <tbody id="theatreRows">
-      <tr><td colspan="6">Loading...</td></tr>
+      <tr><td colspan="5">Loading...</td></tr>
      </tbody>
     </table>
    </div>
   </div>
+ </div>
 
-  <!-- SCREEN AND SEAT MANAGER -->
-  <div id="screenManager" class="card hidden no-print">
-   <div class="actions" style="justify-content:space-between">
-    <h2 style="margin-top:5px">SCREEN & SEAT QR MANAGEMENT</h2>
-    <button class="dark" onclick="closeScreenManager()">CLOSE</button>
-   </div>
+ <!-- SCREEN AND SEAT MANAGEMENT -->
+ <div id="managementTab" class="hidden">
 
-   <div id="selectedTheatreInfo" class="msg ok"></div>
-
-   <h3>ADD NEW SCREEN</h3>
-   <label>SCREEN NAME / NUMBER</label>
-   <input id="screenName" placeholder="Example: Screen 1">
-
-   <label>MANUAL SEAT NUMBERS</label>
-   <textarea id="seatInput" placeholder="A1, A2, A3, A4
-A5, A6, A7
-B1, B2, B3, B4"></textarea>
-
-   <p class="small">
-    Seat ಹೆಸರುಗಳನ್ನು comma ಅಥವಾ ಹೊಸ ಸಾಲಿನಲ್ಲಿ ಬೇರ್ಪಡಿಸಿ ಬರೆಯಿರಿ.
-    ಉದಾ: A1, A2, A3, B1, B2.
-   </p>
-
-   <button id="saveScreenBtn" onclick="addScreen()">SAVE SCREEN & GENERATE SEAT URLS</button>
-   <div id="screenMsg"></div>
-
-   <hr style="border-color:var(--border);margin:22px 0">
-
-   <h3>AVAILABLE SCREENS</h3>
-   <div id="screenList">
-    <p class="small">Select a theatre.</p>
-   </div>
+  <div class="card">
+   <h2>SELECT THEATRE</h2>
+   <label>THEATRE</label>
+   <select id="manageTheatre" onchange="loadSelectedTheatre()">
+    <option value="">Select Theatre</option>
+   </select>
+   <div id="selectedTheatreInfo"></div>
   </div>
 
-  <!-- QR PRINT AREA -->
-  <div id="printArea" class="card hidden">
-   <h2 id="printHeading">SEAT QR CODES</h2>
-   <div id="qrArea" class="qr-grid"></div>
+  <div id="screenManager" class="hidden">
+
+   <div class="card">
+    <h2>ADD NEW SCREEN</h2>
+
+    <label>SCREEN NAME / NUMBER</label>
+    <input id="screenName" placeholder="Example: Screen 1">
+
+    <label>SEAT NAMES - MANUAL ENTRY</label>
+    <textarea id="seatNames" placeholder="A1, A2, A3, A4
+B1, B2, B3, B4
+C1, C2, C3, C4"></textarea>
+
+    <p class="small">
+     Seat ಹೆಸರುಗಳನ್ನು comma ಅಥವಾ ಹೊಸ line ಮೂಲಕ ನಮೂದಿಸಿ.
+     ಉದಾ: A1, A2, A3, B1, B2, B3.
+     Duplicate seat names ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ.
+    </p>
+
+    <button id="addScreenBtn" onclick="addScreen()">SAVE SCREEN & GENERATE SEAT URLS</button>
+    <div id="screenMsg"></div>
+   </div>
+
+   <div class="card">
+    <h2>SCREEN LIST & SEAT URLS</h2>
+    <div id="screenList">Select a theatre.</div>
+   </div>
+
+   <div class="card">
+    <h2>BULK QR GENERATION</h2>
+    <p class="small">ಆಯ್ಕೆ ಮಾಡಿದ Theatreಯ ಎಲ್ಲಾ Screens ಮತ್ತು Seats QR codes ಒಟ್ಟಿಗೆ ಸೃಷ್ಟಿಸಿ Print ಮಾಡಬಹುದು.</p>
+    <button class="green" onclick="generateAllQR()">GENERATE ALL SEAT QR</button>
+    <button class="dark" onclick="printQR()">PRINT ALL QR</button>
+    <div id="qrMsg"></div>
+   </div>
+
+   <div class="card hidden" id="printArea">
+    <h2>GOLDEN CINEMA - SEAT QR CODES</h2>
+    <p id="printTheatreName"></p>
+    <div id="qrGrid" class="qrgrid"></div>
+   </div>
+
+  </div>
+ </div>
+
+ <!-- COUNTERS -->
+ <div id="countersTab" class="hidden">
+
+  <div class="card">
+   <h2>CREATE KITCHEN COUNTER</h2>
+
+   <label>SELECT THEATRE</label>
+   <select id="counterTheatre">
+    <option value="">Select Theatre</option>
+   </select>
+
+   <label>COUNTER NAME</label>
+   <input id="counterName" placeholder="Example: Counter 1 / Main Counter">
+
+   <label>COUNTER LOCATION (OPTIONAL)</label>
+   <input id="counterLocation" placeholder="Example: Ground Floor">
+
+   <button id="createCounterBtn" onclick="createCounter()">CREATE COUNTER</button>
+   <div id="counterMsg"></div>
+  </div>
+
+  <div class="card">
+   <h2>EXISTING KITCHEN COUNTERS</h2>
+   <label>FILTER BY THEATRE</label>
+   <select id="counterFilter" onchange="loadCounters()">
+    <option value="">All Theatres</option>
+   </select>
+   <div class="tablewrap">
+    <table>
+     <thead>
+      <tr><th>Theatre</th><th>Counter</th><th>Location</th><th>Counter ID</th></tr>
+     </thead>
+     <tbody id="counterRows">
+      <tr><td colspan="4">Loading...</td></tr>
+     </tbody>
+    </table>
+   </div>
   </div>
 
  </div>
@@ -238,8 +291,8 @@ B1, B2, B3, B4"></textarea>
    <div id="commissionMsg"></div>
 
    <p class="small">
-    ಈ setting ಹೊಸ ordersಗೆ ಅನ್ವಯವಾಗುವಂತೆ ಮುಂದಿನ ಹಂತದಲ್ಲಿ
-    order calculationಗೆ connect ಮಾಡುತ್ತೇವೆ.
+    ಈ setting save ಆಗುತ್ತದೆ. Actual order commission calculationಗೆ
+    trusted backend integration ಇನ್ನೂ ಅಗತ್ಯವಿದೆ.
    </p>
   </div>
  </div>
@@ -270,25 +323,19 @@ const db = firebase.firestore();
 
 let currentUser = null;
 let theatreUnsubscribe = null;
-let allTheatres = [];
+let counterUnsubscribe = null;
+let theatres = [];
+let selectedTheatre = null;
 let selectedTheatreId = null;
-let selectedTheatreData = null;
 
 function message(id,text,type="ok"){
  const el=document.getElementById(id);
+ if(!el)return;
  el.className="msg "+type;
  el.textContent=text;
 }
 
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
-}
-
-/* LOGIN */
-
-async function login(){
+function login(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
  const btn=document.getElementById("loginBtn");
@@ -301,19 +348,15 @@ async function login(){
  btn.disabled=true;
  btn.textContent="CONNECTING...";
 
- try{
-  const result=await auth.signInWithEmailAndPassword(email,password);
-  if(result.user.uid!==ADMIN_UID){
-   await auth.signOut();
-   message("loginMsg","ಈ account Super Admin ಅಲ್ಲ.","err");
-  }
- }catch(e){
+ auth.signInWithEmailAndPassword(email,password)
+ .catch(e=>{
   console.error(e);
   message("loginMsg",e.code+" : "+e.message,"err");
- }finally{
+ })
+ .finally(()=>{
   btn.disabled=false;
   btn.textContent="LOGIN";
- }
+ });
 }
 
 auth.onAuthStateChanged(user=>{
@@ -322,7 +365,9 @@ auth.onAuthStateChanged(user=>{
   document.getElementById("loginBox").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
   document.getElementById("logoutBtn").classList.remove("hidden");
+
   startTheatreListener();
+  startCounterListener();
   loadCommission();
  }else{
   currentUser=null;
@@ -330,10 +375,9 @@ auth.onAuthStateChanged(user=>{
   document.getElementById("dashboard").classList.add("hidden");
   document.getElementById("logoutBtn").classList.add("hidden");
 
-  if(theatreUnsubscribe){
-   theatreUnsubscribe();
-   theatreUnsubscribe=null;
-  }
+  if(theatreUnsubscribe){theatreUnsubscribe();theatreUnsubscribe=null;}
+  if(counterUnsubscribe){counterUnsubscribe();counterUnsubscribe=null;}
+
   if(user)auth.signOut().catch(console.error);
  }
 });
@@ -342,11 +386,10 @@ async function logout(){
  await auth.signOut();
 }
 
-/* TABS */
-
 function showTab(tab,button){
- document.getElementById("theatresTab").classList.toggle("hidden",tab!=="theatres");
- document.getElementById("commissionTab").classList.toggle("hidden",tab!=="commission");
+ ["theatres","management","counters","commission"].forEach(name=>{
+  document.getElementById(name+"Tab").classList.toggle("hidden",name!==tab);
+ });
 
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
@@ -358,134 +401,143 @@ function startTheatreListener(){
  if(theatreUnsubscribe)theatreUnsubscribe();
 
  theatreUnsubscribe=db.collection("food_theatres")
+ .orderBy("createdAt","desc")
  .onSnapshot(snapshot=>{
-  allTheatres=snapshot.docs.map(doc=>({
-   id:doc.id,
-   ...doc.data()
-  }));
+  theatres=snapshot.docs.map(d=>({id:d.id,...d.data()}));
 
-  allTheatres.sort((a,b)=>{
-   const av=a.createdAt?.toMillis?.()||0;
-   const bv=b.createdAt?.toMillis?.()||0;
-   return bv-av;
-  });
-
-  document.getElementById("theatreCount").textContent=allTheatres.length;
+  document.getElementById("theatreCount").textContent=theatres.length;
   document.getElementById("activeCount").textContent=
-   allTheatres.filter(t=>t.active===true).length;
+   theatres.filter(t=>t.active===true).length;
 
   renderTheatres();
-
-  if(selectedTheatreId){
-   const updated=allTheatres.find(t=>t.id===selectedTheatreId);
-   if(updated){
-    selectedTheatreData=updated;
-    renderScreens();
-   }
-  }
+  refreshTheatreSelects();
+  updateScreenCount();
  },error=>{
   console.error(error);
-  message("theatreMsg","Theatre data load failed: "+error.message,"err");
+  message("theatreMsg","Theatre load failed: "+error.message,"err");
  });
 }
 
 function renderTheatres(){
  const tbody=document.getElementById("theatreRows");
- const search=document.getElementById("searchInput").value.trim().toLowerCase();
-
- const filtered=allTheatres.filter(t=>
-  String(t.name||"").toLowerCase().includes(search) ||
-  String(t.publicTheatreId||t.id).toLowerCase().includes(search) ||
-  String(t.address||"").toLowerCase().includes(search)
- );
+ const q=(document.getElementById("theatreSearch").value||"").trim().toLowerCase();
 
  tbody.innerHTML="";
 
+ const filtered=theatres.filter(t=>
+  (t.name||"").toLowerCase().includes(q) ||
+  String(t.publicTheatreId||"").includes(q) ||
+  (t.address||"").toLowerCase().includes(q)
+ );
+
  if(!filtered.length){
-  tbody.innerHTML='<tr><td colspan="6">No matching theatres found.</td></tr>';
+  tbody.innerHTML='<tr><td colspan="5">No matching theatres found.</td></tr>';
   return;
  }
 
  filtered.forEach(t=>{
-  const kitchenUrl=new URL("kitchen.html",location.href);
-  kitchenUrl.searchParams.set("theatre",t.id);
-
   const tr=document.createElement("tr");
 
-  const id=document.createElement("td");
-  id.innerHTML='<span class="badge">'+escapeHTML(t.publicTheatreId||t.id)+'</span>';
-
   const name=document.createElement("td");
-  name.textContent=t.name||"";
+  name.innerHTML="";
+  const strong=document.createElement("strong");
+  strong.textContent=t.name||"Unnamed Theatre";
+  const id=document.createElement("div");
+  id.className="pill";
+  id.textContent="ID: "+(t.publicTheatreId||"Not assigned");
+  name.append(strong,document.createElement("br"),id);
 
   const address=document.createElement("td");
-  address.textContent=t.address||"";
+  address.textContent=t.address||"-";
 
   const status=document.createElement("td");
   status.textContent=t.active?"ACTIVE":"INACTIVE";
 
-  const kitchen=document.createElement("td");
+  const linkCell=document.createElement("td");
+  const kitchenUrl=new URL("kitchen.html",location.href);
+  kitchenUrl.searchParams.set("theatre",t.id);
+
   const a=document.createElement("a");
   a.className="link";
   a.href=kitchenUrl.href;
   a.target="_blank";
   a.textContent="OPEN KITCHEN";
-  kitchen.appendChild(a);
+  linkCell.appendChild(a);
 
   const manage=document.createElement("td");
   const btn=document.createElement("button");
-  btn.textContent="SCREENS / QR";
-  btn.onclick=()=>openScreenManager(t.id);
-  manage.appendChild(btn);
+  btn.className="dark";
+  btn.textContent="MANAGE";
+  btn.onclick=()=>{
+   showTabByName("management");
+   document.getElementById("manageTheatre").value=t.id;
+   loadSelectedTheatre();
+  };
 
-  tr.append(id,name,address,status,kitchen,manage);
+  const statusBtn=document.createElement("button");
+  statusBtn.className=t.active?"red":"green";
+  statusBtn.style.marginTop="5px";
+  statusBtn.textContent=t.active?"DEACTIVATE":"ACTIVATE";
+  statusBtn.onclick=()=>toggleTheatre(t);
+
+  manage.append(btn,document.createElement("br"),statusBtn);
+  tr.append(name,address,status,linkCell,manage);
   tbody.appendChild(tr);
  });
 }
 
-/* UNIQUE SIX DIGIT THEATRE ID */
-
-function randomSixDigit(){
- const array=new Uint32Array(1);
- crypto.getRandomValues(array);
- return String(100000+(array[0]%900000));
+function showTabByName(tab){
+ const buttons=[...document.querySelectorAll(".tabs button")];
+ const index={theatres:0,management:1,counters:2,commission:3}[tab];
+ showTab(tab,buttons[index]);
 }
 
-async function createUniqueTheatre(name,address,ownerName,ownerEmail){
- // Firestore transaction checks the six-digit document ID.
- // If it already exists, another ID is generated.
- for(let attempt=0;attempt<15;attempt++){
-  const id=randomSixDigit();
-  const ref=db.collection("food_theatres").doc(id);
+function refreshTheatreSelects(){
+ const selects=["manageTheatre","counterTheatre","counterFilter"];
 
-  try{
-   await db.runTransaction(async transaction=>{
-    const existing=await transaction.get(ref);
-    if(existing.exists){
-     throw new Error("ID_COLLISION");
-    }
+ selects.forEach(id=>{
+  const el=document.getElementById(id);
+  const old=el.value;
+  const first=id==="counterFilter"?"<option value=''>All Theatres</option>":"<option value=''>Select Theatre</option>";
 
-    transaction.set(ref,{
-     publicTheatreId:id,
-     name,
-     address,
-     ownerName,
-     ownerEmail,
-     active:true,
-     screens:[],
-     createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-     createdBy:currentUser.uid
-    });
+  el.innerHTML=first;
+
+  theatres.forEach(t=>{
+   const op=document.createElement("option");
+   op.value=t.id;
+   op.textContent=(t.name||"Theatre")+" - "+(t.publicTheatreId||"");
+   el.appendChild(op);
+  });
+
+  if([...el.options].some(o=>o.value===old))el.value=old;
+ });
+}
+
+async function generateUniqueTheatreId(){
+ /*
+  Reserve the six-digit ID in food_settings using a Firestore transaction.
+  This avoids two admins generating the same ID simultaneously.
+ */
+ for(let attempt=0;attempt<30;attempt++){
+  const id=String(Math.floor(100000+Math.random()*900000));
+  const ref=db.collection("food_settings").doc("theatre_id_"+id);
+
+  const reserved=await db.runTransaction(async tx=>{
+   const existing=await tx.get(ref);
+   if(existing.exists)return false;
+
+   tx.set(ref,{
+    publicTheatreId:id,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+    createdBy:currentUser.uid
    });
+   return true;
+  });
 
-   return id;
-  }catch(error){
-   if(error.message==="ID_COLLISION")continue;
-   throw error;
-  }
+  if(reserved)return id;
  }
 
- throw new Error("Unique Theatre ID ಸೃಷ್ಟಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
+ throw new Error("Unique Theatre ID ಸೃಷ್ಟಿಸಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
 }
 
 async function addTheatre(){
@@ -503,14 +555,28 @@ async function addTheatre(){
  btn.disabled=true;
  btn.textContent="CREATING...";
 
+ let publicId=null;
+
  try{
-  const id=await createUniqueTheatre(name,address,ownerName,ownerEmail);
+  publicId=await generateUniqueTheatreId();
 
-  message("theatreMsg","Theatre added successfully! 6-digit Theatre ID: "+id);
+  const ref=db.collection("food_theatres").doc();
 
-  ["tName","tAddress","ownerName","ownerEmail"].forEach(field=>{
-   document.getElementById(field).value="";
+  await ref.set({
+   name,address,ownerName,ownerEmail,
+   publicTheatreId:publicId,
+   active:true,
+   screens:[],
+   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+   createdBy:currentUser.uid
   });
+
+  message("theatreMsg","Theatre created successfully. 6-digit ID: "+publicId);
+
+  ["tName","tAddress","ownerName","ownerEmail"].forEach(id=>{
+   document.getElementById(id).value="";
+  });
+
  }catch(e){
   console.error(e);
   message("theatreMsg","Save failed: "+e.message,"err");
@@ -520,74 +586,75 @@ async function addTheatre(){
  }
 }
 
-/* SCREEN MANAGER */
-
-function openScreenManager(theatreId){
- const theatre=allTheatres.find(t=>t.id===theatreId);
- if(!theatre)return;
-
- selectedTheatreId=theatreId;
- selectedTheatreData=theatre;
-
- document.getElementById("screenManager").classList.remove("hidden");
- document.getElementById("selectedTheatreInfo").textContent=
-  "THEATRE: "+(theatre.name||"")+" | THEATRE ID: "+(theatre.publicTheatreId||theatre.id);
-
- document.getElementById("screenMsg").textContent="";
- document.getElementById("screenName").value="";
- document.getElementById("seatInput").value="";
-
- renderScreens();
- document.getElementById("screenManager").scrollIntoView({behavior:"smooth"});
-}
-
-function closeScreenManager(){
- selectedTheatreId=null;
- selectedTheatreData=null;
- document.getElementById("screenManager").classList.add("hidden");
-}
-
-function parseSeats(value){
- const parts=value.split(/[\s,;]+/);
- const seats=[...new Set(parts.map(x=>x.trim().toUpperCase()).filter(Boolean))];
-
- if(seats.length>1000){
-  throw new Error("ಒಂದು Screenಗೆ ಗರಿಷ್ಠ 1000 Seats ಮಾತ್ರ.");
- }
-
- if(seats.some(s=>s.length>15)){
-  throw new Error("Seat ಹೆಸರು 15 charactersಗಿಂತ ಚಿಕ್ಕದಾಗಿರಲಿ.");
- }
-
- return seats;
-}
-
-async function addScreen(){
- if(!selectedTheatreId)return;
-
- const screenName=document.getElementById("screenName").value.trim();
- let seats;
-
+async function toggleTheatre(t){
  try{
-  seats=parseSeats(document.getElementById("seatInput").value);
+  await db.collection("food_theatres").doc(t.id).update({
+   active:!t.active,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
  }catch(e){
-  message("screenMsg",e.message,"err");
+  alert("Status update failed: "+e.message);
+ }
+}
+
+/* SCREEN AND MANUAL SEAT SYSTEM */
+
+async function loadSelectedTheatre(){
+ const id=document.getElementById("manageTheatre").value;
+ selectedTheatreId=id;
+ selectedTheatre=theatres.find(t=>t.id===id)||null;
+
+ const manager=document.getElementById("screenManager");
+
+ if(!selectedTheatre){
+  manager.classList.add("hidden");
   return;
  }
 
- if(!screenName){
-  message("screenMsg","Screen name ನಮೂದಿಸಿ.","err");
+ manager.classList.remove("hidden");
+
+ document.getElementById("selectedTheatreInfo").innerHTML=
+  '<div class="msg ok">Theatre: '+escapeHTML(selectedTheatre.name)+
+  ' | Theatre ID: '+escapeHTML(selectedTheatre.publicTheatreId||"")+'</div>';
+
+ renderScreens();
+}
+
+function parseSeatNames(raw){
+ return [...new Set(
+  raw.split(/[\n,;]+/)
+  .map(s=>s.trim().toUpperCase())
+  .filter(Boolean)
+ )];
+}
+
+async function addScreen(){
+ if(!selectedTheatreId){
+  message("screenMsg","ಮೊದಲು Theatre ಆಯ್ಕೆಮಾಡಿ.","err");
+  return;
+ }
+
+ const name=document.getElementById("screenName").value.trim();
+ const raw=document.getElementById("seatNames").value;
+ const seats=parseSeatNames(raw);
+
+ if(!name){
+  message("screenMsg","Screen ಹೆಸರು ನಮೂದಿಸಿ.","err");
   return;
  }
 
  if(!seats.length){
-  message("screenMsg","ಕನಿಷ್ಠ ಒಂದು Seat ನಮೂದಿಸಿ.","err");
+  message("screenMsg","Seat names ನಮೂದಿಸಿ.","err");
   return;
  }
 
- const btn=document.getElementById("saveScreenBtn");
+ if(seats.length>500){
+  message("screenMsg","ಒಂದು Screenಗೆ ಗರಿಷ್ಠ 500 seats ಮಾತ್ರ ಸೇರಿಸಬಹುದು.","err");
+  return;
+ }
+
+ const btn=document.getElementById("addScreenBtn");
  btn.disabled=true;
- btn.textContent="SAVING...";
 
  try{
   const theatreRef=db.collection("food_theatres").doc(selectedTheatreId);
@@ -598,266 +665,309 @@ async function addScreen(){
   const data=snap.data();
   const screens=Array.isArray(data.screens)?data.screens:[];
 
-  if(screens.some(s=>String(s.name).toLowerCase()===screenName.toLowerCase())){
-   throw new Error("ಈ Screen name ಈಗಾಗಲೇ ಇದೆ.");
-  }
+  const duplicate=screens.some(s=>
+   (s.name||"").toLowerCase()===name.toLowerCase()
+  );
 
-  const screenId="SCR_"+Date.now().toString(36).toUpperCase();
+  if(duplicate)throw new Error("ಈ Screen ಹೆಸರು ಈಗಾಗಲೇ ಇದೆ.");
 
-  const newScreen={
+  const screenId="SCR_"+Date.now();
+
+  const seatObjects=seats.map((seat,index)=>({
+   seatId:"SEAT_"+index+"_"+Date.now(),
+   seatName:seat
+  }));
+
+  screens.push({
    screenId,
-   name:screenName,
-   seats:seats.map(seat=>({
-    seatId:seat,
-    active:true
-   })),
+   name,
+   seats:seatObjects,
    createdAt:new Date().toISOString()
-  };
+  });
 
   await theatreRef.update({
-   screens:[...screens,newScreen],
+   screens,
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   });
 
   document.getElementById("screenName").value="";
-  document.getElementById("seatInput").value="";
+  document.getElementById("seatNames").value="";
 
-  message("screenMsg","Screen saved! "+seats.length+" Seat URLs ready.");
+  message("screenMsg",name+" saved. "+seats.length+" seat URLs ready.");
+  await loadSelectedTheatre();
+
  }catch(e){
   console.error(e);
   message("screenMsg","Screen save failed: "+e.message,"err");
  }finally{
   btn.disabled=false;
-  btn.textContent="SAVE SCREEN & GENERATE SEAT URLS";
  }
 }
 
-/* SHOW SCREENS AND SEATS */
-
-function renderScreens(){
- if(!selectedTheatreData)return;
-
- const screens=Array.isArray(selectedTheatreData.screens)
-  ?selectedTheatreData.screens:[];
- const area=document.getElementById("screenList");
-
- area.innerHTML="";
-
- if(!screens.length){
-  area.innerHTML='<p class="small">ಈ Theatreಗೆ ಇನ್ನೂ Screens ಸೇರಿಸಿಲ್ಲ.</p>';
-  return;
- }
-
- screens.forEach((screen,index)=>{
-  const card=document.createElement("div");
-  card.className="card";
-
-  const heading=document.createElement("h3");
-  heading.textContent=screen.name+" — "+(screen.seats||[]).length+" Seats";
-  card.appendChild(heading);
-
-  const seatWrap=document.createElement("div");
-  seatWrap.className="seat-list";
-
-  (screen.seats||[]).forEach(seat=>{
-   const item=document.createElement("div");
-   item.className="seat-item";
-   item.textContent=seat.seatId;
-   seatWrap.appendChild(item);
-  });
-
-  card.appendChild(seatWrap);
-
-  const buttons=document.createElement("div");
-  buttons.className="actions";
-  buttons.style.marginTop="14px";
-
-  const bulk=document.createElement("button");
-  bulk.textContent="GENERATE ALL SEAT QR";
-  bulk.onclick=()=>generateBulkQR(screen);
-  buttons.appendChild(bulk);
-
-  const urls=document.createElement("button");
-  urls.className="dark";
-  urls.textContent="VIEW SEAT URLS";
-  urls.onclick=()=>showSeatUrls(screen);
-  buttons.appendChild(urls);
-
-  const remove=document.createElement("button");
-  remove.className="red";
-  remove.textContent="DELETE SCREEN";
-  remove.onclick=()=>deleteScreen(screen.screenId);
-  buttons.appendChild(remove);
-
-  card.appendChild(buttons);
-  area.appendChild(card);
- });
-}
-
-/* CREATE CUSTOMER URL */
-
-function getSeatUrl(screen,seat){
+function makeSeatUrl(screen,seat){
  const url=new URL("index.html",location.href);
-
  url.searchParams.set("theatre",selectedTheatreId);
- url.searchParams.set("screen",screen.name);
- url.searchParams.set("seat",seat);
-
+ url.searchParams.set("tid",selectedTheatre.publicTheatreId||"");
+ url.searchParams.set("screen",screen.screenId);
+ url.searchParams.set("seat",seat.seatName);
  return url.href;
 }
 
-/* SHOW URLS */
+function renderScreens(){
+ const box=document.getElementById("screenList");
+ if(!selectedTheatre){box.textContent="Select a theatre.";return;}
 
-function showSeatUrls(screen){
- const area=document.getElementById("screenList");
- const box=document.createElement("div");
- box.className="card";
+ const screens=Array.isArray(selectedTheatre.screens)?selectedTheatre.screens:[];
 
- const title=document.createElement("h3");
- title.textContent=screen.name+" — SEAT URLS";
- box.appendChild(title);
+ if(!screens.length){
+  box.innerHTML='<p class="small">ಇನ್ನೂ ಯಾವುದೇ Screens ಸೇರಿಸಿಲ್ಲ.</p>';
+  return;
+ }
 
- (screen.seats||[]).forEach(seat=>{
-  const line=document.createElement("div");
-  line.style.marginBottom="13px";
+ box.innerHTML="";
 
-  const label=document.createElement("b");
-  label.textContent=seat.seatId+" ";
-  line.appendChild(label);
+ screens.forEach(screen=>{
+  const card=document.createElement("div");
+  card.className="card";
 
-  const input=document.createElement("input");
-  input.value=getSeatUrl(screen,seat.seatId);
-  input.readOnly=true;
-  input.style.fontSize="11px";
-  line.appendChild(input);
+  const title=document.createElement("h3");
+  title.textContent=screen.name+" - "+(screen.seats||[]).length+" Seats";
+  card.appendChild(title);
 
-  const copy=document.createElement("button");
-  copy.className="dark";
-  copy.textContent="COPY URL";
-  copy.onclick=()=>copyText(input.value);
-  line.appendChild(copy);
+  const seatWrap=document.createElement("div");
+  (screen.seats||[]).forEach(seat=>{
+   const item=document.createElement("div");
+   item.className="seatitem";
 
-  box.appendChild(line);
+   const label=document.createElement("strong");
+   label.textContent=seat.seatName+" ";
+
+   const url=makeSeatUrl(screen,seat);
+   const a=document.createElement("a");
+   a.className="link";
+   a.href=url;
+   a.target="_blank";
+   a.textContent="OPEN SEAT URL";
+
+   const copy=document.createElement("button");
+   copy.className="dark";
+   copy.style.padding="6px 9px";
+   copy.style.marginLeft="8px";
+   copy.textContent="COPY";
+   copy.onclick=()=>copyText(url);
+
+   item.append(label,a,copy);
+   seatWrap.appendChild(item);
+  });
+
+  const deleteBtn=document.createElement("button");
+  deleteBtn.className="red";
+  deleteBtn.textContent="DELETE SCREEN";
+  deleteBtn.onclick=()=>deleteScreen(screen.screenId);
+
+  card.append(title,seatWrap,deleteBtn);
+  box.appendChild(card);
  });
-
- const close=document.createElement("button");
- close.className="red";
- close.textContent="CLOSE URL LIST";
- close.onclick=()=>box.remove();
- box.appendChild(close);
-
- area.appendChild(box);
- box.scrollIntoView({behavior:"smooth"});
 }
 
-/* BULK QR GENERATION */
+async function deleteScreen(screenId){
+ if(!confirm("ಈ Screen ಮತ್ತು ಅದರ Seat URLs ಅಳಿಸಬೇಕೆ?"))return;
 
-function generateBulkQR(screen){
+ try{
+  const ref=db.collection("food_theatres").doc(selectedTheatreId);
+  const snap=await ref.get();
+  const screens=(snap.data().screens||[]).filter(s=>s.screenId!==screenId);
+  await ref.update({screens});
+  await loadSelectedTheatre();
+ }catch(e){
+  alert("Delete failed: "+e.message);
+ }
+}
+
+/* BULK QR */
+
+function getAllSeatEntries(){
+ if(!selectedTheatre)return [];
+
+ const screens=selectedTheatre.screens||[];
+ const all=[];
+
+ screens.forEach(screen=>{
+  (screen.seats||[]).forEach(seat=>{
+   all.push({
+    screenName:screen.name,
+    seatName:seat.seatName,
+    url:makeSeatUrl(screen,seat)
+   });
+  });
+ });
+
+ return all;
+}
+
+function generateAllQR(){
+ if(!selectedTheatre){
+  message("qrMsg","ಮೊದಲು Theatre ಆಯ್ಕೆಮಾಡಿ.","err");
+  return;
+ }
+
  if(typeof QRCode==="undefined"){
-  alert("QR library load ಆಗಿಲ್ಲ. Internet connection ಪರಿಶೀಲಿಸಿ.");
+  message("qrMsg","QR library load ಆಗಿಲ್ಲ. Internet connection ಪರಿಶೀಲಿಸಿ.","err");
   return;
  }
 
- const seats=screen.seats||[];
- if(!seats.length){
-  alert("ಈ Screenನಲ್ಲಿ Seats ಇಲ್ಲ.");
+ const entries=getAllSeatEntries();
+ if(!entries.length){
+  message("qrMsg","ಈ Theatreಗೆ Seats ಸೇರಿಸಿಲ್ಲ.","err");
   return;
  }
 
- const printArea=document.getElementById("printArea");
- const qrArea=document.getElementById("qrArea");
+ const grid=document.getElementById("qrGrid");
+ grid.innerHTML="";
 
- qrArea.innerHTML="";
- document.getElementById("printHeading").textContent=
-  "GOLDEN CINEMA | "+selectedTheatreData.name+" | "+screen.name;
+ document.getElementById("printTheatreName").textContent=
+  selectedTheatre.name+" | Theatre ID: "+selectedTheatre.publicTheatreId;
 
- printArea.classList.remove("hidden");
+ document.getElementById("printArea").classList.remove("hidden");
 
- seats.forEach(seat=>{
-  const card=document.createElement("div");
-  card.className="qr-card";
+ entries.forEach(entry=>{
+  const box=document.createElement("div");
+  box.className="qrbox";
 
-  const name=document.createElement("b");
-  name.textContent=selectedTheatreData.name;
-  card.appendChild(name);
-
-  const seatName=document.createElement("div");
-  seatName.textContent=screen.name+" | SEAT "+seat.seatId;
-  seatName.style.fontSize="12px";
-  seatName.style.marginTop="5px";
-  card.appendChild(seatName);
+  const heading=document.createElement("strong");
+  heading.textContent=entry.screenName+" - Seat "+entry.seatName;
 
   const qr=document.createElement("div");
   qr.style.display="flex";
   qr.style.justifyContent="center";
   qr.style.margin="8px 0";
-  card.appendChild(qr);
 
-  const url=getSeatUrl(screen,seat.seatId);
+  const small=document.createElement("small");
+  small.textContent=entry.url;
+
+  box.append(heading,qr,small);
+  grid.appendChild(box);
 
   new QRCode(qr,{
-   text:url,
-   width:115,
-   height:115,
+   text:entry.url,
+   width:130,
+   height:130,
    correctLevel:QRCode.CorrectLevel.M
   });
-
-  const id=document.createElement("small");
-  id.textContent="THEATRE ID: "+selectedTheatreId;
-  card.appendChild(id);
-
-  const urlText=document.createElement("small");
-  urlText.textContent=url;
-  urlText.style.marginTop="5px";
-  card.appendChild(urlText);
-
-  qrArea.appendChild(card);
  });
 
- printArea.scrollIntoView({behavior:"smooth"});
-
- setTimeout(()=>{
-  window.print();
- },800);
+ message("qrMsg",entries.length+" QR codes generated successfully. PRINT ALL QR ಒತ್ತಿ.");
 }
 
-/* DELETE SCREEN */
+function printQR(){
+ if(!document.getElementById("qrGrid").children.length){
+  message("qrMsg","ಮೊದಲು GENERATE ALL SEAT QR ಒತ್ತಿ.","err");
+  return;
+ }
+ window.print();
+}
 
-async function deleteScreen(screenId){
- if(!confirm("ಈ Screen ಮತ್ತು ಅದರ Seat QR ಮಾಹಿತಿ delete ಮಾಡಬೇಕೇ?"))return;
+/* KITCHEN COUNTERS */
 
- try{
-  const ref=db.collection("food_theatres").doc(selectedTheatreId);
-  const snap=await ref.get();
+function startCounterListener(){
+ if(counterUnsubscribe)counterUnsubscribe();
 
-  const screens=(snap.data().screens||[]).filter(s=>s.screenId!==screenId);
+ counterUnsubscribe=db.collection("food_counters")
+ .onSnapshot(snapshot=>{
+  document.getElementById("counterCount").textContent=snapshot.size;
+  renderCounterRows(snapshot);
+ },error=>{
+  console.error(error);
+  message("counterMsg","Counter load failed: "+error.message,"err");
+ });
+}
 
-  await ref.update({
-   screens,
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+function renderCounterRows(snapshot){
+ const tbody=document.getElementById("counterRows");
+ const filter=document.getElementById("counterFilter").value;
+ tbody.innerHTML="";
+
+ const docs=snapshot.docs.filter(doc=>{
+  const c=doc.data();
+  return !filter||c.theatreId===filter;
+ });
+
+ if(!docs.length){
+  tbody.innerHTML='<tr><td colspan="4">No counters created yet.</td></tr>';
+  return;
+ }
+
+ docs.forEach(doc=>{
+  const c=doc.data();
+  const t=theatres.find(x=>x.id===c.theatreId);
+
+  const tr=document.createElement("tr");
+  [t?.name||"Unknown Theatre",c.name||"",c.location||"-",doc.id].forEach(value=>{
+   const td=document.createElement("td");
+   td.textContent=value;
+   tr.appendChild(td);
   });
+  tbody.appendChild(tr);
+ });
+}
 
-  message("screenMsg","Screen deleted successfully.");
+async function loadCounters(){
+ try{
+  const snap=await db.collection("food_counters").get();
+  renderCounterRows(snap);
  }catch(e){
   console.error(e);
-  message("screenMsg","Delete failed: "+e.message,"err");
+  message("counterMsg","Counter list failed: "+e.message,"err");
  }
 }
 
-/* COPY */
+async function createCounter(){
+ const theatreId=document.getElementById("counterTheatre").value;
+ const name=document.getElementById("counterName").value.trim();
+ const locationName=document.getElementById("counterLocation").value.trim();
 
-async function copyText(text){
+ if(!theatreId||!name){
+  message("counterMsg","Theatre ಮತ್ತು Counter ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ.","err");
+  return;
+ }
+
+ const btn=document.getElementById("createCounterBtn");
+ btn.disabled=true;
+
  try{
-  await navigator.clipboard.writeText(text);
-  alert("Copied successfully!");
+  const theatre=theatres.find(t=>t.id===theatreId);
+  if(!theatre)throw new Error("Theatre not found.");
+
+  const existing=await db.collection("food_counters")
+   .where("theatreId","==",theatreId)
+   .get();
+
+  const duplicate=existing.docs.some(d=>
+   (d.data().name||"").toLowerCase()===name.toLowerCase()
+  );
+
+  if(duplicate)throw new Error("ಈ Counter ಹೆಸರು ಈಗಾಗಲೇ ಇದೆ.");
+
+  await db.collection("food_counters").add({
+   theatreId,
+   theatreName:theatre.name,
+   publicTheatreId:theatre.publicTheatreId||"",
+   name,
+   location:locationName,
+   active:true,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+   createdBy:currentUser.uid
+  });
+
+  document.getElementById("counterName").value="";
+  document.getElementById("counterLocation").value="";
+  message("counterMsg","Kitchen Counter created successfully.");
+
  }catch(e){
-  const input=document.createElement("textarea");
-  input.value=text;
-  document.body.appendChild(input);
-  input.select();
-  document.execCommand("copy");
-  input.remove();
-  alert("Copied!");
+  console.error(e);
+  message("counterMsg","Counter create failed: "+e.message,"err");
+ }finally{
+  btn.disabled=false;
  }
 }
 
@@ -874,8 +984,7 @@ async function saveCommission(){
 
  try{
   await db.collection("food_settings").doc("commission").set({
-   type,
-   value,
+   type,value,
    updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
    updatedBy:currentUser.uid
   });
@@ -898,6 +1007,30 @@ async function loadCommission(){
   console.error(e);
  }
 }
+
+/* HELPERS */
+
+function updateScreenCount(){
+ const total=theatres.reduce((sum,t)=>
+  sum+(Array.isArray(t.screens)?t.screens.length:0),0);
+ document.getElementById("screenCount").textContent=total;
+}
+
+async function copyText(text){
+ try{
+  await navigator.clipboard.writeText(text);
+  alert("URL copied!");
+ }catch(e){
+  prompt("Copy this URL:",text);
+ }
+}
+
+function escapeHTML(value){
+ return String(value||"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
 </script>
+
 </body>
 </html>
