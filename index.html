@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,12 +7,11 @@
 <meta name="theme-color" content="#07070a">
 <title>GOLDEN SCREEN - Food Delivery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#07070a;--panel:rgba(21,22,27,.82);
+ --bg:#07070a;--panel:rgba(21,22,27,.88);
  --gold:#d9b968;--gold2:#f7e6b4;--gold3:#b8944a;
  --text:#f4f1ea;--muted:#9a958c;
  --border:rgba(217,185,104,.2);
@@ -20,13 +20,10 @@
  --sans:'Manrope',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
  margin:0;background:var(--bg);color:var(--text);
- font-family:var(--sans);-webkit-font-smoothing:antialiased;
- background-image:
- radial-gradient(900px 430px at 50% -14%,rgba(217,185,104,.11),transparent 70%),
- radial-gradient(700px 520px at 105% 102%,rgba(217,185,104,.05),transparent 70%);
+ font-family:var(--sans);
+ background-image:radial-gradient(900px 430px at 50% -14%,rgba(217,185,104,.11),transparent 70%);
  background-attachment:fixed;
 }
 button{cursor:pointer;font-family:var(--sans)}
@@ -41,239 +38,90 @@ header{
  display:flex;align-items:center;justify-content:center;
  font-family:var(--serif);font-size:23px;font-weight:700;
  color:var(--gold2);border:1px solid rgba(217,185,104,.5);
- box-shadow:0 0 30px rgba(217,185,104,.18);
 }
 .brand{
  font-family:var(--serif);font-weight:700;font-size:39px;
- letter-spacing:.14em;text-transform:uppercase;
+ letter-spacing:.14em;
  background:linear-gradient(180deg,#fdf5df,var(--gold) 55%,#a8813a);
  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.subtitle{
- margin-top:13px;color:var(--muted);font-weight:600;
- font-size:10px;letter-spacing:.44em;
-}
-.theatreBox{
- text-align:center;padding:19px 14px 17px;
- border-bottom:1px solid rgba(255,255,255,.05);
-}
-.theatreName{
- font-family:var(--serif);color:var(--gold2);
- font-size:19px;font-weight:600;letter-spacing:.06em;
-}
-.seatDetails{
- color:var(--muted);font-size:10px;margin-top:8px;
- letter-spacing:.2em;text-transform:uppercase;
-}
+.subtitle{margin-top:13px;color:var(--muted);font-weight:600;font-size:10px;letter-spacing:.44em}
+.theatreBox{text-align:center;padding:19px 14px 17px;border-bottom:1px solid #ffffff0d}
+.theatreName{font-family:var(--serif);color:var(--gold2);font-size:19px}
+.seatDetails{color:var(--muted);font-size:10px;margin-top:8px;letter-spacing:.2em;text-transform:uppercase}
 .container{max-width:700px;margin:auto;padding:18px}
 .sectionTitle{
- font-family:var(--serif);color:var(--gold2);
- font-size:22px;font-weight:600;letter-spacing:.12em;
- margin:16px 0 18px;display:flex;align-items:center;gap:14px;
+ font-family:var(--serif);color:var(--gold2);font-size:22px;
+ letter-spacing:.12em;margin:16px 0 18px;display:flex;gap:14px;align-items:center;
 }
-.sectionTitle:after{
- content:'';flex:1;height:1px;
- background:linear-gradient(90deg,rgba(217,185,104,.5),transparent);
-}
-#productList{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
-}
-.product{
- background:var(--panel);border:1px solid var(--border);
- border-radius:18px;overflow:hidden;min-width:0;transition:.3s;
-}
-.product:hover{
- transform:translateY(-4px);
- border-color:rgba(217,185,104,.55);
- box-shadow:0 20px 40px -25px #000;
-}
-.productImage{
- width:100%;height:140px;object-fit:cover;display:block;
- background:#17181d;
-}
-.imagePlaceholder{
- height:140px;display:flex;align-items:center;
- justify-content:center;background:linear-gradient(135deg,#24252b,#101115);
- color:var(--gold);font-size:35px;
-}
+.sectionTitle:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(217,185,104,.5),transparent)}
+#productList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product{background:var(--panel);border:1px solid var(--border);border-radius:18px;overflow:hidden;min-width:0}
+.productImage,.imagePlaceholder{width:100%;height:140px;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#17181d}
+.imagePlaceholder{font-size:35px;color:var(--gold)}
 .productInfo{padding:12px}
-.productName{
- font-family:var(--serif);font-size:18px;
- font-weight:600;line-height:1.2;min-height:36px;
-}
-.productDesc{
- color:var(--muted);font-size:11px;
- line-height:1.5;margin:7px 0;min-height:32px;
-}
-.counterTag{
- display:inline-block;color:var(--gold2);
- font-size:9px;letter-spacing:.08em;
- border:1px solid rgba(217,185,104,.22);
- border-radius:5px;padding:4px 6px;margin-top:4px;
-}
-.productBottom{
- display:flex;flex-direction:column;align-items:flex-start;
- gap:10px;margin-top:10px;
-}
-.price{
- font-family:var(--serif);font-size:21px;font-weight:700;
- background:linear-gradient(180deg,var(--gold2),var(--gold3));
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
+.productName{font-family:var(--serif);font-size:18px;line-height:1.2;min-height:36px}
+.productDesc{color:var(--muted);font-size:11px;line-height:1.5;margin:7px 0;min-height:32px}
+.counterTag{display:inline-block;color:var(--gold2);font-size:9px;border:1px solid var(--border);border-radius:5px;padding:4px 6px;margin-top:4px}
+.productBottom{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.price{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--gold2)}
 .addBtn,.proceedBtn{
  width:100%;border:0;border-radius:10px;padding:12px;
  background:linear-gradient(180deg,var(--gold2),var(--gold));
  color:#17130a;font-weight:800;font-size:12px;letter-spacing:.13em;
 }
-.qtyControl{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;width:100%;background:#292d36;
- border:1px solid rgba(255,255,255,.07);
- border-radius:10px;padding:5px 9px;
-}
-.qtyControl button{
- border:0;width:30px;height:30px;border-radius:8px;
- font-size:19px;font-weight:700;background:var(--gold);color:#111;
-}
-.qtyControl strong{min-width:18px;text-align:center}
-.cartBar{
- position:sticky;bottom:0;z-index:6;margin:20px 0 10px;padding:15px;
- background:rgba(20,21,26,.95);
- border:1px solid rgba(217,185,104,.3);border-radius:18px;
- box-shadow:0 -8px 42px #000a;
-}
+.qtyControl{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:#292d36;border-radius:10px;padding:5px 9px}
+.qtyControl button{border:0;width:30px;height:30px;border-radius:8px;font-size:19px;background:var(--gold);color:#111}
+.cartBar{position:sticky;bottom:0;z-index:6;margin:20px 0 10px;padding:15px;background:rgba(20,21,26,.97);border:1px solid var(--border);border-radius:18px;box-shadow:0 -8px 42px #000a}
 .cartLine{display:flex;justify-content:space-between;align-items:center}
 .cartLine strong{font-size:12px;letter-spacing:.17em}
-.total{
- font-family:var(--serif);font-size:27px;font-weight:700;
- color:var(--gold2);
-}
+.total{font-family:var(--serif);font-size:27px;color:var(--gold2)}
 .proceedBtn{margin-top:13px;padding:16px;font-size:13px}
-.overlay{
- display:none;position:fixed;inset:0;z-index:30;
- overflow:auto;padding:18px 12px;background:rgba(4,4,7,.85);
- backdrop-filter:blur(10px);
-}
+.overlay{display:none;position:fixed;inset:0;z-index:30;overflow:auto;padding:18px 12px;background:#040407dd;backdrop-filter:blur(10px)}
 .overlay.show{display:block}
-.modal{
- max-width:500px;margin:34px auto;padding:24px;
- border-radius:20px;background:linear-gradient(180deg,#171921,#0f1014);
- border:1px solid rgba(217,185,104,.3);
- box-shadow:0 40px 90px -34px #000;
-}
-.modal h2{
- font-family:var(--serif);color:var(--gold2);
- margin:0 0 18px;font-size:24px;letter-spacing:.09em;
-}
-.option{
- display:flex;align-items:center;gap:13px;padding:16px;margin:10px 0;
- background:rgba(255,255,255,.035);
- border:1px solid rgba(255,255,255,.07);border-radius:12px;
-}
-.option:has(input:checked){
- border-color:rgba(217,185,104,.6);
- background:rgba(217,185,104,.07);
-}
+.modal{max-width:500px;margin:34px auto;padding:24px;border-radius:20px;background:linear-gradient(180deg,#171921,#0f1014);border:1px solid var(--border)}
+.modal h2{font-family:var(--serif);color:var(--gold2);margin:0 0 18px;font-size:24px}
+.option{display:flex;align-items:center;gap:13px;padding:16px;margin:10px 0;background:#ffffff09;border:1px solid #ffffff12;border-radius:12px}
+.option:has(input:checked){border-color:rgba(217,185,104,.6);background:rgba(217,185,104,.07)}
 .option input{accent-color:var(--gold);width:18px;height:18px}
 .option strong{display:block;font-size:14px}
-.option small{
- display:block;color:var(--muted);margin-top:5px;
- font-size:11.5px;line-height:1.45;
-}
+.option small{display:block;color:var(--muted);margin-top:5px;font-size:11.5px;line-height:1.45}
 .modalActions{display:flex;gap:10px;margin-top:20px}
-.modalActions button{
- flex:1;padding:14px;border-radius:10px;
- font-weight:800;font-size:12px;letter-spacing:.13em;
-}
-.backBtn{
- background:rgba(255,255,255,.06);color:var(--text);
- border:1px solid rgba(255,255,255,.1);
-}
-.nextBtn{
- background:linear-gradient(180deg,var(--gold2),var(--gold));
- color:#17130a;border:0;
-}
-.summary{
- background:rgba(0,0,0,.36);border:1px solid rgba(255,255,255,.05);
- padding:14px;border-radius:12px;margin:12px 0;
-}
-.summaryRow{
- display:flex;justify-content:space-between;gap:10px;
- padding:9px 0;font-size:13px;
- border-bottom:1px solid rgba(255,255,255,.055);
-}
+.modalActions button{flex:1;padding:14px;border-radius:10px;font-weight:800;font-size:12px}
+.backBtn{background:#ffffff0f;color:var(--text);border:1px solid #ffffff19}
+.nextBtn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#17130a;border:0}
+.summary{background:#0006;border:1px solid #ffffff0d;padding:14px;border-radius:12px;margin:12px 0}
+.summaryRow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:13px;border-bottom:1px solid #ffffff0d}
 .summaryRow:last-child{border:0}
 .notice{color:var(--muted);font-size:12px;line-height:1.6;margin-top:12px}
-#trackingBox{
- display:none;margin:0 0 22px;padding:17px;border-radius:18px;
- background:var(--panel);border:1px solid rgba(217,185,104,.3);
-}
+#trackingBox{display:none;margin:0 0 22px;padding:17px;border-radius:18px;background:var(--panel);border:1px solid var(--border)}
 .trackHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.trackHead strong{font-size:11px;letter-spacing:.21em}
-.trackId{
- font-family:var(--serif);color:var(--gold2);
- font-size:22px;font-weight:700;margin-top:10px;
-}
-.trackStatus{
- background:rgba(58,211,154,.13);color:#9af0c9;
- border:1px solid rgba(58,211,154,.3);
- border-radius:8px;padding:7px 11px;font-size:10.5px;font-weight:800;
-}
-.trackSteps{display:flex;flex-direction:column;margin:20px 0}
-.trackStep{display:flex;gap:13px;min-height:50px;position:relative}
-.trackDot{
- width:25px;height:25px;border-radius:50%;flex-shrink:0;z-index:1;
- display:flex;align-items:center;justify-content:center;
- font-size:10.5px;font-weight:700;
- background:#2a2c34;border:2px solid #43464f;color:var(--muted);
-}
-.trackStep.done .trackDot{background:#1a6b4d;border-color:var(--green);color:#fff}
-.trackStep.current .trackDot{background:var(--gold);border-color:var(--gold2);color:#111}
-.trackStep:not(:last-child):after{
- content:'';position:absolute;left:11.5px;top:25px;
- width:2px;height:25px;background:#3a3d45;
-}
-.trackStep.done:not(:last-child):after{background:var(--green)}
-.trackStep strong{font-size:13px}
-.trackStep small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.trackItems{background:rgba(0,0,0,.3);padding:13px;border-radius:11px;margin-top:13px}
-.trackItems .summaryRow{font-size:12px}
-.trackRefresh{
- background:rgba(255,255,255,.06);
- border:1px solid rgba(255,255,255,.12);
- color:var(--text);border-radius:8px;padding:8px 12px;
- font-size:10.5px;letter-spacing:.15em;font-weight:700;
-}
-#loading{
- text-align:center;padding:58px 15px;color:var(--gold2);
- font-family:var(--serif);font-size:15px;letter-spacing:.3em;
-}
-#errorBox{
- display:none;margin:34px 0;padding:34px 20px;text-align:center;
- border-radius:18px;background:var(--panel);border:1px solid var(--border);
-}
+.trackHead strong{font-size:11px;letter-spacing:.21em;color:var(--gold2)}
+.trackId{font-family:var(--serif);color:var(--gold2);font-size:22px;font-weight:700;margin-top:10px}
+.trackRefresh{background:#ffffff0f;border:1px solid #ffffff1c;color:var(--text);border-radius:8px;padding:8px 12px;font-size:10px}
+.counterTrack{border:1px solid var(--border);border-radius:12px;padding:13px;margin-top:12px;background:#0004}
+.counterTrackHead{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.counterTrackHead strong{color:var(--gold2);font-size:13px}
+.trackStatus{background:#3ad39a20;color:#9af0c9;border:1px solid #3ad39a55;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:800}
+.trackSteps{display:flex;gap:7px;margin:14px 0 5px}
+.trackStep{flex:1;text-align:center;padding:9px 3px;border-radius:7px;background:#ffffff0a;color:var(--muted);font-size:10px}
+.trackStep.done{background:#1a6b4d;color:white}
+.trackStep.current{background:var(--gold);color:#111;font-weight:800}
+.trackItems{background:#0005;padding:10px;border-radius:9px;margin-top:10px}
+.trackItems .summaryRow{font-size:11px}
+#loading{text-align:center;padding:58px 15px;color:var(--gold2);font-family:var(--serif);letter-spacing:.3em}
+#errorBox{display:none;margin:34px 18px;padding:34px 20px;text-align:center;border-radius:18px;background:var(--panel);border:1px solid var(--border)}
 #errorBox h2{font-family:var(--serif);color:var(--gold2)}
 #errorBox p{color:var(--muted);font-size:13px;line-height:1.6}
-#emptyMenu{
- display:none;text-align:center;padding:35px 15px;
- border:1px dashed rgba(217,185,104,.25);
- border-radius:15px;color:var(--muted);font-size:13px;line-height:1.7;
-}
-footer{
- text-align:center;color:#5d5a55;font-size:10px;
- letter-spacing:.29em;padding:30px 15px 36px;
-}
+#emptyMenu{display:none;text-align:center;padding:35px 15px;border:1px dashed var(--border);border-radius:15px;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#5d5a55;font-size:10px;letter-spacing:.29em;padding:30px 15px 36px}
 @media(max-width:380px){
  .brand{font-size:29px;letter-spacing:.1em}
- .monogram{width:47px;height:47px;font-size:18px}
  .productImage,.imagePlaceholder{height:118px}
  .productInfo{padding:10px}
- .productName{font-size:15px;min-height:34px}
- .productDesc{font-size:10px;min-height:30px}
- .price{font-size:18px}
+ .productName{font-size:15px}
  .container{padding:13px}
  .sectionTitle{font-size:19px}
- .total{font-size:23px}
 }
 </style>
 </head>
@@ -298,20 +146,14 @@ footer{
 </div>
 
 <main class="container" id="mainContent" style="display:none">
-
  <section id="trackingBox">
   <div class="trackHead">
-   <strong style="color:var(--gold2)">YOUR ORDER STATUS</strong>
+   <strong>YOUR ORDER STATUS</strong>
    <button class="trackRefresh" onclick="refreshTracking()">REFRESH</button>
   </div>
   <div class="trackId" id="trackOrderId">ORDER ID</div>
-  <div style="color:var(--muted);font-size:11px;margin:5px 0 12px" id="trackDelivery"></div>
-  <div class="trackHead">
-   <span style="font-size:12px;color:var(--muted)">LIVE ORDER STATUS</span>
-   <span class="trackStatus" id="trackStatus">NEW</span>
-  </div>
-  <div class="trackSteps" id="trackSteps"></div>
-  <div class="trackItems" id="trackItems"></div>
+  <p class="notice">Each counter prepares and updates its own part of your order.</p>
+  <div id="counterTrackingList"></div>
   <p class="notice" id="trackMessage">Your order status will update automatically.</p>
  </section>
 
@@ -319,8 +161,7 @@ footer{
  <div id="productList"></div>
  <div id="emptyMenu">
   <div style="font-size:30px;margin-bottom:10px">🍿</div>
-  FOOD MENU IS CURRENTLY EMPTY<br>
-  Please check again later.
+  FOOD MENU IS CURRENTLY EMPTY<br>Please check again later.
  </div>
 
  <div class="cartBar">
@@ -353,7 +194,7 @@ footer{
 
 <script>
 const firebaseConfig={
- apiKey:"AIzaSyDUeq2m1tH5KfLPwcFYiKxEtPxaGl2IclY",
+ apiKey:"AIzaSyDUeq2m1tH5KxFYiKxEtPxaGl2IclY",
  authDomain:"golden-screen-62021.firebaseapp.com",
  projectId:"golden-screen-62021",
  storageBucket:"golden-screen-62021.firebasestorage.app",
@@ -361,23 +202,20 @@ const firebaseConfig={
  appId:"1:968177098208:web:3a912b2768600b5d219f85"
 };
 
-if(!firebase.apps.length){
- firebase.initializeApp(firebaseConfig);
-}
+if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 const db=firebase.firestore();
 
-/* LIVE PRODUCTS FROM KITCHEN DASHBOARD */
 let products=[];
-
 let seatInfo=null;
 let cart={};
 let checkoutStep=0;
 let deliveryChoice="";
 let paymentChoice="";
 let activeOrderId="";
-let trackingUnsubscribe=null;
+let trackingUnsubscribers=[];
 let productsUnsubscribe=null;
 let currentToken="";
+let trackingOrderIds=[];
 
 const money=n=>"₹"+Number(n||0).toFixed(0);
 
@@ -421,7 +259,7 @@ async function loadSeat(){
   }
 
   if(!data.theatreId){
-   showError("Theatre ID is missing from this seat QR. Please contact theatre staff.");
+   showError("Theatre ID is missing from this seat QR.");
    return;
   }
 
@@ -445,11 +283,8 @@ async function loadSeat(){
 
   loadLiveProducts();
 
-  const savedOrder=localStorage.getItem("gs_order_"+token);
-  const urlOrder=params.get("order");
-  const restoreOrder=urlOrder||savedOrder;
-
-  if(restoreOrder) startTracking(restoreOrder);
+  const savedOrder=params.get("order")||localStorage.getItem("gs_order_"+token);
+  if(savedOrder) startTracking(savedOrder);
 
  }catch(error){
   console.error(error);
@@ -457,14 +292,10 @@ async function loadSeat(){
  }
 }
 
-/* REAL-TIME FOOD MENU */
+/* LIVE FOOD MENU */
 function loadLiveProducts(){
- if(!seatInfo || !seatInfo.theatreId) return;
-
- if(productsUnsubscribe){
-  productsUnsubscribe();
-  productsUnsubscribe=null;
- }
+ if(!seatInfo) return;
+ if(productsUnsubscribe) productsUnsubscribe();
 
  document.getElementById("productList").innerHTML=
   '<p class="notice">Loading food menu...</p>';
@@ -474,52 +305,41 @@ function loadLiveProducts(){
   .collection("food_items")
   .where("active","==",true)
   .onSnapshot(snapshot=>{
-
-   const updatedProducts=[];
+   const updated=[];
 
    snapshot.forEach(doc=>{
-    const data=doc.data()||{};
-    const price=Number(data.price||0);
+    const d=doc.data()||{};
+    const price=Number(d.price||0);
+    if(!d.name||price<=0) return;
 
-    // Counter ID is optional for customer display
-    if(!data.name || price<=0){
-     return;
-    }
-
-    updatedProducts.push({
+    updated.push({
      id:doc.id,
-     name:data.name,
-     description:data.description||"",
-     price:price,
-     image:data.imageUrl||data.image||"",
-     counterId:data.counterId||"",
-     counterName:data.counterName||"Food Counter"
+     name:d.name,
+     description:d.description||"",
+     price,
+     image:d.imageUrl||d.image||"",
+     counterId:d.counterId||"",
+     counterName:d.counterName||"Food Counter"
     });
    });
 
-   products=updatedProducts;
+   products=updated;
 
    Object.keys(cart).forEach(id=>{
-    if(!products.some(p=>p.id===id)){
-     delete cart[id];
-    }
+    if(!products.some(p=>p.id===id)) delete cart[id];
    });
 
    renderProducts();
-
   },error=>{
-   console.error("Live menu error:",error);
-
+   console.error("Menu error:",error);
    document.getElementById("productList").innerHTML="";
    document.getElementById("emptyMenu").style.display="block";
-   document.getElementById("emptyMenu").innerHTML=
-    "Unable to load the food menu.<br>Please refresh or contact theatre staff.";
-
-   updateCart();
+   document.getElementById("emptyMenu").textContent=
+    "Unable to load the food menu. Please refresh.";
   });
 }
 
-/* MENU DISPLAY */
+/* PRODUCT DISPLAY */
 function renderProducts(){
  const box=document.getElementById("productList");
  const empty=document.getElementById("emptyMenu");
@@ -535,11 +355,8 @@ function renderProducts(){
 
  box.innerHTML=products.map(p=>{
   const qty=cart[p.id]||0;
-
   const imageHTML=p.image
-   ? `<img class="productImage" src="${escapeHTML(p.image)}"
-       alt="${escapeHTML(p.name)}" loading="lazy"
-       onerror="this.outerHTML='<div class=&quot;imagePlaceholder&quot;>🍽</div>'">`
+   ? `<img class="productImage" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.outerHTML='<div class=&quot;imagePlaceholder&quot;>🍽</div>'">`
    : `<div class="imagePlaceholder">🍽</div>`;
 
   return `
@@ -564,77 +381,90 @@ function renderProducts(){
  updateCart();
 }
 
-/* QUANTITY BUTTONS */
 function quantityControl(id,qty){
- const safeId=escapeHTML(id);
-
- return `
-  <div class="qtyControl">
-   <button data-action="minus" data-id="${safeId}">−</button>
-   <strong>${qty}</strong>
-   <button data-action="plus" data-id="${safeId}">+</button>
-  </div>`;
+ return `<div class="qtyControl">
+  <button data-action="minus" data-id="${escapeHTML(id)}">−</button>
+  <strong>${qty}</strong>
+  <button data-action="plus" data-id="${escapeHTML(id)}">+</button>
+ </div>`;
 }
 
 document.getElementById("productList").addEventListener("click",event=>{
  const button=event.target.closest("button[data-action]");
  if(!button) return;
-
  const id=button.dataset.id;
  const action=button.dataset.action;
-
- if(action==="add" || action==="plus"){
-  changeQty(id,1);
- }
- if(action==="minus"){
-  changeQty(id,-1);
- }
+ changeQty(id,action==="minus"?-1:1);
 });
 
 function changeQty(id,change){
- const product=products.find(p=>p.id===id);
- if(!product) return;
-
+ const p=products.find(x=>x.id===id);
+ if(!p) return;
  const next=Math.max(0,(cart[id]||0)+change);
-
- if(next===0){
-  delete cart[id];
- }else{
-  cart[id]=next;
- }
+ if(next===0) delete cart[id]; else cart[id]=next;
 
  const control=document.getElementById("control-"+id);
-
  if(control){
   control.innerHTML=next===0
    ? `<button class="addBtn" data-action="add" data-id="${escapeHTML(id)}">+ ADD</button>`
    : quantityControl(id,next);
  }
-
  updateCart();
 }
 
 function getCartItems(){
- return products
-  .filter(p=>(cart[p.id]||0)>0)
-  .map(p=>({
-   ...p,
-   qty:cart[p.id],
-   lineTotal:p.price*cart[p.id]
-  }));
+ return products.filter(p=>(cart[p.id]||0)>0).map(p=>({
+  ...p,qty:cart[p.id],lineTotal:p.price*cart[p.id]
+ }));
 }
 
 function getTotal(){
- return getCartItems().reduce((s,p)=>s+p.lineTotal,0);
+ return getCartItems().reduce((sum,p)=>sum+p.lineTotal,0);
 }
 
 function getCount(){
- return getCartItems().reduce((s,p)=>s+p.qty,0);
+ return getCartItems().reduce((sum,p)=>sum+p.qty,0);
 }
 
 function updateCart(){
  document.getElementById("cartCount").textContent=getCount()+" ITEMS";
  document.getElementById("cartTotal").textContent=money(getTotal());
+}
+
+/* GROUP CART ITEMS BY COUNTER */
+function getCounterGroups(){
+ const groups={};
+
+ getCartItems().forEach(item=>{
+  if(!item.counterId) throw new Error(
+   "A food item is missing its Counter ID. Please contact theatre staff."
+  );
+
+  if(!groups[item.counterId]){
+   groups[item.counterId]={
+    counterId:item.counterId,
+    counterName:item.counterName,
+    items:[],
+    total:0,
+    itemCount:0
+   };
+  }
+
+  groups[item.counterId].items.push({
+   productId:item.id,
+   name:item.name,
+   price:item.price,
+   qty:item.qty,
+   lineTotal:item.lineTotal,
+   counterId:item.counterId,
+   counterName:item.counterName
+  });
+
+  groups[item.counterId].total+=item.lineTotal;
+  groups[item.counterId].itemCount+=item.qty;
+ });
+
+ return Object.values(groups);
 }
 
 /* CHECKOUT */
@@ -644,10 +474,16 @@ function openCheckout(){
   return;
  }
 
+ try{
+  getCounterGroups();
+ }catch(error){
+  alert(error.message);
+  return;
+ }
+
  checkoutStep=0;
  deliveryChoice="";
  paymentChoice="";
-
  document.getElementById("checkoutOverlay").classList.add("show");
  renderCheckout();
 }
@@ -663,87 +499,59 @@ function renderCheckout(){
 
  if(checkoutStep===0){
   title.textContent="ORDER SUMMARY";
+  const groups=getCounterGroups();
 
   content.innerHTML=`
-   <div class="summary">
-    ${getCartItems().map(p=>`
+   ${groups.map(g=>`
+    <div class="summary">
+     <strong style="color:var(--gold2)">${escapeHTML(g.counterName)}</strong>
+     ${g.items.map(p=>`
+      <div class="summaryRow">
+       <span>${escapeHTML(p.name)} × ${p.qty}</span>
+       <strong>${money(p.lineTotal)}</strong>
+      </div>`).join("")}
      <div class="summaryRow">
-      <span>${escapeHTML(p.name)} × ${p.qty}</span>
-      <strong>${money(p.lineTotal)}</strong>
+      <strong>COUNTER TOTAL</strong><strong>${money(g.total)}</strong>
      </div>
-    `).join("")}
-    <div class="summaryRow">
-     <strong>TOTAL</strong>
-     <strong>${money(getTotal())}</strong>
-    </div>
+    </div>`).join("")}
+   <div class="summaryRow">
+    <strong>GRAND TOTAL</strong><strong>${money(getTotal())}</strong>
    </div>
-   <p class="notice">Please check your selected items and quantity.</p>`;
+   <p class="notice">Your order will be divided automatically between the selected counters.</p>`;
 
   next.textContent="CONTINUE →";
  }
 
  if(checkoutStep===1){
   title.textContent="DELIVERY METHOD";
-
   content.innerHTML=`
    <label class="option">
-    <input type="radio" name="delivery" value="seat"
-     ${deliveryChoice==="seat"?"checked":""}>
-    <span>
-     <strong>Seat Delivery</strong>
-     <small>Theatre crew will deliver your order to your seat.</small>
-    </span>
+    <input type="radio" name="delivery" value="seat" ${deliveryChoice==="seat"?"checked":""}>
+    <span><strong>Seat Delivery</strong><small>Theatre crew will deliver your order to your seat.</small></span>
    </label>
-
    <label class="option">
-    <input type="radio" name="delivery" value="counter"
-     ${deliveryChoice==="counter"?"checked":""}>
-    <span>
-     <strong>Counter Pickup</strong>
-     <small>Visit the food counter and collect using your Order ID.</small>
-    </span>
+    <input type="radio" name="delivery" value="counter" ${deliveryChoice==="counter"?"checked":""}>
+    <span><strong>Counter Pickup</strong><small>Visit the food counter and collect using your Order ID.</small></span>
    </label>`;
-
   next.textContent="CONTINUE →";
  }
 
  if(checkoutStep===2){
   title.textContent="PAYMENT METHOD";
-
   content.innerHTML=`
    <div class="summary">
-    <div class="summaryRow">
-     <span>Order Total</span>
-     <strong>${money(getTotal())}</strong>
-    </div>
-    <div class="summaryRow">
-     <span>Delivery</span>
-     <strong>${deliveryChoice==="seat"?"Seat Delivery":"Counter Pickup"}</strong>
-    </div>
+    <div class="summaryRow"><span>Order Total</span><strong>${money(getTotal())}</strong></div>
+    <div class="summaryRow"><span>Delivery</span><strong>${deliveryChoice==="seat"?"Seat Delivery":"Counter Pickup"}</strong></div>
    </div>
-
    <label class="option">
-    <input type="radio" name="payment" value="upi"
-     ${paymentChoice==="upi"?"checked":""}>
-    <span>
-     <strong>UPI Payment</strong>
-     <small>Online payment through a payment gateway.</small>
-    </span>
+    <input type="radio" name="payment" value="upi" ${paymentChoice==="upi"?"checked":""}>
+    <span><strong>UPI Payment</strong><small>Online payment through a payment gateway.</small></span>
    </label>
-
    <label class="option">
-    <input type="radio" name="payment" value="cash"
-     ${paymentChoice==="cash"?"checked":""}>
-    <span>
-     <strong>Cash Payment</strong>
-     <small>Pay cash at the theatre counter.</small>
-    </span>
+    <input type="radio" name="payment" value="cash" ${paymentChoice==="cash"?"checked":""}>
+    <span><strong>Cash Payment</strong><small>Pay cash at the theatre counter.</small></span>
    </label>
-
-   <p class="notice">
-    UPI gateway is not connected yet. Cash orders can be submitted.
-   </p>`;
-
+   <p class="notice">UPI gateway is not connected yet. Cash orders can be submitted.</p>`;
   next.textContent="PLACE ORDER →";
  }
 }
@@ -757,12 +565,7 @@ async function nextStep(){
 
  if(checkoutStep===1){
   const selected=document.querySelector('input[name="delivery"]:checked');
-
-  if(!selected){
-   alert("Please select a delivery method.");
-   return;
-  }
-
+  if(!selected){alert("Please select a delivery method.");return;}
   deliveryChoice=selected.value;
   checkoutStep=2;
   renderCheckout();
@@ -771,215 +574,229 @@ async function nextStep(){
 
  if(checkoutStep===2){
   const selected=document.querySelector('input[name="payment"]:checked');
-
-  if(!selected){
-   alert("Please select a payment method.");
-   return;
-  }
-
+  if(!selected){alert("Please select a payment method.");return;}
   paymentChoice=selected.value;
 
   if(paymentChoice==="upi"){
    alert("UPI Gateway is not connected yet. Please select Cash for this test.");
    return;
   }
-
   await submitOrder();
  }
 }
 
-/* CREATE ORDER */
+/* UNIQUE ORDER ID */
 function makeOrderId(){
- const bytes=new Uint8Array(16);
+ const bytes=new Uint8Array(12);
  crypto.getRandomValues(bytes);
-
- return "GS-"+Array.from(bytes)
-  .map(b=>b.toString(16).padStart(2,"0"))
-  .join("")
-  .toUpperCase();
+ return "GS-"+Array.from(bytes).map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
 }
 
+/* CREATE ONE FIRESTORE ORDER PER COUNTER */
 async function submitOrder(){
  const next=document.getElementById("nextBtn");
-
  next.disabled=true;
  next.textContent="SUBMITTING...";
 
  try{
-  const id=makeOrderId();
+  const groupId=makeOrderId();
+  const groups=getCounterGroups();
 
-  const items=getCartItems().map(p=>({
-   productId:p.id,
-   name:p.name,
-   price:p.price,
-   qty:p.qty,
-   lineTotal:p.lineTotal,
-   counterId:p.counterId,
-   counterName:p.counterName
-  }));
+  if(!groups.length) throw new Error("Your cart is empty.");
 
-  const order={
-   orderId:id,
+  const batch=db.batch();
+  const orderIds=[];
 
-   theatreId:seatInfo.theatreId,
-   theatreName:seatInfo.theatreName,
+  groups.forEach((group,index)=>{
+   const orderId=groupId+"-C"+(index+1);
+   orderIds.push(orderId);
 
-   screenId:seatInfo.screenId,
-   screenName:seatInfo.screenName,
+   const orderRef=db.collection("food_orders").doc(orderId);
 
-   seatId:seatInfo.seatId,
-   row:seatInfo.row,
-   seatNumber:seatInfo.seatNumber,
-   seatLabel:seatInfo.seatLabel,
+   const order={
+    orderId:orderId,
+    groupOrderId:groupId,
 
-   items:items,
-   total:getTotal(),
-   itemCount:getCount(),
+    theatreId:seatInfo.theatreId,
+    theatreName:seatInfo.theatreName,
 
-   deliveryMethod:deliveryChoice,
-   paymentMethod:"cash",
-   paymentStatus:"pending",
+    screenId:seatInfo.screenId,
+    screenName:seatInfo.screenName,
 
-   status:"New",
+    seatId:seatInfo.seatId,
+    row:seatInfo.row,
+    seatNumber:seatInfo.seatNumber,
+    seatLabel:seatInfo.seatLabel,
 
-   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  };
+    // This document belongs to this counter only.
+    counterId:group.counterId,
+    counterName:group.counterName,
 
-  await db.collection("food_orders").doc(id).set(order);
+    // Only this counter's items are stored in this order.
+    items:group.items,
+    total:group.total,
+    itemCount:group.itemCount,
 
-  activeOrderId=id;
-  localStorage.setItem("gs_order_"+currentToken,id);
+    deliveryMethod:deliveryChoice,
+    paymentMethod:"cash",
+    paymentStatus:"pending",
+
+    status:"New",
+
+    createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   };
+
+   batch.set(orderRef,order);
+  });
+
+  // All counter orders are submitted together.
+  await batch.commit();
+
+  activeOrderId=groupId;
+  trackingOrderIds=orderIds;
+
+  localStorage.setItem("gs_order_"+currentToken,groupId);
+  localStorage.setItem("gs_order_ids_"+groupId,JSON.stringify(orderIds));
 
   const newUrl=new URL(location.href);
-  newUrl.searchParams.set("order",id);
-
-  history.replaceState({orderId:id},"",newUrl.toString());
+  newUrl.searchParams.set("order",groupId);
+  history.replaceState({orderId:groupId},"",newUrl.toString());
 
   cart={};
   updateCart();
   renderProducts();
 
   closeCheckout();
-  startTracking(id);
+  startTracking(groupId);
 
   window.scrollTo({top:0,behavior:"smooth"});
 
  }catch(error){
-  console.error(error);
-  alert("Order could not be submitted. Please try again. "+(error.message||""));
+  console.error("Order submit error:",error);
+  alert("Order could not be submitted. "+(error.message||"Please try again."));
  }finally{
   next.disabled=false;
   next.textContent="PLACE ORDER →";
  }
 }
 
-/* LIVE ORDER TRACKING */
-const stages=["New","Accepted","Preparing","Ready","Delivered"];
+/* CUSTOMER LIVE TRACKING: EACH COUNTER HAS ITS OWN STATUS */
+function stopTracking(){
+ trackingUnsubscribers.forEach(unsub=>unsub());
+ trackingUnsubscribers=[];
+}
 
-function startTracking(id){
- if(!id) return;
+function startTracking(groupId){
+ if(!groupId) return;
 
- activeOrderId=id;
+ activeOrderId=groupId;
+ stopTracking();
 
- if(trackingUnsubscribe){
-  trackingUnsubscribe();
-  trackingUnsubscribe=null;
+ let ids=[];
+ try{
+  ids=JSON.parse(localStorage.getItem("gs_order_ids_"+groupId)||"[]");
+ }catch(e){ids=[];}
+
+ // Backward compatibility with older single-order records.
+ if(!Array.isArray(ids)||!ids.length){
+  ids=[groupId];
  }
 
+ trackingOrderIds=ids;
+
  document.getElementById("trackingBox").style.display="block";
- document.getElementById("trackOrderId").textContent=id;
- document.getElementById("trackStatus").textContent="LOADING...";
+ document.getElementById("trackOrderId").textContent=groupId;
+ document.getElementById("counterTrackingList").innerHTML=
+  '<p class="notice">Loading your counter orders...</p>';
 
- trackingUnsubscribe=db.collection("food_orders").doc(id).onSnapshot(doc=>{
-  if(!doc.exists){
-   document.getElementById("trackStatus").textContent="NOT FOUND";
-   document.getElementById("trackMessage").textContent="Order record was not found.";
-   return;
-  }
+ const records={};
+ let firstRender=true;
 
-  renderTracking(doc.data());
+ ids.forEach(orderId=>{
+  const unsub=db.collection("food_orders").doc(orderId).onSnapshot(doc=>{
+   if(doc.exists){
+    records[orderId]={id:orderId,...doc.data()};
+   }else{
+    records[orderId]={id:orderId,missing:true};
+   }
+   renderAllCounterTracking(records);
+  },error=>{
+   console.error("Tracking error:",error);
+   document.getElementById("trackMessage").textContent=
+    "Unable to load one of your counter statuses. Please refresh.";
+  });
 
- },error=>{
-  console.error(error);
-  document.getElementById("trackMessage").textContent=
-   "Unable to load live status. Please refresh.";
+  trackingUnsubscribers.push(unsub);
  });
 }
 
-function renderTracking(order){
- const status=order.status||"New";
- const index=stages.indexOf(status);
+function renderAllCounterTracking(records){
+ const list=document.getElementById("counterTrackingList");
+ const orders=Object.values(records);
 
- document.getElementById("trackStatus").textContent=status.toUpperCase();
+ if(!orders.length) return;
 
- document.getElementById("trackDelivery").textContent=
-  (order.deliveryMethod==="seat"?"Seat Delivery":"Counter Pickup")+
-  " · "+(order.screenName||"")+
-  " · Row "+(order.row||"")+
-  " · Seat "+(order.seatNumber||"");
+ list.innerHTML=orders.map(order=>{
+  if(order.missing){
+   return `<div class="counterTrack"><strong>Order not found</strong></div>`;
+  }
 
- document.getElementById("trackSteps").innerHTML=stages.map((s,i)=>{
-  const cls=i<index?"done":i===index?"current":"";
-  const symbol=i<index?"✓":(i+1);
+  const status=order.status||"New";
+  const stages=["New","Preparing","Ready"];
+  const current=stages.indexOf(status);
+
+  const steps=stages.map((stage,index)=>{
+   let cls="";
+   if(current>=0&&index<current) cls="done";
+   if(index===current) cls="current";
+   if(status==="Delivered"&&index===2) cls="done";
+   return `<div class="trackStep ${cls}">${stage}</div>`;
+  }).join("");
+
+  const items=Array.isArray(order.items)?order.items:[];
 
   return `
-   <div class="trackStep ${cls}">
-    <div class="trackDot">${symbol}</div>
-    <div>
-     <strong>${s}</strong>
-     <small>${i===index?"Current status":i<index?"Completed":"Waiting"}</small>
+   <div class="counterTrack">
+    <div class="counterTrackHead">
+     <strong>${escapeHTML(order.counterName||"Food Counter")}</strong>
+     <span class="trackStatus">${escapeHTML(status.toUpperCase())}</span>
     </div>
+    <div style="font-size:10px;color:var(--muted);margin-top:7px">
+     ORDER ID: ${escapeHTML(order.orderId||order.id)}
+    </div>
+    <div class="trackSteps">${steps}</div>
+    <div class="trackItems">
+     ${items.map(item=>`
+      <div class="summaryRow">
+       <span>${escapeHTML(item.name)} × ${Number(item.qty||1)}</span>
+       <strong>${money(item.lineTotal)}</strong>
+      </div>`).join("")}
+     <div class="summaryRow">
+      <strong>COUNTER TOTAL</strong><strong>${money(order.total)}</strong>
+     </div>
+    </div>
+    <p class="notice" style="margin-bottom:0">
+     ${status==="Ready"
+      ?(order.deliveryMethod==="counter"?"Your food is ready. Collect it from this counter.":"Your food is ready. Staff will deliver it to your seat.")
+      :status==="Delivered"
+       ?"This counter order has been delivered.":"This counter is preparing your order."}
+    </p>
    </div>`;
  }).join("");
 
- const items=Array.isArray(order.items)?order.items:[];
-
- document.getElementById("trackItems").innerHTML=
-  `<strong style="color:var(--gold2);font-size:13px">ORDER DETAILS</strong>`+
-  items.map(p=>`
-   <div class="summaryRow">
-    <span>${escapeHTML(p.name)} × ${p.qty}</span>
-    <strong>${money(p.lineTotal)}</strong>
-   </div>
-  `).join("")+
-  `<div class="summaryRow">
-   <strong>TOTAL</strong>
-   <strong>${money(order.total)}</strong>
-  </div>
-  <div class="summaryRow">
-   <span>Payment</span>
-   <strong>${escapeHTML(order.paymentMethod||"Cash")} · ${escapeHTML(order.paymentStatus||"pending")}</strong>
-  </div>`;
-
- let message="Your order status will update automatically.";
-
- if(status==="Ready"){
-  message=order.deliveryMethod==="counter"
-   ?"Your food is ready. Please collect it from the counter using your Order ID."
-   :"Your food is ready. Theatre staff will deliver it to your seat.";
- }
-
- if(status==="Delivered"){
-  message="Your order has been delivered. Thank you!";
- }
-
- if(status==="Cancelled"){
-  message="This order has been cancelled. Please contact theatre staff.";
- }
-
- document.getElementById("trackMessage").textContent=message;
+ const allReady=orders.every(o=>o.status==="Ready"||o.status==="Delivered");
+ document.getElementById("trackMessage").textContent=
+  allReady?"All counter orders are ready or delivered.":"Each counter's status updates separately.";
 }
 
 function refreshTracking(){
- if(activeOrderId){
-  startTracking(activeOrderId);
- }
+ if(activeOrderId) startTracking(activeOrderId);
 }
 
-/* CLEAN UP FIRESTORE LISTENERS */
+/* CLEANUP */
 window.addEventListener("beforeunload",()=>{
- if(trackingUnsubscribe) trackingUnsubscribe();
+ stopTracking();
  if(productsUnsubscribe) productsUnsubscribe();
 });
 
