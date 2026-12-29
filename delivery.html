@@ -6,20 +6,64 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b51220">
 <title>GOLDEN CINEMA - Delivery</title>
+
 <style>
-:root{--red:#bd1422;--bg:#f3f4f6;--white:#fff;--text:#222;--muted:#777;--green:#16834a}
+:root{
+ --red:#bd1422;
+ --bg:#f3f4f6;
+ --white:#fff;
+ --text:#222;
+ --muted:#777;
+ --green:#16834a;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
-header{background:var(--red);color:white;padding:17px;display:flex;justify-content:space-between;align-items:center}
+body{
+ margin:0;
+ background:var(--bg);
+ font-family:Arial,sans-serif;
+ color:var(--text);
+}
+header{
+ background:var(--red);
+ color:white;
+ padding:17px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
 .brand{font-size:19px;font-weight:900}
-.brand small{display:block;font-size:10px;letter-spacing:2px;margin-top:4px}
+.brand small{
+ display:block;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:4px;
+}
 .container{max-width:700px;margin:auto;padding:16px}
-.panel,.order,.stat{background:white;border-radius:13px;padding:17px;margin-bottom:14px;box-shadow:0 2px 10px #0000000b}
+.panel,.order,.stat{
+ background:white;
+ border-radius:13px;
+ padding:17px;
+ margin-bottom:14px;
+ box-shadow:0 2px 10px #0000000b;
+}
 h2{font-size:19px;margin:0 0 13px}
 h3{font-size:16px;margin:0 0 9px}
-input{width:100%;padding:14px;border:1px solid #ddd;border-radius:9px;margin:7px 0 13px;font-size:16px}
-button{border:0;border-radius:9px;padding:13px 15px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #ddd;
+ border-radius:9px;
+ margin:7px 0 13px;
+ font-size:16px;
+}
+button{
+ border:0;
+ border-radius:9px;
+ padding:13px 15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
 .primary{background:var(--red);color:white;width:100%}
 .green{background:var(--green);color:white}
 .dark{background:#222;color:white}
@@ -27,69 +71,152 @@ button:disabled{opacity:.5}
 .muted{font-size:13px;color:var(--muted)}
 .hidden{display:none!important}
 .error{color:#bd1422;font-size:13px;margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+}
 .stat{text-align:center;padding:13px 5px}
 .stat strong{display:block;font-size:23px}
 .stat span{font-size:10px;color:var(--muted)}
 .order{border-left:4px solid var(--red)}
-.top{display:flex;justify-content:space-between;gap:8px}
-.tag{display:inline-block;padding:6px 8px;border-radius:6px;background:#eee;font-size:11px;margin:3px}
-.status{font-size:10px;font-weight:bold;border-radius:20px;padding:7px;background:#fff0d9;color:#935900}
+.top{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ flex-wrap:wrap;
+}
+.tag{
+ display:inline-block;
+ padding:6px 8px;
+ border-radius:6px;
+ background:#eee;
+ font-size:11px;
+ margin:3px;
+}
+.status{
+ display:inline-block;
+ font-size:10px;
+ font-weight:bold;
+ border-radius:20px;
+ padding:7px;
+ background:#fff0d9;
+ color:#935900;
+}
 .status.delivery{background:#e5edff;color:#2453a6}
-.items{border-top:1px solid #eee;border-bottom:1px solid #eee;padding:12px 0;margin:12px 0;font-size:13px;line-height:1.8}
-.team{background:#f5f5f5;padding:11px;border-radius:8px;font-size:12px;line-height:1.8}
+.items{
+ border-top:1px solid #eee;
+ border-bottom:1px solid #eee;
+ padding:12px 0;
+ margin:12px 0;
+ font-size:13px;
+ line-height:1.8;
+}
+.team{
+ background:#f5f5f5;
+ padding:11px;
+ border-radius:8px;
+ font-size:12px;
+ line-height:1.8;
+}
 .actions{display:flex;gap:9px;margin-top:12px}
 .actions button{flex:1}
-.empty{text-align:center;padding:35px 12px;color:#777;background:white;border-radius:12px}
-#notice{padding:10px;border-radius:8px;font-size:13px;margin-bottom:12px}
-footer{text-align:center;color:#999;padding:25px;font-size:11px}
-@media(max-width:420px){.actions{flex-direction:column}}
+.empty{
+ text-align:center;
+ padding:35px 12px;
+ color:#777;
+ background:white;
+ border-radius:12px;
+}
+#notice{
+ padding:10px;
+ border-radius:8px;
+ font-size:13px;
+ margin-bottom:12px;
+}
+footer{
+ text-align:center;
+ color:#999;
+ padding:25px;
+ font-size:11px;
+}
+@media(max-width:420px){
+ .actions{flex-direction:column}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="brand">GOLDEN CINEMA<small>DELIVERY PARTNER</small></div>
-  <div>
-    <span id="headerName">Partner Login</span><br>
-    <button id="logout" class="logout hidden">LOGOUT</button>
-  </div>
+ <div class="brand">
+  GOLDEN CINEMA
+  <small>DELIVERY PARTNER</small>
+ </div>
+
+ <div style="text-align:right">
+  <span id="headerName">Partner Login</span><br>
+  <button id="logout" class="logout hidden">LOGOUT</button>
+ </div>
 </header>
 
 <div class="container">
 
 <section id="loginBox" class="panel">
-  <h2>Delivery Partner Login</h2>
-  <p class="muted">Enter your Partner ID and password.</p>
+ <h2>Delivery Partner Login</h2>
+ <p class="muted">Enter your Partner ID and password.</p>
 
-  <label class="muted">Partner ID</label>
-  <input id="partnerIdInput" placeholder="Enter Partner ID" autocomplete="username">
+ <label class="muted">Partner ID</label>
+ <input id="partnerIdInput"
+        placeholder="Enter Partner ID"
+        autocomplete="username">
 
-  <label class="muted">Password</label>
-  <input id="passwordInput" type="password" placeholder="Enter password" autocomplete="current-password">
+ <label class="muted">Password</label>
+ <input id="passwordInput"
+        type="password"
+        placeholder="Enter password"
+        autocomplete="current-password">
 
-  <button id="loginButton" class="primary">LOGIN</button>
-  <div id="loginError" class="error"></div>
+ <button id="loginButton" class="primary">LOGIN</button>
+ <div id="loginError" class="error"></div>
 </section>
 
 <section id="dashboard" class="hidden">
-  <div class="panel">
-    <h2 id="welcome">Welcome</h2>
-    <div id="theatre" class="muted">Delivery Dashboard</div>
+
+ <div class="panel">
+  <h2 id="welcome">Welcome</h2>
+  <div id="theatre" class="muted">Delivery Dashboard</div>
+  <div id="partnerCode" class="muted" style="margin-top:5px"></div>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <strong id="readyCount">0</strong>
+   <span>READY</span>
   </div>
 
-  <div class="stats">
-    <div class="stat"><strong id="readyCount">0</strong><span>READY</span></div>
-    <div class="stat"><strong id="deliveryCount">0</strong><span>ON DELIVERY</span></div>
-    <div class="stat"><strong id="doneCount">0</strong><span>DELIVERED</span></div>
+  <div class="stat">
+   <strong id="deliveryCount">0</strong>
+   <span>ON DELIVERY</span>
   </div>
 
-  <div id="notice" class="hidden"></div>
-  <div class="panel">
-    <h3>My Assigned Orders</h3>
-    <p class="muted">Your assigned orders from all counters appear here.</p>
+  <div class="stat">
+   <strong id="doneCount">0</strong>
+   <span>DELIVERED</span>
   </div>
-  <div id="orders"></div>
+ </div>
+
+ <div id="notice" class="hidden"></div>
+
+ <div class="panel">
+  <h3>My Assigned Orders</h3>
+  <p class="muted">
+   Your assigned orders from all counters appear here.
+  </p>
+ </div>
+
+ <div id="orders"></div>
+
 </section>
 </div>
 
@@ -101,287 +228,541 @@ footer{text-align:center;color:#999;padding:25px;font-size:11px}
 
 <script>
 const firebaseConfig={
-  apiKey:"AIzaSyDUeq2m1tH5KfLPwcFYiKxEtPxaGl2IclY",
-  authDomain:"golden-screen-62021.firebaseapp.com",
-  projectId:"golden-screen-62021",
-  storageBucket:"golden-screen-62021.firebasestorage.app",
-  messagingSenderId:"968177098208",
-  appId:"1:968177098208:web:3a912b2768600b5d219f85"
+ apiKey:"AIzaSyDUeq2m1tH5KfLPwcFYiKxEtPxaGl2IclY",
+ authDomain:"golden-screen-62021.firebaseapp.com",
+ projectId:"golden-screen-62021",
+ storageBucket:"golden-screen-62021.firebasestorage.app",
+ messagingSenderId:"968177098208",
+ appId:"1:968177098208:web:3a912b2768600b5d219f85"
 };
 
 firebase.initializeApp(firebaseConfig);
+
 const auth=firebase.auth();
 const db=firebase.firestore();
 
 let partner=null;
 let partnerUid=null;
 let stopOrders=null;
-let deliveredCount=0;
 let busy=new Set();
+let deliveredCount=0;
+let loadingProfile=false;
 
 const $=id=>document.getElementById(id);
 
-function safe(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+/* PARTNER ID TO AUTH EMAIL */
+
+function partnerEmail(id){
+ const clean=id.trim().toLowerCase();
+
+ if(!/^[a-z0-9._-]{3,40}$/.test(clean)){
+  throw new Error(
+   "Partner ID must use 3–40 letters, numbers, dots, underscores or hyphens."
+  );
+ }
+
+ return clean+"@delivery.goldencinema.app";
 }
 
-/* Partner ID is converted to a Firebase Auth email.
-   Kitchen account creation must use the same conversion. */
-function partnerEmail(id){
-  const clean=id.trim().toLowerCase();
-  if(!/^[a-z0-9._-]{3,40}$/.test(clean)){
-    throw new Error("Partner ID must use 3-40 letters, numbers, dots, underscores or hyphens.");
-  }
-  return clean+"@delivery.goldencinema.app";
-}
+/* NOTICE */
 
 function notice(message,success=false){
-  const el=$("notice");
-  el.textContent=message;
-  el.className="";
-  el.style.background=success?"#e5f6eb":"#ffe9e9";
-  el.style.color=success?"#126b37":"#a00000";
+ const el=$("notice");
+
+ el.textContent=message;
+ el.className="";
+
+ el.style.background=success?"#e5f6eb":"#ffe9e9";
+ el.style.color=success?"#126b37":"#a00000";
 }
 
+/* LOGIN */
+
 async function login(){
-  $("loginError").textContent="";
-  const id=$("partnerIdInput").value.trim();
-  const password=$("passwordInput").value;
+ $("loginError").textContent="";
 
-  if(!id||!password){
-    $("loginError").textContent="Enter Partner ID and password.";
-    return;
-  }
+ const id=$("partnerIdInput").value.trim();
+ const password=$("passwordInput").value;
 
-  $("loginButton").disabled=true;
-  $("loginButton").textContent="PLEASE WAIT...";
+ if(!id||!password){
+  $("loginError").textContent="Enter Partner ID and password.";
+  return;
+ }
 
-  try{
-    const email=partnerEmail(id);
-    const credential=await auth.signInWithEmailAndPassword(email,password);
-    partnerUid=credential.user.uid;
+ $("loginButton").disabled=true;
+ $("loginButton").textContent="PLEASE WAIT...";
 
-    const staffSnap=await db.collection("food_staff").doc(partnerUid).get();
+ try{
+  const email=partnerEmail(id);
 
-    if(!staffSnap.exists) throw new Error("Partner profile not found.");
+  await auth.signInWithEmailAndPassword(email,password);
 
-    const data=staffSnap.data();
+ }catch(error){
+  console.error(error);
 
-    if(data.role!=="delivery") throw new Error("This account is not a delivery partner.");
-    if(data.active!==true) throw new Error("Your partner account is inactive.");
-    if(!data.theatreId) throw new Error("Theatre information is missing.");
+  $("loginError").textContent=
+   error.code==="auth/invalid-credential"||
+   error.code==="auth/wrong-password"||
+   error.code==="auth/user-not-found"
+   ?"Invalid Partner ID or password."
+   :(error.message||"Login failed.");
 
-    partner=data;
-
-    $("loginBox").classList.add("hidden");
-    $("dashboard").classList.remove("hidden");
-    $("logout").classList.remove("hidden");
-    $("headerName").textContent=data.name||id;
-    $("welcome").textContent="Welcome, "+(data.name||id);
-    $("theatre").textContent=data.theatreName||"Your Theatre";
-
-    listenOrders();
-
-  }catch(error){
-    console.error(error);
-    $("loginError").textContent=error.code==="auth/invalid-credential"
-      ?"Invalid Partner ID or password."
-      :(error.message||"Login failed.");
-    if(auth.currentUser) await auth.signOut().catch(()=>{});
-  }finally{
-    $("loginButton").disabled=false;
-    $("loginButton").textContent="LOGIN";
-  }
+ }finally{
+  $("loginButton").disabled=false;
+  $("loginButton").textContent="LOGIN";
+ }
 }
 
 $("loginButton").addEventListener("click",login);
-$("passwordInput").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
 
-function listenOrders(){
-  if(stopOrders)stopOrders();
+$("passwordInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")login();
+});
 
-  stopOrders=db.collection("food_orders")
-    .where("assignedDeliveryStaffIds","array-contains",partnerUid)
-    .onSnapshot(snapshot=>{
-      const list=[];
+/* AUTH SESSION RESTORE */
 
-      snapshot.forEach(doc=>{
-        const d=doc.data();
-        if(d.theatreId!==partner.theatreId)return;
-        if(d.orderStatus==="delivered")return;
-        if(!["ready","out_for_delivery"].includes(d.orderStatus))return;
-        list.push({id:doc.id,...d});
-      });
+auth.onAuthStateChanged(async user=>{
+ stopOrderListener();
 
-      list.sort((a,b)=>(a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0));
-      renderOrders(list);
+ partner=null;
+ partnerUid=null;
 
-    },error=>{
-      console.error(error);
-      notice("Order access denied. Check Firestore Rules.");
-    });
-}
+ $("dashboard").classList.add("hidden");
+ $("logout").classList.add("hidden");
 
-function renderOrders(list){
-  $("readyCount").textContent=list.filter(x=>x.orderStatus==="ready").length;
-  $("deliveryCount").textContent=list.filter(x=>x.orderStatus==="out_for_delivery").length;
-  $("doneCount").textContent=deliveredCount;
+ if(!user){
+  $("loginBox").classList.remove("hidden");
+  $("headerName").textContent="Partner Login";
+  return;
+ }
 
-  if(!list.length){
-    $("orders").innerHTML='<div class="empty"><h3>No Assigned Orders</h3><p>New orders will appear here automatically.</p></div>';
-    return;
-  }
+ if(loadingProfile)return;
 
-  $("orders").innerHTML=list.map(o=>{
-    const team=Array.isArray(o.deliveryTeam)?o.deliveryTeam:[];
-    const items=Array.isArray(o.items)?o.items:[];
-    const onDelivery=o.orderStatus==="out_for_delivery";
+ loadingProfile=true;
 
-    const itemHTML=items.map(i=>
-      `<div>${safe(i.name||i.productName||"Food Item")} × ${Number(i.quantity||i.qty||1)}</div>`
-    ).join("");
+ try{
+  await loadPartnerProfile(user);
 
-    const teamHTML=team.map(m=>
-      `<div>• ${safe(m.name||"Team Member")}${m.id===partnerUid?" (YOU)":""}</div>`
-    ).join("");
+ }catch(error){
+  console.error(error);
 
-    return `
-    <div class="order">
-      <div class="top">
-        <div>
-          <div class="muted">ORDER #${safe(o.orderNumber||o.id.slice(0,8))}</div>
-          <h3>Seat ${safe(o.seatNumber||"-")}</h3>
-        </div>
-        <span class="status ${onDelivery?"delivery":""}">
-          ${onDelivery?"OUT FOR DELIVERY":"READY FOR PICKUP"}
-        </span>
-      </div>
+  $("loginError").textContent=
+   error.message||"Partner profile loading failed.";
 
-      <span class="tag">Screen: ${safe(o.screenId||"-")}</span>
-      <span class="tag">${safe(o.counterName||"Counter")}</span>
-      <span class="tag">${safe(o.deliveryType||"seat").toUpperCase()}</span>
-
-      <div class="items">
-        <b>Order Items</b>
-        ${itemHTML}
-        <div><b>Total: ₹${Number(o.totalAmount||0).toFixed(2)}</b></div>
-      </div>
-
-      <div class="team">
-        <b>Delivery Team</b>
-        ${teamHTML||"Team details unavailable"}
-        <div>Team Size: ${o.assignedDeliveryStaffIds?.length||team.length}</div>
-        <div>Pickup: ${safe(o.pickupStatus||"waiting").toUpperCase()}</div>
-      </div>
-
-      <div class="actions">
-        ${onDelivery
-          ? `<button class="green" ${busy.has(o.id)?"disabled":""} onclick="markDelivered('${o.id}')">MARK DELIVERED</button>`
-          : `<button class="dark" ${busy.has(o.id)?"disabled":""} onclick="pickupOrder('${o.id}')">PICKUP ORDER</button>`
-        }
-      </div>
-    </div>`;
-  }).join("");
-}
-
-async function pickupOrder(id){
-  if(busy.has(id))return;
-  if(!confirm("Confirm pickup for this order?"))return;
-  busy.add(id);
-
-  try{
-    const ref=db.collection("food_orders").doc(id);
-
-    await db.runTransaction(async tx=>{
-      const snap=await tx.get(ref);
-      if(!snap.exists)throw new Error("Order not found.");
-
-      const d=snap.data();
-      if(d.theatreId!==partner.theatreId)throw new Error("Wrong theatre.");
-      if(!(d.assignedDeliveryStaffIds||[]).includes(partnerUid))
-        throw new Error("This order is not assigned to your team.");
-      if(d.orderStatus!=="ready")throw new Error("Order is no longer ready.");
-
-      tx.update(ref,{
-        orderStatus:"out_for_delivery",
-        pickupStatus:"picked_up",
-        pickedUpAt:firebase.firestore.FieldValue.serverTimestamp(),
-        pickedUpBy:partnerUid,
-        teamLockedAt:firebase.firestore.FieldValue.serverTimestamp()
-      });
-    });
-
-    notice("Pickup confirmed. Your delivery team is locked.",true);
-  }catch(e){
-    console.error(e);
-    notice(e.message||"Pickup failed.");
-  }finally{
-    busy.delete(id);
-  }
-}
-
-async function markDelivered(id){
-  if(busy.has(id))return;
-  if(!confirm("Confirm that this order has been delivered?"))return;
-  busy.add(id);
-
-  try{
-    const ref=db.collection("food_orders").doc(id);
-
-    await db.runTransaction(async tx=>{
-      const snap=await tx.get(ref);
-      if(!snap.exists)throw new Error("Order not found.");
-
-      const d=snap.data();
-      if(d.theatreId!==partner.theatreId)throw new Error("Wrong theatre.");
-      if(!(d.assignedDeliveryStaffIds||[]).includes(partnerUid))
-        throw new Error("This order is not assigned to your team.");
-      if(d.orderStatus!=="out_for_delivery")
-        throw new Error("Pickup must happen first.");
-
-      tx.update(ref,{
-        orderStatus:"delivered",
-        pickupStatus:"delivered",
-        deliveredAt:firebase.firestore.FieldValue.serverTimestamp(),
-        deliveredBy:partnerUid
-      });
-    });
-
-    deliveredCount++;
-    notice("Order delivered successfully.",true);
-  }catch(e){
-    console.error(e);
-    notice(e.message||"Could not mark delivered.");
-  }finally{
-    busy.delete(id);
-  }
-}
-
-async function logout(){
-  if(stopOrders){stopOrders();stopOrders=null;}
   await auth.signOut().catch(()=>{});
 
-  partner=null;
-  partnerUid=null;
-  deliveredCount=0;
-  busy.clear();
+ }finally{
+  loadingProfile=false;
+ }
+});
 
-  $("dashboard").classList.add("hidden");
-  $("loginBox").classList.remove("hidden");
-  $("logout").classList.add("hidden");
-  $("headerName").textContent="Partner Login";
-  $("partnerIdInput").value="";
-  $("passwordInput").value="";
-  $("loginError").textContent="";
-  $("orders").innerHTML="";
-  $("readyCount").textContent="0";
-  $("deliveryCount").textContent="0";
-  $("doneCount").textContent="0";
-  $("notice").className="hidden";
+/* LOAD PARTNER PROFILE */
+
+async function loadPartnerProfile(user){
+ const staffSnap=await db
+  .collection("food_staff")
+  .doc(user.uid)
+  .get();
+
+ if(!staffSnap.exists){
+  throw new Error("Partner profile not found.");
+ }
+
+ const data=staffSnap.data();
+
+ if(data.role!=="delivery"){
+  throw new Error("This account is not a delivery partner.");
+ }
+
+ if(data.active!==true){
+  throw new Error("Your partner account is inactive. Contact theatre management.");
+ }
+
+ if(!data.theatreId){
+  throw new Error("Theatre information is missing.");
+ }
+
+ partner=data;
+ partnerUid=user.uid;
+
+ deliveredCount=0;
+ busy.clear();
+
+ $("loginBox").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+ $("logout").classList.remove("hidden");
+
+ $("headerName").textContent=data.name||data.partnerId||"Partner";
+ $("welcome").textContent="Welcome, "+(data.name||data.partnerId||"Partner");
+
+ $("theatre").textContent=data.theatreName||"Your Theatre";
+
+ $("partnerCode").textContent=
+  "Partner ID: "+(data.partnerId||"-");
+
+ $("loginError").textContent="";
+ $("notice").className="hidden";
+
+ listenOrders();
 }
+
+/* ORDER LISTENER */
+
+function stopOrderListener(){
+ if(stopOrders){
+  stopOrders();
+  stopOrders=null;
+ }
+}
+
+function listenOrders(){
+ stopOrderListener();
+
+ /*
+  IMPORTANT:
+  Both filters are required to match Firestore Rules.
+  Do not remove the theatreId filter.
+ */
+
+ stopOrders=db.collection("food_orders")
+  .where("theatreId","==",partner.theatreId)
+  .where("assignedDeliveryStaffIds","array-contains",partnerUid)
+  .onSnapshot(snapshot=>{
+
+   const allOrders=[];
+
+   snapshot.forEach(doc=>{
+    const data=doc.data();
+
+    allOrders.push({
+     id:doc.id,
+     ...data
+    });
+   });
+
+   renderOrders(allOrders);
+
+  },error=>{
+   console.error("Order listener:",error);
+
+   notice(
+    "Order access failed: "+error.message+
+    ". Check Firestore Rules and the required index."
+   );
+  });
+}
+
+/* RENDER ORDERS */
+
+function renderOrders(allOrders){
+
+ // Delivered orders remain in Firestore but are not displayed
+ // in the active order list.
+ const delivered=allOrders.filter(o=>
+  o.orderStatus==="delivered"
+ );
+
+ const active=allOrders.filter(o=>
+  ["ready","out_for_delivery"].includes(o.orderStatus)
+ );
+
+ deliveredCount=delivered.length;
+
+ $("readyCount").textContent=
+  active.filter(o=>o.orderStatus==="ready").length;
+
+ $("deliveryCount").textContent=
+  active.filter(o=>o.orderStatus==="out_for_delivery").length;
+
+ $("doneCount").textContent=deliveredCount;
+
+ if(!active.length){
+  $("orders").innerHTML=
+   '<div class="empty"><h3>No Assigned Orders</h3><p>New orders will appear here automatically.</p></div>';
+  return;
+ }
+
+ active.sort((a,b)=>
+  (a.createdAt?.toMillis?.()||0)-
+  (b.createdAt?.toMillis?.()||0)
+ );
+
+ $("orders").innerHTML=active.map(o=>{
+
+  const team=Array.isArray(o.deliveryTeam)
+   ?o.deliveryTeam:[ ];
+
+  const items=Array.isArray(o.items)
+   ?o.items:[ ];
+
+  const onDelivery=o.orderStatus==="out_for_delivery";
+
+  const itemHTML=items.map(i=>{
+   const quantity=Number(i.quantity||i.qty||1);
+
+   return `
+    <div>
+     ${escapeHTML(i.name||i.productName||"Food Item")}
+     × ${quantity}
+    </div>
+   `;
+  }).join("");
+
+  const teamHTML=team.map(m=>`
+   <div>
+    • ${escapeHTML(m.name||"Team Member")}
+    ${m.id===partnerUid?" (YOU)":""}
+   </div>
+  `).join("");
+
+  const orderNumber=o.orderNumber||o.id.slice(0,8);
+
+  return `
+   <div class="order">
+
+    <div class="top">
+     <div>
+      <div class="muted">ORDER #${escapeHTML(orderNumber)}</div>
+      <h3>Seat ${escapeHTML(o.seatNumber||"-")}</h3>
+     </div>
+
+     <span class="status ${onDelivery?"delivery":""}">
+      ${onDelivery?"OUT FOR DELIVERY":"READY FOR PICKUP"}
+     </span>
+    </div>
+
+    <span class="tag">
+     Screen: ${escapeHTML(o.screenId||"-")}
+    </span>
+
+    <span class="tag">
+     ${escapeHTML(o.counterName||"Counter")}
+    </span>
+
+    <span class="tag">
+     ${escapeHTML(String(o.deliveryType||"seat").toUpperCase())}
+    </span>
+
+    <div class="items">
+     <b>Order Items</b>
+     ${itemHTML}
+     <div>
+      <b>Total: ₹${Number(o.totalAmount||0).toFixed(2)}</b>
+     </div>
+    </div>
+
+    <div class="team">
+     <b>Delivery Team</b>
+     ${teamHTML||"Team details unavailable"}
+
+     <div>
+      Team Size:
+      ${(o.assignedDeliveryStaffIds||[]).length||team.length}
+     </div>
+
+     <div>
+      Pickup:
+      ${escapeHTML(String(o.pickupStatus||"waiting").toUpperCase())}
+     </div>
+
+     ${o.teamLockedAt?
+      "<div><b>TEAM LOCKED</b></div>":""
+     }
+    </div>
+
+    <div class="actions">
+
+     ${
+      onDelivery
+      ?`
+       <button
+        class="green"
+        ${busy.has(o.id)?"disabled":""}
+        onclick="markDelivered('${o.id}')">
+        MARK DELIVERED
+       </button>
+      `
+      :`
+       <button
+        class="dark"
+        ${busy.has(o.id)?"disabled":""}
+        onclick="pickupOrder('${o.id}')">
+        PICKUP ORDER
+       </button>
+      `
+     }
+
+    </div>
+
+   </div>
+  `;
+ }).join("");
+}
+
+/* HTML ESCAPE */
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+/* PICKUP ORDER */
+
+async function pickupOrder(id){
+
+ if(busy.has(id))return;
+
+ if(!confirm("Confirm pickup for this order?"))return;
+
+ busy.add(id);
+
+ try{
+  const ref=db.collection("food_orders").doc(id);
+
+  await db.runTransaction(async tx=>{
+
+   const snap=await tx.get(ref);
+
+   if(!snap.exists){
+    throw new Error("Order not found.");
+   }
+
+   const d=snap.data();
+
+   if(d.theatreId!==partner.theatreId){
+    throw new Error("Wrong theatre.");
+   }
+
+   if(!Array.isArray(d.assignedDeliveryStaffIds)||
+      !d.assignedDeliveryStaffIds.includes(partnerUid)){
+    throw new Error("This order is not assigned to your team.");
+   }
+
+   if(d.orderStatus!=="ready"){
+    throw new Error("Order is no longer ready.");
+   }
+
+   if(d.pickupStatus==="picked_up"||d.teamLockedAt){
+    throw new Error("This order has already been picked up.");
+   }
+
+   tx.update(ref,{
+    orderStatus:"out_for_delivery",
+    pickupStatus:"picked_up",
+    pickedUpAt:firebase.firestore.FieldValue.serverTimestamp(),
+    pickedUpBy:partnerUid,
+    teamLockedAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+  });
+
+  notice(
+   "Pickup confirmed. Your delivery team is locked.",
+   true
+  );
+
+ }catch(error){
+  console.error(error);
+  notice(error.message||"Pickup failed.");
+
+ }finally{
+  busy.delete(id);
+ }
+}
+
+/* MARK DELIVERED */
+
+async function markDelivered(id){
+
+ if(busy.has(id))return;
+
+ if(!confirm("Confirm that this order has been delivered?"))return;
+
+ busy.add(id);
+
+ try{
+  const ref=db.collection("food_orders").doc(id);
+
+  await db.runTransaction(async tx=>{
+
+   const snap=await tx.get(ref);
+
+   if(!snap.exists){
+    throw new Error("Order not found.");
+   }
+
+   const d=snap.data();
+
+   if(d.theatreId!==partner.theatreId){
+    throw new Error("Wrong theatre.");
+   }
+
+   if(!Array.isArray(d.assignedDeliveryStaffIds)||
+      !d.assignedDeliveryStaffIds.includes(partnerUid)){
+    throw new Error("This order is not assigned to your team.");
+   }
+
+   if(d.orderStatus!=="out_for_delivery"||
+      d.pickupStatus!=="picked_up"){
+    throw new Error("Pickup must happen first.");
+   }
+
+   tx.update(ref,{
+    orderStatus:"delivered",
+    pickupStatus:"delivered",
+    deliveredAt:firebase.firestore.FieldValue.serverTimestamp(),
+    deliveredBy:partnerUid
+   });
+  });
+
+  notice("Order delivered successfully.",true);
+
+ }catch(error){
+  console.error(error);
+  notice(error.message||"Could not mark delivered.");
+
+ }finally{
+  busy.delete(id);
+ }
+}
+
+/* LOGOUT */
+
+async function logout(){
+
+ stopOrderListener();
+
+ await auth.signOut().catch(()=>{});
+
+ partner=null;
+ partnerUid=null;
+ deliveredCount=0;
+ busy.clear();
+
+ $("dashboard").classList.add("hidden");
+ $("loginBox").classList.remove("hidden");
+ $("logout").classList.add("hidden");
+
+ $("headerName").textContent="Partner Login";
+
+ $("partnerIdInput").value="";
+ $("passwordInput").value="";
+ $("loginError").textContent="";
+
+ $("orders").innerHTML="";
+ $("readyCount").textContent="0";
+ $("deliveryCount").textContent="0";
+ $("doneCount").textContent="0";
+
+ $("notice").className="hidden";
+}
+
 $("logout").addEventListener("click",logout);
 </script>
+
 </body>
 </html>
