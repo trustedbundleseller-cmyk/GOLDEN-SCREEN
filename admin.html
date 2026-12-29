@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a0d">
 <title>GOLDEN SCREEN - Super Admin</title>
-
 <style>
 :root{
  --bg:#090a0d;--panel:#14161c;--panel2:#1b1e26;
@@ -61,8 +59,8 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
 }
 </style>
 </head>
-
 <body>
+
 <header>
  <div class="logo">GS GOLDEN SCREEN<small>SUPER ADMIN PANEL</small></div>
  <button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button>
@@ -74,14 +72,11 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
  <section id="loginBox" class="card">
   <h2>Admin Login</h2>
   <p>Super Admin account ಮೂಲಕ Login ಮಾಡಿ.</p>
-
   <label>Email Address</label>
-  <input id="email" type="email" placeholder="Admin email" autocomplete="username">
-
+  <input id="email" type="email" placeholder="Admin email">
   <label>Password</label>
-  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-
-  <button id="loginBtn" class="primary" style="width:100%" onclick="login()">LOGIN</button>
+  <input id="password" type="password" placeholder="Password">
+  <button class="primary" style="width:100%" onclick="login()">LOGIN</button>
  </section>
 
  <main id="app" class="hidden">
@@ -94,7 +89,6 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
   <section class="card" style="margin-top:16px">
    <h2 id="theatreFormTitle">Add New Theatre</h2>
    <input type="hidden" id="editTheatreId">
-
    <div class="grid">
     <div><label>Theatre Name</label><input id="theatreName" placeholder="Golden Cinema"></div>
     <div><label>City</label><input id="theatreCity" placeholder="Bengaluru"></div>
@@ -103,7 +97,6 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
     <div><label>Contact Number</label><input id="theatrePhone" type="tel"></div>
     <div><label>Address</label><input id="theatreAddress"></div>
    </div>
-
    <div class="actions">
     <button class="primary" onclick="saveTheatre()">SAVE THEATRE</button>
     <button class="secondary hidden" id="cancelEditBtn" onclick="resetTheatreForm()">CANCEL EDIT</button>
@@ -125,6 +118,7 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
 
    <label>Counter Name</label>
    <input id="counterName" placeholder="Example: Counter 1">
+
    <button class="primary" onclick="addCounter()">+ ADD COUNTER</button>
 
    <div class="divider"></div>
@@ -152,22 +146,18 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
     <div class="divider"></div>
     <h3>Create Seats for a Row</h3>
     <p>ಉದಾಹರಣೆ: Row B ಮತ್ತು 10 Seats ಎಂದರೆ B1 ರಿಂದ B10 ವರೆಗೆ ಪ್ರತ್ಯೇಕ Seat URLs ಸೃಷ್ಟಿಯಾಗುತ್ತವೆ.</p>
-
     <div class="grid">
      <div><label>Row Name</label><input id="rowName" placeholder="B"></div>
      <div><label>Number of Seats (Max 240)</label><input id="seatCount" type="number" min="1" max="240"></div>
     </div>
-
     <button class="primary" onclick="generateRowSeats()">CREATE ROW SEATS & URLS</button>
 
     <div class="divider"></div>
     <h3>Create One Seat Only</h3>
-
     <div class="grid">
      <div><label>Row</label><input id="singleRow" placeholder="B"></div>
      <div><label>Seat Number</label><input id="singleSeat" type="number" min="1"></div>
     </div>
-
     <button class="secondary" onclick="createSingleSeat()">CREATE SINGLE SEAT URL</button>
 
     <div class="divider"></div>
@@ -186,8 +176,6 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-"use strict";
-
 const firebaseConfig={
  apiKey:"AIzaSyDUeq2m1tH5KfLPwcFYiKxEtPxaGl2IclY",
  authDomain:"golden-screen-62021.firebaseapp.com",
@@ -198,15 +186,13 @@ const firebaseConfig={
 };
 
 firebase.initializeApp(firebaseConfig);
-
 const auth=firebase.auth();
 const db=firebase.firestore();
 
-const theatreAccountApp =
- firebase.apps.find(app=>app.name==="theatreAccountCreator") ||
- firebase.initializeApp(firebaseConfig,"theatreAccountCreator");
-
-const theatreAuth=theatreAccountApp.auth();
+// Separate Firebase app: create Theatre accounts without signing out the Admin.
+const theatreAccountApp = firebase.apps.find(app => app.name === "theatreAccountCreator")
+  || firebase.initializeApp(firebaseConfig, "theatreAccountCreator");
+const theatreAuth = theatreAccountApp.auth();
 
 const ADMIN_UID="CZWt9YYU84Q1upwxkDwIvQHQoR92";
 
@@ -220,20 +206,14 @@ let screenUnsubscribe=null;
 let seatUnsubscribe=null;
 let counterUnsubscribe=null;
 let counterCache=[];
-let messageTimer=null;
 
 function showMessage(message,type="ok"){
  const el=document.getElementById("message");
  el.textContent=message;
  el.className=type;
  el.style.display="block";
-
  window.scrollTo({top:0,behavior:"smooth"});
-
- if(messageTimer)clearTimeout(messageTimer);
- messageTimer=setTimeout(()=>{
-  el.style.display="none";
- },6000);
+ setTimeout(()=>{el.style.display="none"},5000);
 }
 
 function safeText(value){
@@ -246,178 +226,62 @@ function safeJs(value){
  return String(value??"").replace(/\\/g,"\\\\").replace(/'/g,"\\'");
 }
 
-/* ADMIN LOGIN - 15 SECOND TIMEOUT FIX */
+/* LOGIN */
 async function login(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
- const btn=document.getElementById("loginBtn");
-
  if(!email||!password){
-  showMessage("Email ಮತ್ತು Password ನಮೂದಿಸಿ.","err");
-  return;
+  showMessage("Email ಮತ್ತು Password ನಮೂದಿಸಿ.","err");return;
  }
-
- btn.disabled=true;
- btn.textContent="CONNECTING TO FIREBASE...";
-
- let timer=null;
-
  try{
-  const loginPromise=auth.signInWithEmailAndPassword(email,password);
-
-  const timeoutPromise=new Promise((resolve,reject)=>{
-   timer=setTimeout(()=>{
-    reject(new Error("FIREBASE_TIMEOUT"));
-   },15000);
-  });
-
-  const credential=await Promise.race([
-   loginPromise,
-   timeoutPromise
-  ]);
-
-  if(timer)clearTimeout(timer);
-
-  const user=credential.user;
-
-  if(!user){
-   throw new Error("Firebase User ಸಿಗಲಿಲ್ಲ.");
-  }
-
-  if(user.uid!==ADMIN_UID){
-   await auth.signOut();
-   showMessage("ಈ Account ಗೆ Admin Access ಇಲ್ಲ. Admin UID ಪರಿಶೀಲಿಸಿ.","err");
-   return;
-  }
-
-  showMessage("Admin Login ಯಶಸ್ವಿಯಾಗಿದೆ.");
-
- }catch(error){
-  if(timer)clearTimeout(timer);
-
-  console.error("GOLDEN SCREEN LOGIN ERROR:",error);
-
-  let msg="Login ವಿಫಲವಾಗಿದೆ: "+(error.message||"Unknown error");
-
-  if(error.message==="FIREBASE_TIMEOUT"){
-   msg="15 ಸೆಕೆಂಡ್ ಆದರೂ Firebase response ಬಂದಿಲ್ಲ. Internet ಮತ್ತು Firebase ಪರಿಶೀಲಿಸಿ.";
-  }
-  else if(error.code==="auth/invalid-credential" ||
-          error.code==="auth/wrong-password" ||
-          error.code==="auth/user-not-found"){
-   msg="Email ಅಥವಾ Password ತಪ್ಪಾಗಿದೆ.";
-  }
-  else if(error.code==="auth/too-many-requests"){
-   msg="ಹಲವು ಬಾರಿ ಪ್ರಯತ್ನಿಸಲಾಗಿದೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.";
-  }
-  else if(error.code==="auth/unauthorized-domain"){
-   msg="ಈ Website Domain Firebase Authorized Domains ನಲ್ಲಿ ಸೇರಿಸಿಲ್ಲ.";
-  }
-  else if(error.code==="auth/network-request-failed"){
-   msg="Internet connection ಸಮಸ್ಯೆ. Internet ಪರಿಶೀಲಿಸಿ.";
-  }
-  else if(error.code==="auth/invalid-api-key"){
-   msg="Firebase API Key ತಪ್ಪಾಗಿದೆ. Firebase Console ಪರಿಶೀಲಿಸಿ.";
-  }
-  else if(error.code==="auth/operation-not-allowed"){
-   msg="Firebase Authentication ನಲ್ಲಿ Email/Password Login Enable ಮಾಡಿ.";
-  }
-  else if(error.code==="auth/user-disabled"){
-   msg="ಈ Admin Account Disable ಆಗಿದೆ.";
-  }
-
-  showMessage(msg,"err");
-
- }finally{
-  btn.disabled=false;
-  btn.textContent="LOGIN";
- }
+  await auth.signInWithEmailAndPassword(email,password);
+ }catch(error){showMessage(error.message,"err")}
 }
+async function logout(){await auth.signOut()}
 
-async function logout(){
- try{
-  await auth.signOut();
-  showMessage("Logout ಯಶಸ್ವಿಯಾಗಿದೆ.");
- }catch(error){
-  console.error("Logout Error:",error);
-  showMessage(error.message,"err");
- }
-}
-
-/* AUTH SESSION CHECK */
-auth.onAuthStateChanged(user=>{
- if(user && user.uid===ADMIN_UID){
+auth.onAuthStateChanged(async user=>{
+ if(user&&user.uid===ADMIN_UID){
   currentUser=user;
-
   document.getElementById("loginBox").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
   document.getElementById("logoutBtn").classList.remove("hidden");
-
   startTheatreListener();
-
  }else{
+  if(user)await auth.signOut();
   currentUser=null;
-
   document.getElementById("loginBox").classList.remove("hidden");
   document.getElementById("app").classList.add("hidden");
   document.getElementById("logoutBtn").classList.add("hidden");
-
   stopListeners();
-
-  if(user){
-   auth.signOut().catch(error=>console.error("Unauthorized signout:",error));
-   showMessage("ಈ Account ಗೆ Admin Access ಇಲ್ಲ.","err");
-  }
  }
 });
 
 function stopListeners(){
- if(theatreUnsubscribe){
-  theatreUnsubscribe();
-  theatreUnsubscribe=null;
- }
- if(screenUnsubscribe){
-  screenUnsubscribe();
-  screenUnsubscribe=null;
- }
- if(seatUnsubscribe){
-  seatUnsubscribe();
-  seatUnsubscribe=null;
- }
- if(counterUnsubscribe){
-  counterUnsubscribe();
-  counterUnsubscribe=null;
- }
+ if(theatreUnsubscribe){theatreUnsubscribe();theatreUnsubscribe=null}
+ if(screenUnsubscribe){screenUnsubscribe();screenUnsubscribe=null}
+ if(seatUnsubscribe){seatUnsubscribe();seatUnsubscribe=null}
+ if(counterUnsubscribe){counterUnsubscribe();counterUnsubscribe=null}
 }
 
 /* THEATRES */
 function startTheatreListener(){
  if(theatreUnsubscribe)theatreUnsubscribe();
-
  theatreUnsubscribe=db.collection("theatres").onSnapshot(snapshot=>{
   theatreCache=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
-  renderTheatres();
-  updateStats();
+  renderTheatres();updateStats();
  },error=>showMessage(error.message,"err"));
 }
 
 function updateStats(){
  document.getElementById("totalTheatres").textContent=theatreCache.length;
- document.getElementById("activeTheatres").textContent=
-  theatreCache.filter(t=>t.active===true).length;
-
+ document.getElementById("activeTheatres").textContent=theatreCache.filter(t=>t.active===true).length;
  document.getElementById("totalSeats").textContent=
   theatreCache.reduce((sum,t)=>sum+(Number(t.seatCount)||0),0);
 }
 
 function renderTheatres(){
  const box=document.getElementById("theatreList");
-
- if(!theatreCache.length){
-  box.innerHTML="<p>No theatres added yet.</p>";
-  return;
- }
-
+ if(!theatreCache.length){box.innerHTML="<p>No theatres added yet.</p>";return}
  box.innerHTML=theatreCache.map(t=>`
   <div class="rowline">
    <div style="min-width:160px;flex:1">
@@ -435,9 +299,7 @@ function renderTheatres(){
   </div>
  `).join("");
 }
-
-/* SAVE THEATRE */
-async function saveTheatre(){
+ async function saveTheatre(){
  const id=document.getElementById("editTheatreId").value;
  const name=document.getElementById("theatreName").value.trim();
  const city=document.getElementById("theatreCity").value.trim();
@@ -446,24 +308,11 @@ async function saveTheatre(){
  const phone=document.getElementById("theatrePhone").value.trim();
  const address=document.getElementById("theatreAddress").value.trim();
 
- if(!name||!city){
-  showMessage("Theatre Name ಮತ್ತು City ಕಡ್ಡಾಯ.","err");
-  return;
- }
-
- if(!id && !email){
-  showMessage("Theatre Email ನಮೂದಿಸಿ.","err");
-  return;
- }
-
- if(!id && password.length<6){
-  showMessage("Password ಕನಿಷ್ಠ 6 ಅಕ್ಷರ ಇರಬೇಕು.","err");
-  return;
- }
-
+ if(!name||!city){showMessage("Theatre Name ಮತ್ತು City ಕಡ್ಡಾಯ.","err");return}
+ if(!id && !email){showMessage("Theatre Email ನಮೂದಿಸಿ.","err");return}
+ if(!id && password.length<6){showMessage("Password ಕನಿಷ್ಠ 6 ಅಕ್ಷರ ಇರಬೇಕು.","err");return}
  if(!id && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  showMessage("ಸರಿಯಾದ Email Address ನಮೂದಿಸಿ.","err");
-  return;
+  showMessage("ಸರಿಯಾದ Email Address ನಮೂದಿಸಿ.","err");return;
  }
 
  const now=firebase.firestore.FieldValue.serverTimestamp();
@@ -475,16 +324,12 @@ async function saveTheatre(){
    await db.collection("theatres").doc(id).update({
     name,city,phone,address,updatedAt:now
    });
-
    showMessage("Theatre updated. Login Email ಬದಲಾಯಿಸಲಾಗಿಲ್ಲ.");
-
   }else{
    theatreRef=await db.collection("theatres").add({
     name,city,phone,address,email,
-    active:true,
-    seatCount:0,
-    createdAt:now,
-    updatedAt:now
+    active:true,seatCount:0,
+    createdAt:now,updatedAt:now
    });
 
    const credential=await theatreAuth.createUserWithEmailAndPassword(email,password);
@@ -496,23 +341,17 @@ async function saveTheatre(){
    });
 
    await theatreAuth.signOut();
-
    showMessage("Theatre ಮತ್ತು Theatre Login Account ಯಶಸ್ವಿಯಾಗಿ ರಚಿಸಲಾಗಿದೆ.");
   }
-
   resetTheatreForm();
-
  }catch(error){
   if(createdUser){
    try{await createdUser.delete()}catch(deleteError){}
   }
-
   try{await theatreAuth.signOut()}catch(signOutError){}
-
   if(theatreRef){
    try{await theatreRef.delete()}catch(deleteError){}
   }
-
   showMessage(error.message||"Theatre save failed.","err");
  }
 }
@@ -520,36 +359,27 @@ async function saveTheatre(){
 function editTheatre(id){
  const t=theatreCache.find(x=>x.id===id);
  if(!t)return;
-
  document.getElementById("editTheatreId").value=id;
  document.getElementById("theatreName").value=t.name||"";
  document.getElementById("theatreCity").value=t.city||"";
  document.getElementById("theatreEmail").value=t.email||"";
  document.getElementById("theatreEmail").disabled=true;
-
  document.getElementById("theatrePassword").value="";
  document.getElementById("theatrePassword").disabled=true;
  document.getElementById("theatrePassword").placeholder="Password cannot be viewed";
-
  document.getElementById("theatrePhone").value=t.phone||"";
  document.getElementById("theatreAddress").value=t.address||"";
-
  document.getElementById("theatreFormTitle").textContent="Edit Theatre";
  document.getElementById("cancelEditBtn").classList.remove("hidden");
-
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function resetTheatreForm(){
- [
-  "editTheatreId","theatreName","theatreCity","theatreEmail",
-  "theatrePassword","theatrePhone","theatreAddress"
- ].forEach(id=>document.getElementById(id).value="");
-
+ ["editTheatreId","theatreName","theatreCity","theatreEmail","theatrePassword","theatrePhone","theatreAddress"]
+ .forEach(id=>document.getElementById(id).value="");
  document.getElementById("theatreEmail").disabled=false;
  document.getElementById("theatrePassword").disabled=false;
  document.getElementById("theatrePassword").placeholder="Minimum 6 characters";
-
  document.getElementById("theatreFormTitle").textContent="Add New Theatre";
  document.getElementById("cancelEditBtn").classList.add("hidden");
 }
@@ -557,86 +387,49 @@ function resetTheatreForm(){
 async function toggleTheatre(id,active){
  try{
   await db.collection("theatres").doc(id).update({
-   active,
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   active,updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
   showMessage(active?"Theatre activated.":"Theatre deactivated.");
-
- }catch(error){
-  showMessage(error.message,"err");
- }
+ }catch(error){showMessage(error.message,"err")}
 }
 
 async function deleteTheatre(id){
  const t=theatreCache.find(x=>x.id===id);
  if(!t)return;
-
  if(!confirm("ಈ Theatre document ಮಾತ್ರ Delete ಆಗುತ್ತದೆ. Related records ಸ್ವಯಂಚಾಲಿತವಾಗಿ Delete ಆಗುವುದಿಲ್ಲ. ಮುಂದುವರಿಸಬೇಕೇ?"))return;
-
  try{
   await db.collection("theatres").doc(id).delete();
-
   if(selectedTheatreId===id)clearManagement();
-
   showMessage("Theatre document deleted.");
-
- }catch(error){
-  showMessage(error.message,"err");
- }
+ }catch(error){showMessage(error.message,"err")}
 }
 
 /* SELECT THEATRE */
 async function selectTheatre(id){
  const t=theatreCache.find(x=>x.id===id);
  if(!t)return;
-
  selectedTheatreId=id;
  selectedTheatreName=t.name||"";
-
  document.getElementById("management").classList.remove("hidden");
- document.getElementById("selectedTheatreText").textContent=
-  "Selected Theatre: "+selectedTheatreName;
-
- document.getElementById("screenSelect").innerHTML=
-  '<option value="">Loading screens...</option>';
-
+ document.getElementById("selectedTheatreText").textContent="Selected Theatre: "+selectedTheatreName;
+ document.getElementById("screenSelect").innerHTML='<option value="">Loading screens...</option>';
  document.getElementById("seatTools").classList.add("hidden");
 
- if(screenUnsubscribe){
-  screenUnsubscribe();
-  screenUnsubscribe=null;
- }
-
- if(seatUnsubscribe){
-  seatUnsubscribe();
-  seatUnsubscribe=null;
- }
-
- if(counterUnsubscribe){
-  counterUnsubscribe();
-  counterUnsubscribe=null;
- }
+ if(screenUnsubscribe){screenUnsubscribe();screenUnsubscribe=null}
+ if(seatUnsubscribe){seatUnsubscribe();seatUnsubscribe=null}
+ if(counterUnsubscribe){counterUnsubscribe();counterUnsubscribe=null}
 
  loadCounters();
 
- screenUnsubscribe=db.collection("theatres").doc(id)
- .collection("screens")
+ screenUnsubscribe=db.collection("theatres").doc(id).collection("screens")
  .onSnapshot(snapshot=>{
   const select=document.getElementById("screenSelect");
   const previous=select.value;
-
   const screens=snapshot.docs.map(d=>({id:d.id,...d.data()}));
-
   select.innerHTML='<option value="">Select Screen</option>'+
    screens.map(s=>`<option value="${safeText(s.id)}">${safeText(s.name)}</option>`).join("");
-
-  if(screens.some(s=>s.id===previous)){
-   select.value=previous;
-  }
-
+  if(screens.some(s=>s.id===previous))select.value=previous;
   if(select.value)loadSeats();
-
  },error=>showMessage(error.message,"err"));
 
  document.getElementById("management").scrollIntoView({behavior:"smooth"});
@@ -645,44 +438,23 @@ async function selectTheatre(id){
 function clearManagement(){
  selectedTheatreId=null;
  selectedTheatreName="";
-
- if(screenUnsubscribe){
-  screenUnsubscribe();
-  screenUnsubscribe=null;
- }
-
- if(seatUnsubscribe){
-  seatUnsubscribe();
-  seatUnsubscribe=null;
- }
-
- if(counterUnsubscribe){
-  counterUnsubscribe();
-  counterUnsubscribe=null;
- }
-
+ if(screenUnsubscribe){screenUnsubscribe();screenUnsubscribe=null}
+ if(seatUnsubscribe){seatUnsubscribe();seatUnsubscribe=null}
+ if(counterUnsubscribe){counterUnsubscribe();counterUnsubscribe=null}
  document.getElementById("management").classList.add("hidden");
 }
 
 /* COUNTER MANAGEMENT */
 function countersRef(){
  if(!selectedTheatreId)throw new Error("ಮೊದಲು Theatre ಆಯ್ಕೆ ಮಾಡಿ.");
-
- return db.collection("theatres")
-  .doc(selectedTheatreId)
-  .collection("counters");
+ return db.collection("theatres").doc(selectedTheatreId).collection("counters");
 }
 
 function loadCounters(){
- if(counterUnsubscribe){
-  counterUnsubscribe();
-  counterUnsubscribe=null;
- }
-
+ if(counterUnsubscribe){counterUnsubscribe();counterUnsubscribe=null}
  document.getElementById("counterList").innerHTML="<p>Loading counters...</p>";
 
- counterUnsubscribe=countersRef().orderBy("createdAt","asc")
- .onSnapshot(snapshot=>{
+ counterUnsubscribe=countersRef().orderBy("createdAt","asc").onSnapshot(snapshot=>{
   counterCache=snapshot.docs.map(d=>({id:d.id,...d.data()}));
   renderCounters();
  },error=>showMessage(error.message,"err"));
@@ -690,7 +462,6 @@ function loadCounters(){
 
 function renderCounters(){
  const box=document.getElementById("counterList");
-
  if(!counterCache.length){
   box.innerHTML="<p>ಇನ್ನೂ ಯಾವುದೇ Counter ಸೇರಿಸಿಲ್ಲ.</p>";
   return;
@@ -706,14 +477,11 @@ function renderCounters(){
       ${c.active===false?"DISABLED":"ACTIVE"}
      </span>
     </div>
-
     <div class="actions">
      <button class="secondary" onclick="renameCounter('${safeJs(c.id)}')">RENAME</button>
-
      <button class="secondary" onclick="toggleCounter('${safeJs(c.id)}',${c.active===false})">
       ${c.active===false?"ENABLE":"DISABLE"}
      </button>
-
      <button class="danger" onclick="deleteCounter('${safeJs(c.id)}')">DELETE</button>
     </div>
    </div>
@@ -723,58 +491,35 @@ function renderCounters(){
 
 async function addCounter(){
  const name=document.getElementById("counterName").value.trim();
-
- if(!selectedTheatreId){
-  showMessage("ಮೊದಲು Theatre ಆಯ್ಕೆ ಮಾಡಿ.","err");
-  return;
- }
-
- if(!name){
-  showMessage("Counter Name ನಮೂದಿಸಿ.","err");
-  return;
- }
+ if(!selectedTheatreId){showMessage("ಮೊದಲು Theatre ಆಯ್ಕೆ ಮಾಡಿ.","err");return}
+ if(!name){showMessage("Counter Name ನಮೂದಿಸಿ.","err");return}
 
  try{
   const ref=countersRef().doc();
-
   await ref.set({
    name,
    active:true,
    createdAt:firebase.firestore.FieldValue.serverTimestamp(),
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
   document.getElementById("counterName").value="";
   showMessage(name+" added successfully.");
-
- }catch(error){
-  showMessage(error.message,"err");
- }
+ }catch(error){showMessage(error.message,"err")}
 }
 
 async function renameCounter(id){
  const c=counterCache.find(x=>x.id===id);
  if(!c)return;
-
  const name=prompt("ಹೊಸ Counter Name ನಮೂದಿಸಿ:",c.name||"");
  if(name===null)return;
-
- if(!name.trim()){
-  showMessage("Counter Name ಖಾಲಿ ಇರಬಾರದು.","err");
-  return;
- }
-
+ if(!name.trim()){showMessage("Counter Name ಖಾಲಿ ಇರಬಾರದು.","err");return}
  try{
   await countersRef().doc(id).update({
    name:name.trim(),
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
   showMessage("Counter name updated.");
-
- }catch(error){
-  showMessage(error.message,"err");
- }
+ }catch(error){showMessage(error.message,"err")}
 }
 
 async function toggleCounter(id,active){
@@ -783,67 +528,38 @@ async function toggleCounter(id,active){
    active,
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
   showMessage(active?"Counter enabled.":"Counter disabled.");
-
- }catch(error){
-  showMessage(error.message,"err");
- }
+ }catch(error){showMessage(error.message,"err")}
 }
 
 async function deleteCounter(id){
  const c=counterCache.find(x=>x.id===id);
  if(!c)return;
-
  if(!confirm("ಈ Counter ಅನ್ನು Delete ಮಾಡಬೇಕೇ? ಅದರ ಹಳೆಯ Orders ದಾಖಲೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ Delete ಆಗುವುದಿಲ್ಲ."))return;
-
  try{
   await countersRef().doc(id).delete();
   showMessage("Counter deleted.");
-
- }catch(error){
-  showMessage(error.message,"err");
- }
+ }catch(error){showMessage(error.message,"err")}
 }
-
-/* SCREEN MANAGEMENT */
+ /* SCREEN MANAGEMENT */
 async function addScreen(){
- if(!selectedTheatreId){
-  showMessage("ಮೊದಲು Theatre ಆಯ್ಕೆ ಮಾಡಿ.","err");
-  return;
- }
-
+ if(!selectedTheatreId){showMessage("ಮೊದಲು Theatre ಆಯ್ಕೆ ಮಾಡಿ.","err");return}
  const name=document.getElementById("screenName").value.trim();
-
- if(!name){
-  showMessage("Screen Name ನಮೂದಿಸಿ.","err");
-  return;
- }
-
+ if(!name){showMessage("Screen Name ನಮೂದಿಸಿ.","err");return}
  try{
-  await db.collection("theatres").doc(selectedTheatreId)
-   .collection("screens").add({
-    name,
-    active:true,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
-
+  await db.collection("theatres").doc(selectedTheatreId).collection("screens").add({
+   name,active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
   document.getElementById("screenName").value="";
   showMessage("Screen added: "+name);
-
- }catch(error){
-  showMessage(error.message,"err");
- }
+ }catch(error){showMessage(error.message,"err")}
 }
 
 /* QR TOKENS */
 function makeToken(){
  const bytes=new Uint8Array(24);
  crypto.getRandomValues(bytes);
-
- return Array.from(bytes)
-  .map(b=>b.toString(16).padStart(2,"0"))
-  .join("");
+ return Array.from(bytes).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
 
 function getMenuUrl(token){
@@ -851,10 +567,7 @@ function getMenuUrl(token){
  return location.origin+path+"?q="+encodeURIComponent(token);
 }
 
-function getSelectedScreen(){
- return document.getElementById("screenSelect").value;
-}
-
+function getSelectedScreen(){return document.getElementById("screenSelect").value}
 function getSelectedScreenName(){
  const select=document.getElementById("screenSelect");
  return select.selectedOptions[0]?.textContent||"";
@@ -865,81 +578,39 @@ async function generateRowSeats(){
  const screenId=getSelectedScreen();
  const row=document.getElementById("rowName").value.trim().toUpperCase();
  const count=Number(document.getElementById("seatCount").value);
-
- if(!selectedTheatreId||!screenId){
-  showMessage("Theatre ಮತ್ತು Screen ಆಯ್ಕೆ ಮಾಡಿ.","err");
-  return;
+ if(!selectedTheatreId||!screenId){showMessage("Theatre ಮತ್ತು Screen ಆಯ್ಕೆ ಮಾಡಿ.","err");return}
+ if(!row||!/^[A-Z0-9]+$/.test(row)||!Number.isInteger(count)||count<1||count>240){
+  showMessage("ಸರಿಯಾದ Row Name ಮತ್ತು Seat Count ನಮೂದಿಸಿ. ಗರಿಷ್ಠ 240 Seats.","err");return
  }
-
- if(!row||!/^[A-Z0-9]+$/.test(row)||
- !Number.isInteger(count)||count<1||count>240){
-  showMessage("ಸರಿಯಾದ Row Name ಮತ್ತು Seat Count ನಮೂದಿಸಿ. ಗರಿಷ್ಠ 240 Seats.","err");
-  return;
- }
-
  const screenName=getSelectedScreenName();
-
- const seatsRef=db.collection("theatres")
-  .doc(selectedTheatreId)
-  .collection("screens")
-  .doc(screenId)
-  .collection("seats");
-
+ const seatsRef=db.collection("theatres").doc(selectedTheatreId).collection("screens").doc(screenId).collection("seats");
  try{
   const existing=await seatsRef.where("row","==",row).get();
-
-  if(!existing.empty){
-   showMessage("ಈ Row ಈಗಾಗಲೇ ಇದೆ.","err");
-   return;
-  }
-
+  if(!existing.empty){showMessage("ಈ Row ಈಗಾಗಲೇ ಇದೆ.","err");return}
   const batch=db.batch();
-
   for(let n=1;n<=count;n++){
    const seatRef=seatsRef.doc();
    const token=makeToken();
-
    batch.set(seatRef,{
-    theatreId:selectedTheatreId,
-    theatreName:selectedTheatreName,
-    screenId,
-    screenName,
-    row,
-    seatNumber:n,
-    seatLabel:row+n,
-    token,
-    active:true,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    theatreId:selectedTheatreId,theatreName:selectedTheatreName,
+    screenId,screenName,row,seatNumber:n,seatLabel:row+n,
+    token,active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()
    });
-
    batch.set(db.collection("food_qr_tokens").doc(token),{
-    theatreId:selectedTheatreId,
-    theatreName:selectedTheatreName,
-    screenId,
-    screenName,
-    seatId:seatRef.id,
-    row,
-    seatNumber:n,
-    seatLabel:row+n,
-    active:true,
+    theatreId:selectedTheatreId,theatreName:selectedTheatreName,
+    screenId,screenName,seatId:seatRef.id,row,seatNumber:n,
+    seatLabel:row+n,active:true,
     createdAt:firebase.firestore.FieldValue.serverTimestamp()
    });
   }
-
   await batch.commit();
-
   await db.collection("theatres").doc(selectedTheatreId).update({
    seatCount:firebase.firestore.FieldValue.increment(count)
   });
-
   document.getElementById("rowName").value="";
   document.getElementById("seatCount").value="";
-
   showMessage("Created "+count+" seats. URLs are ready below.");
-
- }catch(error){
-  showMessage(error.message,"err");
- }
+ }catch(error){showMessage(error.message,"err")}
 }
 
 /* CREATE SINGLE SEAT */
@@ -947,120 +618,59 @@ async function createSingleSeat(){
  const screenId=getSelectedScreen();
  const row=document.getElementById("singleRow").value.trim().toUpperCase();
  const seatNumber=Number(document.getElementById("singleSeat").value);
-
- if(!selectedTheatreId||!screenId||!row||
- !/^[A-Z0-9]+$/.test(row)||
+ if(!selectedTheatreId||!screenId||!row||!/^[A-Z0-9]+$/.test(row)||
  !Number.isInteger(seatNumber)||seatNumber<1){
-  showMessage("Theatre, Screen, Row ಮತ್ತು Seat Number ಸರಿಯಾಗಿ ನಮೂದಿಸಿ.","err");
-  return;
+  showMessage("Theatre, Screen, Row ಮತ್ತು Seat Number ಸರಿಯಾಗಿ ನಮೂದಿಸಿ.","err");return
  }
-
- const seatsRef=db.collection("theatres")
-  .doc(selectedTheatreId)
-  .collection("screens")
-  .doc(screenId)
-  .collection("seats");
-
+ const seatsRef=db.collection("theatres").doc(selectedTheatreId).collection("screens").doc(screenId).collection("seats");
  try{
-  const duplicate=await seatsRef
-   .where("row","==",row)
-   .where("seatNumber","==",seatNumber)
-   .get();
-
-  if(!duplicate.empty){
-   showMessage("ಈ Seat ಈಗಾಗಲೇ ಇದೆ.","err");
-   return;
-  }
-
+  const duplicate=await seatsRef.where("row","==",row).where("seatNumber","==",seatNumber).get();
+  if(!duplicate.empty){showMessage("ಈ Seat ಈಗಾಗಲೇ ಇದೆ.","err");return}
   const screenName=getSelectedScreenName();
   const seatRef=seatsRef.doc();
   const token=makeToken();
   const batch=db.batch();
-
   batch.set(seatRef,{
-   theatreId:selectedTheatreId,
-   theatreName:selectedTheatreName,
-   screenId,
-   screenName,
-   row,
-   seatNumber,
-   seatLabel:row+seatNumber,
-   token,
-   active:true,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   theatreId:selectedTheatreId,theatreName:selectedTheatreName,
+   screenId,screenName,row,seatNumber,seatLabel:row+seatNumber,
+   token,active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
   batch.set(db.collection("food_qr_tokens").doc(token),{
-   theatreId:selectedTheatreId,
-   theatreName:selectedTheatreName,
-   screenId,
-   screenName,
-   seatId:seatRef.id,
-   row,
-   seatNumber,
-   seatLabel:row+seatNumber,
-   active:true,
+   theatreId:selectedTheatreId,theatreName:selectedTheatreName,
+   screenId,screenName,seatId:seatRef.id,row,seatNumber,
+   seatLabel:row+seatNumber,active:true,
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
   await batch.commit();
-
   await db.collection("theatres").doc(selectedTheatreId).update({
    seatCount:firebase.firestore.FieldValue.increment(1)
   });
-
   document.getElementById("singleRow").value="";
   document.getElementById("singleSeat").value="";
-
   showMessage("Seat "+row+seatNumber+" URL created.");
-
- }catch(error){
-  showMessage(error.message,"err");
- }
+ }catch(error){showMessage(error.message,"err")}
 }
 
 /* DISPLAY SEATS */
 function loadSeats(){
  const screenId=getSelectedScreen();
-
  if(!screenId||!selectedTheatreId){
-  document.getElementById("seatTools").classList.add("hidden");
-  return;
+  document.getElementById("seatTools").classList.add("hidden");return
  }
-
  document.getElementById("seatTools").classList.remove("hidden");
-
- if(seatUnsubscribe){
-  seatUnsubscribe();
-  seatUnsubscribe=null;
- }
-
- seatUnsubscribe=db.collection("theatres")
-  .doc(selectedTheatreId)
-  .collection("screens")
-  .doc(screenId)
-  .collection("seats")
-  .onSnapshot(snapshot=>{
-   seatCache=snapshot.docs.map(d=>({id:d.id,...d.data()}));
-
-   seatCache.sort((a,b)=>
-    String(a.row).localeCompare(String(b.row))||
-    Number(a.seatNumber)-Number(b.seatNumber)
-   );
-
-   renderSeats(seatCache);
-
-  },error=>showMessage(error.message,"err"));
+ if(seatUnsubscribe)seatUnsubscribe();
+ seatUnsubscribe=db.collection("theatres").doc(selectedTheatreId)
+ .collection("screens").doc(screenId).collection("seats")
+ .onSnapshot(snapshot=>{
+  seatCache=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  seatCache.sort((a,b)=>String(a.row).localeCompare(String(b.row))||Number(a.seatNumber)-Number(b.seatNumber));
+  renderSeats(seatCache);
+ },error=>showMessage(error.message,"err"));
 }
 
 function renderSeats(seats){
  const box=document.getElementById("seatList");
-
- if(!seats.length){
-  box.innerHTML="<p>No seats created for this screen.</p>";
-  return;
- }
-
+ if(!seats.length){box.innerHTML="<p>No seats created for this screen.</p>";return}
  box.innerHTML=seats.map(s=>`
   <div class="seatitem">
    <div class="rowline">
@@ -1068,19 +678,12 @@ function renderSeats(seats){
      <strong>Row ${safeText(s.row)} • Seat ${safeText(s.seatNumber)}</strong>
      <div class="small">${safeText(s.screenName||"")}</div>
     </div>
-
-    <span class="tag ${s.active?"":"off"}">
-     ${s.active?"ACTIVE":"INACTIVE"}
-    </span>
+    <span class="tag ${s.active?"":"off"}">${s.active?"ACTIVE":"INACTIVE"}</span>
    </div>
-
    <div class="urlbox">${safeText(getMenuUrl(s.token))}</div>
-
    <div class="actions">
     <button class="primary" onclick="copyUrl('${safeJs(s.token)}')">COPY URL</button>
-
-    <button class="secondary"
-     onclick="toggleSeat('${safeJs(s.id)}','${safeJs(s.token)}',${!s.active})">
+    <button class="secondary" onclick="toggleSeat('${safeJs(s.id)}','${safeJs(s.token)}',${!s.active})">
      ${s.active?"DEACTIVATE":"ACTIVATE"}
     </button>
    </div>
@@ -1090,7 +693,6 @@ function renderSeats(seats){
 
 function filterSeats(){
  const q=document.getElementById("seatSearch").value.trim().toUpperCase();
-
  renderSeats(seatCache.filter(s=>
   String(s.row).toUpperCase().includes(q)||
   String(s.seatNumber).includes(q)||
@@ -1098,49 +700,28 @@ function filterSeats(){
  ));
 }
 
-/* COPY CUSTOMER URL */
 async function copyUrl(token){
  const url=getMenuUrl(token);
-
  try{
   await navigator.clipboard.writeText(url);
   showMessage("Customer URL copied.");
-
- }catch(error){
-  prompt("Copy this URL:",url);
- }
+ }catch(error){prompt("Copy this URL:",url)}
 }
 
-/* ACTIVATE / DEACTIVATE SEAT */
 async function toggleSeat(seatId,token,active){
  const screenId=getSelectedScreen();
-
  if(!screenId||!selectedTheatreId)return;
-
  try{
   const batch=db.batch();
-
-  const seatRef=db.collection("theatres")
-   .doc(selectedTheatreId)
-   .collection("screens")
-   .doc(screenId)
-   .collection("seats")
-   .doc(seatId);
-
+  const seatRef=db.collection("theatres").doc(selectedTheatreId)
+   .collection("screens").doc(screenId).collection("seats").doc(seatId);
   const tokenRef=db.collection("food_qr_tokens").doc(token);
-
   batch.update(seatRef,{active});
   batch.update(tokenRef,{active});
-
   await batch.commit();
-
   showMessage(active?"Seat activated.":"Seat deactivated.");
-
- }catch(error){
-  showMessage(error.message,"err");
- }
+ }catch(error){showMessage(error.message,"err")}
 }
-
 </script>
 </body>
 </html>
