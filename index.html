@@ -3,245 +3,822 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#B0121F">
+<meta name="theme-color" content="#09090B">
 <title>GOLDEN SCREEN - Food Delivery</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#FCFAF9;
- --panel:#FFFFFF;
- --red:#B0121F;--red-deep:#7C0A13;--red-bright:#D8262F;--red-tint:#FDF2F3;
- --ink:#1B1414;--muted:#8B7F7E;
- --border:rgba(176,18,31,.16);
- --border-soft:rgba(27,20,20,.08);
- --shadow:0 10px 30px rgba(124,10,19,.08);
- --serif:'Playfair Display',Georgia,serif;
- --sans:'Manrope',system-ui,sans-serif;
+ --bg:#09090B;
+ --bg2:#101014;
+ --panel:#151519;
+ --panel2:#1C1C22;
+ --panel3:#222229;
+
+ --red:#E32636;
+ --red2:#B51224;
+ --red-dark:#780D19;
+ --red-soft:rgba(227,38,54,.12);
+ --red-border:rgba(227,38,54,.30);
+
+ --white:#FFFFFF;
+ --ink:#F5F5F6;
+ --muted:#92929C;
+ --muted2:#6E6E78;
+
+ --border:rgba(255,255,255,.09);
+ --border2:rgba(255,255,255,.14);
+
+ --shadow:0 14px 35px rgba(0,0,0,.35);
+ --red-shadow:0 8px 24px rgba(227,38,54,.22);
+
+ --font:'Inter',system-ui,sans-serif;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
+html{
+ scroll-behavior:smooth;
+}
+
 body{
- margin:0;background:var(--bg);color:var(--ink);
- font-family:var(--sans);
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font-family:var(--font);
  background-image:
-  radial-gradient(760px 380px at 50% -12%,rgba(176,18,31,.09),transparent 70%),
-  linear-gradient(180deg,#fff 0%,#FCFAF9 45%);
+  radial-gradient(650px 300px at 50% -10%,rgba(227,38,54,.16),transparent 70%),
+  linear-gradient(180deg,#101014 0%,#09090B 45%,#09090B 100%);
  background-repeat:no-repeat;
  overscroll-behavior-y:contain;
+ min-height:100vh;
 }
-body.locked{overflow:hidden}
-button{cursor:pointer;font-family:var(--sans)}
-button:disabled{opacity:.5;cursor:not-allowed}
-svg{display:block}
+
+body.locked{
+ overflow:hidden;
+}
+
+button{
+ cursor:pointer;
+ font-family:var(--font);
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+svg{
+ display:block;
+}
+
+/* HEADER */
 
 header{
- text-align:center;padding:42px 16px 26px;
+ position:relative;
+ text-align:center;
+ padding:34px 16px 25px;
+ background:linear-gradient(180deg,#171217 0%,#101014 100%);
  border-bottom:1px solid var(--border);
- background:linear-gradient(180deg,#fff,#FFF8F8);
+ overflow:hidden;
 }
+
+header:before{
+ content:"";
+ position:absolute;
+ width:220px;
+ height:220px;
+ border-radius:50%;
+ background:rgba(227,38,54,.10);
+ filter:blur(65px);
+ top:-130px;
+ left:50%;
+ transform:translateX(-50%);
+ pointer-events:none;
+}
+
 .monogram{
- width:60px;height:60px;margin:0 auto 18px;border-radius:50%;
- display:flex;align-items:center;justify-content:center;
- font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.04em;
- color:var(--red);border:1px solid rgba(176,18,31,.45);
- background:#fff;
- box-shadow:0 6px 18px rgba(176,18,31,.12),inset 0 0 0 4px #fff;
+ position:relative;
+ width:58px;
+ height:58px;
+ margin:0 auto 15px;
+ border-radius:17px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:-1px;
+ color:#fff;
+ background:linear-gradient(145deg,#F04452,#A90D20);
+ border:1px solid rgba(255,255,255,.22);
+ box-shadow:0 8px 25px rgba(227,38,54,.28);
 }
+
 .brand{
- font-family:var(--serif);font-weight:700;font-size:38px;
- letter-spacing:.13em;line-height:1.05;
- background:linear-gradient(180deg,#D8262F,var(--red) 48%,var(--red-deep));
- -webkit-background-clip:text;background-clip:text;color:transparent;
+ position:relative;
+ font-weight:900;
+ font-size:30px;
+ letter-spacing:.11em;
+ line-height:1.15;
+ color:#fff;
 }
+
 .subtitle{
- margin-top:13px;color:var(--muted);font-weight:700;font-size:10px;
- letter-spacing:.46em;text-transform:uppercase;
+ position:relative;
+ margin-top:10px;
+ color:#E32636;
+ font-weight:800;
+ font-size:10px;
+ letter-spacing:.38em;
+ text-transform:uppercase;
 }
-.theatreBox{text-align:center;padding:20px 14px 18px;background:var(--red-tint);border-bottom:1px solid var(--border)}
-.theatreName{font-family:var(--serif);color:var(--red-deep);font-size:19px;font-weight:600}
+
+/* THEATRE DETAILS */
+
+.theatreBox{
+ text-align:center;
+ padding:19px 14px 18px;
+ background:linear-gradient(135deg,#171217,#151116);
+ border-bottom:1px solid var(--border);
+}
+
+.theatreName{
+ font-size:17px;
+ font-weight:800;
+ color:#fff;
+ letter-spacing:.02em;
+}
+
 .seatDetails{
- display:inline-flex;align-items:center;gap:7px;justify-content:center;
- color:var(--red);font-size:10px;margin-top:10px;letter-spacing:.18em;
- text-transform:uppercase;font-weight:700;
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ justify-content:center;
+ color:#F04452;
+ font-size:10px;
+ margin-top:10px;
+ letter-spacing:.12em;
+ text-transform:uppercase;
+ font-weight:800;
 }
-.seatDetails svg{width:12px;height:12px}
 
-.container{max-width:700px;margin:auto;padding:18px}
+.seatDetails svg{
+ width:13px;
+ height:13px;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+ max-width:720px;
+ margin:auto;
+ padding:18px;
+}
+
 .sectionTitle{
- font-family:var(--serif);color:var(--ink);font-size:23px;font-weight:600;
- letter-spacing:.1em;margin:16px 0 18px;display:flex;gap:14px;align-items:center;
+ color:#fff;
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:.02em;
+ margin:15px 0 18px;
+ display:flex;
+ gap:13px;
+ align-items:center;
 }
-.sectionTitle:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
 
-#productList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sectionTitle:after{
+ content:'';
+ flex:1;
+ height:1px;
+ background:linear-gradient(90deg,rgba(227,38,54,.55),transparent);
+}
+
+/* FOOD GRID */
+
+#productList{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+
 .product{
- background:var(--panel);border:1px solid var(--border-soft);border-radius:18px;
- overflow:hidden;min-width:0;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease;
+ background:linear-gradient(155deg,#1B1B21,#121216);
+ border:1px solid var(--border);
+ border-radius:16px;
+ overflow:hidden;
+ min-width:0;
+ box-shadow:var(--shadow);
+ transition:transform .18s ease,border-color .18s ease;
 }
-.product:active{transform:scale(.985)}
-.productImage,.imagePlaceholder{
- width:100%;height:140px;object-fit:cover;display:flex;align-items:center;justify-content:center;
- background:linear-gradient(160deg,#FFF4F4,#F7E9EA);color:var(--red);
-}
-.imagePlaceholder svg{width:34px;height:34px;opacity:.55}
-.productInfo{padding:13px}
-.productName{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.22;min-height:36px;color:var(--ink)}
-.productDesc{color:var(--muted);font-size:11px;line-height:1.55;margin:7px 0;min-height:32px}
-.counterTag{
- display:inline-flex;align-items:center;gap:5px;color:var(--red);
- font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
- border:1px solid var(--border);border-radius:6px;padding:4px 7px;margin-top:4px;background:#fff;
-}
-.counterTag svg{width:10px;height:10px}
-.productBottom{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.price{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--red-deep)}
 
-.addBtn,.proceedBtn{
- width:100%;border:0;border-radius:10px;padding:12px;
- background:linear-gradient(180deg,var(--red-bright),var(--red));
- color:#fff;font-weight:800;font-size:12px;letter-spacing:.13em;
- box-shadow:0 6px 16px rgba(176,18,31,.22);
+.product:active{
+ transform:scale(.985);
+ border-color:var(--red-border);
 }
-.addBtn:active,.proceedBtn:active{background:linear-gradient(180deg,var(--red),var(--red-deep))}
+
+.productImage,
+.imagePlaceholder{
+ width:100%;
+ height:145px;
+ object-fit:cover;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(145deg,#282027,#17171C);
+ color:#E32636;
+}
+
+.imagePlaceholder svg{
+ width:35px;
+ height:35px;
+ opacity:.7;
+}
+
+.productInfo{
+ padding:13px;
+}
+
+.productName{
+ font-size:15px;
+ font-weight:800;
+ line-height:1.35;
+ min-height:38px;
+ color:#fff;
+}
+
+.productDesc{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.55;
+ margin:7px 0;
+ min-height:32px;
+}
+
+.counterTag{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ color:#FF6975;
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:.06em;
+ text-transform:uppercase;
+ border:1px solid var(--red-border);
+ border-radius:7px;
+ padding:5px 7px;
+ margin-top:4px;
+ background:rgba(227,38,54,.08);
+}
+
+.counterTag svg{
+ width:11px;
+ height:11px;
+}
+
+.productBottom{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ margin-top:12px;
+}
+
+.price{
+ font-size:20px;
+ font-weight:900;
+ color:#fff;
+}
+
+/* BUTTONS */
+
+.addBtn,
+.proceedBtn{
+ width:100%;
+ border:0;
+ border-radius:10px;
+ padding:12px;
+ background:linear-gradient(135deg,#F04452,#B51224);
+ color:#fff;
+ font-weight:900;
+ font-size:11px;
+ letter-spacing:.12em;
+ box-shadow:var(--red-shadow);
+ transition:transform .15s ease,filter .15s ease;
+}
+
+.addBtn:active,
+.proceedBtn:active{
+ transform:scale(.98);
+ filter:brightness(.9);
+}
+
+/* QUANTITY */
 
 .qtyControl{
- display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
- background:var(--red-tint);border:1px solid var(--border);border-radius:10px;padding:5px 9px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ width:100%;
+ background:rgba(227,38,54,.10);
+ border:1px solid var(--red-border);
+ border-radius:10px;
+ padding:5px 9px;
 }
+
 .qtyControl button{
- border:0;width:30px;height:30px;border-radius:8px;font-size:19px;font-weight:700;
- background:#fff;color:var(--red);box-shadow:0 2px 6px rgba(176,18,31,.14);
+ border:1px solid rgba(255,255,255,.08);
+ width:31px;
+ height:31px;
+ border-radius:8px;
+ font-size:19px;
+ font-weight:800;
+ background:#242027;
+ color:#FF6975;
 }
-.qtyControl strong{font-size:13px;color:var(--red-deep)}
+
+.qtyControl strong{
+ font-size:14px;
+ color:#fff;
+}
+
+/* CART BAR */
 
 .cartBar{
- position:sticky;bottom:0;z-index:6;margin:22px 0 12px;padding:15px;
- background:rgba(255,255,255,.97);border:1px solid var(--border);border-radius:18px;
- box-shadow:0 -10px 34px rgba(124,10,19,.12);backdrop-filter:blur(8px);
+ position:sticky;
+ bottom:0;
+ z-index:6;
+ margin:22px 0 12px;
+ padding:16px;
+ background:rgba(22,22,27,.96);
+ border:1px solid rgba(227,38,54,.28);
+ border-radius:16px;
+ box-shadow:0 -10px 34px rgba(0,0,0,.48);
+ backdrop-filter:blur(14px);
 }
-.cartLine{display:flex;justify-content:space-between;align-items:center}
-.cartLine strong{font-size:12px;letter-spacing:.17em;color:var(--ink)}
-.cartLine .lbl{color:var(--muted);font-size:11px;margin-top:4px}
-.total{font-family:var(--serif);font-size:27px;font-weight:700;color:var(--red)}
-.proceedBtn{margin-top:13px;padding:16px;font-size:13px}
+
+.cartLine{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.cartLine strong{
+ font-size:11px;
+ letter-spacing:.15em;
+ color:#fff;
+}
+
+.cartLine .lbl{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:5px;
+}
+
+.total{
+ font-size:25px;
+ font-weight:900;
+ color:#FF5362;
+}
+
+.proceedBtn{
+ margin-top:14px;
+ padding:16px;
+ font-size:12px;
+}
+
+/* CHECKOUT OVERLAY */
 
 .overlay{
- display:none;position:fixed;inset:0;z-index:30;overflow:auto;
- padding:18px 12px;background:rgba(27,20,20,.45);backdrop-filter:blur(8px);
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:30;
+ overflow:auto;
+ padding:18px 12px;
+ background:rgba(0,0,0,.78);
+ backdrop-filter:blur(10px);
  overscroll-behavior:contain;
 }
-.overlay.show{display:block}
-.modal{
- max-width:500px;margin:34px auto;padding:24px;border-radius:20px;
- background:#fff;border:1px solid var(--border);box-shadow:0 24px 70px rgba(0,0,0,.24);
+
+.overlay.show{
+ display:block;
 }
-.modal h2{font-family:var(--serif);color:var(--red-deep);margin:0 0 6px;font-size:23px;font-weight:600}
-.stepDots{display:flex;gap:6px;margin:0 0 18px}
-.stepDots i{height:3px;flex:1;border-radius:3px;background:rgba(27,20,20,.1)}
-.stepDots i.on{background:var(--red)}
+
+.modal{
+ max-width:500px;
+ margin:30px auto;
+ padding:22px;
+ border-radius:18px;
+ background:#17171D;
+ border:1px solid rgba(227,38,54,.28);
+ box-shadow:0 24px 70px rgba(0,0,0,.65);
+}
+
+.modal h2{
+ color:#fff;
+ margin:0 0 8px;
+ font-size:20px;
+ font-weight:900;
+ letter-spacing:.02em;
+}
+
+.stepDots{
+ display:flex;
+ gap:6px;
+ margin:0 0 19px;
+}
+
+.stepDots i{
+ height:4px;
+ flex:1;
+ border-radius:4px;
+ background:rgba(255,255,255,.12);
+}
+
+.stepDots i.on{
+ background:var(--red);
+ box-shadow:0 0 10px rgba(227,38,54,.35);
+}
+
+/* CHECKOUT OPTIONS */
 
 .option{
- display:flex;align-items:center;gap:13px;padding:16px;margin:10px 0;
- background:#fff;border:1px solid var(--border-soft);border-radius:12px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:15px;
+ margin:10px 0;
+ background:#202027;
+ border:1px solid var(--border);
+ border-radius:12px;
  transition:border-color .15s,background .15s;
 }
-.option:has(input:checked){border-color:var(--red);background:var(--red-tint)}
-.option input{accent-color:var(--red);width:18px;height:18px;flex:0 0 auto}
-.option strong{display:block;font-size:14px;color:var(--ink)}
-.option small{display:block;color:var(--muted);margin-top:5px;font-size:11.5px;line-height:1.45}
 
-.modalActions{display:flex;gap:10px;margin-top:20px}
-.modalActions button{flex:1;padding:14px;border-radius:10px;font-weight:800;font-size:12px;letter-spacing:.1em}
-.backBtn{background:#fff;color:var(--ink);border:1px solid var(--border-soft)}
-.nextBtn{background:linear-gradient(180deg,var(--red-bright),var(--red));color:#fff;border:0;box-shadow:0 6px 16px rgba(176,18,31,.24)}
-
-.summary{background:#FFF9F9;border:1px solid var(--border-soft);padding:14px;border-radius:12px;margin:12px 0}
-.summaryRow{
- display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:13px;
- border-bottom:1px solid var(--border-soft);color:var(--ink);
+.option:has(input:checked){
+ border-color:var(--red);
+ background:rgba(227,38,54,.10);
 }
-.summaryRow:last-child{border:0}
-.summaryRow strong{color:var(--red-deep)}
-.notice{color:var(--muted);font-size:12px;line-height:1.6;margin-top:12px}
+
+.option input{
+ accent-color:var(--red);
+ width:18px;
+ height:18px;
+ flex:0 0 auto;
+}
+
+.option strong{
+ display:block;
+ font-size:13px;
+ color:#fff;
+}
+
+.option small{
+ display:block;
+ color:var(--muted);
+ margin-top:5px;
+ font-size:11px;
+ line-height:1.5;
+}
+
+/* MODAL ACTIONS */
+
+.modalActions{
+ display:flex;
+ gap:10px;
+ margin-top:20px;
+}
+
+.modalActions button{
+ flex:1;
+ padding:14px;
+ border-radius:10px;
+ font-weight:900;
+ font-size:11px;
+ letter-spacing:.08em;
+}
+
+.backBtn{
+ background:#25252C;
+ color:#fff;
+ border:1px solid var(--border2);
+}
+
+.nextBtn{
+ background:linear-gradient(135deg,#F04452,#B51224);
+ color:#fff;
+ border:0;
+ box-shadow:var(--red-shadow);
+}
+
+/* ORDER SUMMARY */
+
+.summary{
+ background:#202027;
+ border:1px solid var(--border);
+ padding:14px;
+ border-radius:12px;
+ margin:12px 0;
+}
+
+.summaryRow{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:9px 0;
+ font-size:12px;
+ border-bottom:1px solid var(--border);
+ color:#EAEAF0;
+}
+
+.summaryRow:last-child{
+ border:0;
+}
+
+.summaryRow strong{
+ color:#FF6975;
+}
+
+.notice{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.65;
+ margin-top:12px;
+}
+
+/* ORDER TRACKING */
 
 #trackingBox{
- display:none;margin:0 0 22px;padding:18px;border-radius:18px;background:#fff;
- border:1px solid var(--border);box-shadow:var(--shadow);
+ display:none;
+ margin:0 0 22px;
+ padding:17px;
+ border-radius:16px;
+ background:#17171D;
+ border:1px solid var(--red-border);
+ box-shadow:var(--shadow);
 }
-.trackHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.trackHead strong{
- display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.2em;color:var(--red);
-}
-.trackHead strong svg{width:13px;height:13px}
-.trackId{font-family:var(--serif);color:var(--red-deep);font-size:22px;font-weight:700;margin-top:10px;word-break:break-all}
-.trackRefresh{
- display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);
- color:var(--red);border-radius:8px;padding:8px 12px;font-size:10px;font-weight:800;letter-spacing:.1em;
-}
-.trackRefresh svg{width:11px;height:11px}
 
-.counterTrack{border:1px solid var(--border-soft);border-radius:12px;padding:13px;margin-top:12px;background:#FFFCFC}
-.counterTrackHead{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.counterTrackHead strong{color:var(--ink);font-size:13px}
+.trackHead{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+}
+
+.trackHead strong{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ font-size:10px;
+ letter-spacing:.15em;
+ color:#FF6975;
+}
+
+.trackHead strong svg{
+ width:14px;
+ height:14px;
+}
+
+.trackId{
+ color:#fff;
+ font-size:20px;
+ font-weight:900;
+ margin-top:11px;
+ word-break:break-all;
+}
+
+.trackRefresh{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ background:#25252C;
+ border:1px solid var(--red-border);
+ color:#FF6975;
+ border-radius:8px;
+ padding:8px 11px;
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:.08em;
+}
+
+.trackRefresh svg{
+ width:12px;
+ height:12px;
+}
+
+.counterTrack{
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:13px;
+ margin-top:12px;
+ background:#202027;
+}
+
+.counterTrackHead{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ align-items:center;
+}
+
+.counterTrackHead strong{
+ color:#fff;
+ font-size:12px;
+}
+
 .trackStatus{
- background:var(--red-tint);color:var(--red-deep);border:1px solid var(--border);
- border-radius:8px;padding:6px 9px;font-size:10px;font-weight:800;letter-spacing:.08em;
+ background:rgba(227,38,54,.12);
+ color:#FF6975;
+ border:1px solid var(--red-border);
+ border-radius:7px;
+ padding:6px 9px;
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:.06em;
 }
-.trackSteps{display:flex;gap:7px;margin:14px 0 5px}
+
+.trackSteps{
+ display:flex;
+ gap:6px;
+ margin:14px 0 5px;
+}
+
 .trackStep{
- flex:1;text-align:center;padding:9px 3px;border-radius:7px;background:#F6F2F2;
- color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.04em;
+ flex:1;
+ text-align:center;
+ padding:9px 3px;
+ border-radius:7px;
+ background:#292930;
+ color:var(--muted);
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:.02em;
 }
-.trackStep.done{background:var(--red-tint);color:var(--red)}
-.trackStep.current{background:var(--red);color:#fff}
-.trackItems{background:#FFF9F9;padding:10px;border-radius:9px;margin-top:10px}
-.trackItems .summaryRow{font-size:11px}
+
+.trackStep.done{
+ background:rgba(227,38,54,.14);
+ color:#FF6975;
+}
+
+.trackStep.current{
+ background:linear-gradient(135deg,#F04452,#B51224);
+ color:#fff;
+}
+
+.trackItems{
+ background:#18181E;
+ padding:10px;
+ border-radius:9px;
+ margin-top:10px;
+}
+
+.trackItems .summaryRow{
+ font-size:11px;
+}
+
+/* LOADING */
 
 #loading{
- text-align:center;padding:58px 15px;color:var(--red);
- font-family:var(--serif);letter-spacing:.28em;font-size:13px;
+ text-align:center;
+ padding:58px 15px;
+ color:#FF5362;
+ font-weight:800;
+ letter-spacing:.2em;
+ font-size:11px;
 }
+
+/* ERROR */
+
 #errorBox{
- display:none;margin:34px 18px;padding:34px 20px;text-align:center;border-radius:18px;
- background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);
+ display:none;
+ margin:34px 18px;
+ padding:30px 20px;
+ text-align:center;
+ border-radius:16px;
+ background:#17171D;
+ border:1px solid var(--red-border);
+ box-shadow:var(--shadow);
 }
+
 #errorBox .iconWrap{
- width:46px;height:46px;margin:0 auto 14px;border-radius:50%;display:flex;
- align-items:center;justify-content:center;background:var(--red-tint);color:var(--red);
+ width:46px;
+ height:46px;
+ margin:0 auto 14px;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:rgba(227,38,54,.13);
+ color:#FF5362;
 }
-#errorBox h2{font-family:var(--serif);color:var(--red-deep);font-size:21px;margin:0 0 8px}
-#errorBox p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+
+#errorBox h2{
+ color:#fff;
+ font-size:19px;
+ margin:0 0 8px;
+ font-weight:900;
+}
+
+#errorBox p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+ margin:0;
+}
+
+/* EMPTY MENU */
+
 #emptyMenu{
- display:none;text-align:center;padding:36px 15px;border:1px dashed var(--border);
- border-radius:15px;color:var(--muted);font-size:12px;letter-spacing:.06em;background:#fff;
+ display:none;
+ text-align:center;
+ padding:36px 15px;
+ border:1px dashed var(--red-border);
+ border-radius:14px;
+ color:var(--muted);
+ font-size:11px;
+ letter-spacing:.04em;
+ background:#17171D;
+ line-height:1.8;
 }
-#emptyMenu .iconWrap{color:var(--red);opacity:.6;display:flex;justify-content:center;margin-bottom:12px}
+
+#emptyMenu .iconWrap{
+ color:#FF5362;
+ opacity:.8;
+ display:flex;
+ justify-content:center;
+ margin-bottom:12px;
+}
+
+/* FOOTER */
 
 footer{
- text-align:center;color:#B0A5A4;font-size:10px;letter-spacing:.3em;
- padding:30px 15px 38px;text-transform:uppercase;
+ text-align:center;
+ color:#666671;
+ font-size:9px;
+ letter-spacing:.25em;
+ padding:30px 15px 38px;
+ text-transform:uppercase;
+ border-top:1px solid var(--border);
 }
 
+/* MOBILE */
+
 @media(max-width:380px){
- .brand{font-size:28px;letter-spacing:.09em}
- .productImage,.imagePlaceholder{height:118px}
- .productInfo{padding:10px}
- .productName{font-size:15px}
- .container{padding:13px}
- .sectionTitle{font-size:19px}
- .total{font-size:24px}
+ .brand{
+  font-size:25px;
+  letter-spacing:.08em;
+ }
+
+ .productImage,
+ .imagePlaceholder{
+  height:118px;
+ }
+
+ .productInfo{
+  padding:10px;
+ }
+
+ .productName{
+  font-size:13px;
+ }
+
+ .container{
+  padding:13px;
+ }
+
+ .sectionTitle{
+  font-size:17px;
+ }
+
+ .total{
+  font-size:23px;
+ }
+}
+
+@media(min-width:600px){
+ #productList{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+
+ .productImage,
+ .imagePlaceholder{
+  height:155px;
+ }
 }
 </style>
 </head>
-
 <body>
+
 <header>
  <div class="monogram">GS</div>
  <div class="brand">GOLDEN SCREEN</div>
- <div class="subtitle">Food Delivery</div>
+ <div class="subtitle">FOOD DELIVERY</div>
 </header>
 
 <div class="theatreBox">
@@ -253,37 +830,59 @@ footer{
 
 <div id="errorBox">
  <div class="iconWrap">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M12 9v4"/>
+   <path d="M12 17h.01"/>
+   <path d="M10.3 3.9 2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+  </svg>
  </div>
  <h2>SEAT NOT FOUND</h2>
  <p id="errorText">Please scan the QR code attached to your seat again.</p>
 </div>
 
 <main class="container" id="mainContent" style="display:none">
+
  <section id="trackingBox">
   <div class="trackHead">
    <strong>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+     <circle cx="12" cy="12" r="9"/>
+     <path d="M12 7v5l3 2"/>
+    </svg>
     YOUR ORDER STATUS
    </strong>
+
    <button class="trackRefresh" onclick="refreshTracking()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M21 12a9 9 0 1 1-3-6.7"/>
+     <path d="M21 3v6h-6"/>
+    </svg>
     REFRESH
    </button>
   </div>
+
   <div class="trackId" id="trackOrderId">ORDER ID</div>
+
   <p class="notice">Each counter prepares and updates its own part of your order.</p>
+
   <div id="counterTrackingList"></div>
+
   <p class="notice" id="trackMessage">Your order status will update automatically.</p>
  </section>
 
- <div class="sectionTitle">Food Menu</div>
+ <div class="sectionTitle">FOOD MENU</div>
+
  <div id="productList"></div>
+
  <div id="emptyMenu">
   <div class="iconWrap">
-   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.4 9.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8h16l-1.4 9.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 8Z"/>
+    <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+   </svg>
   </div>
-  FOOD MENU IS CURRENTLY EMPTY<br>Please check again later.
+  FOOD MENU IS CURRENTLY EMPTY
+  <br>Please check again later.
  </div>
 
  <div class="cartBar">
@@ -292,25 +891,41 @@ footer{
     <strong id="cartCount">0 ITEMS</strong>
     <div class="lbl">Total amount</div>
    </div>
+
    <div class="total" id="cartTotal">₹0</div>
   </div>
+
   <button class="proceedBtn" onclick="openCheckout()">PROCEED →</button>
  </div>
+
 </main>
 
-<footer>Golden Screen • Food Delivery</footer>
+<footer>GOLDEN SCREEN • FOOD DELIVERY</footer>
+
+<!-- CHECKOUT -->
 
 <div class="overlay" id="checkoutOverlay">
  <div class="modal" id="checkoutModal">
+
   <h2 id="checkoutTitle">ORDER SUMMARY</h2>
-  <div class="stepDots" id="stepDots"><i class="on"></i><i></i><i></i></div>
+
+  <div class="stepDots" id="stepDots">
+   <i class="on"></i>
+   <i></i>
+   <i></i>
+  </div>
+
   <div id="checkoutContent"></div>
+
   <div class="modalActions">
    <button class="backBtn" onclick="closeCheckout()">CLOSE</button>
    <button class="nextBtn" id="nextBtn" onclick="nextStep()">NEXT →</button>
   </div>
+
  </div>
 </div>
+
+<!-- FIREBASE -->
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -326,6 +941,7 @@ const firebaseConfig={
 };
 
 if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+
 const db=firebase.firestore();
 
 let products=[];
@@ -340,7 +956,8 @@ let productsUnsubscribe=null;
 let currentToken="";
 let trackingOrderIds=[];
 
-/* ---------- SCROLL TAP GUARD (no accidental opens while scrolling) ---------- */
+/* SCROLL TAP GUARD */
+
 let isScrolling=false;
 let scrollTimer=null;
 let pointerStartedOnScroll=false;
@@ -361,19 +978,27 @@ document.addEventListener("pointerdown",event=>{
 
 function blockedByScroll(event){
  if(pointerStartedOnScroll) return true;
+
  const dx=Math.abs((event.clientX||0)-pointerStartX);
  const dy=Math.abs((event.clientY||0)-pointerStartY);
+
  if(dx>12||dy>12) return true;
  if(isScrolling) return true;
+
  return false;
 }
 
-/* ---------- HELPERS ---------- */
+/* HELPERS */
+
 const money=n=>"₹"+Number(n||0).toFixed(0);
 
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
@@ -384,16 +1009,22 @@ function showError(message){
  document.getElementById("errorText").textContent=message;
 }
 
-function lockScroll(on){document.body.classList.toggle("locked",!!on);}
+function lockScroll(on){
+ document.body.classList.toggle("locked",!!on);
+}
 
 const ICON_PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+
 const ICON_SEAT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/><path d="M4 10h16v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5Z"/><path d="M7 17v3"/><path d="M17 17v3"/></svg>';
+
 const ICON_PLATE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4"/></svg>';
 
-/* ---------- VERIFY SEAT QR ---------- */
+/* VERIFY SEAT QR */
+
 async function loadSeat(){
  const params=new URLSearchParams(location.search);
  const token=params.get("q");
+
  currentToken=token||"";
 
  if(!token){
@@ -433,8 +1064,11 @@ async function loadSeat(){
   };
 
   document.getElementById("theatreName").textContent=seatInfo.theatreName;
+
   document.getElementById("seatDetails").innerHTML=
-   ICON_SEAT+"<span>"+escapeHTML(seatInfo.screenName+" · ROW "+seatInfo.row+" · SEAT "+seatInfo.seatNumber)+"</span>";
+   ICON_SEAT+"<span>"+escapeHTML(
+    seatInfo.screenName+" · ROW "+seatInfo.row+" · SEAT "+seatInfo.seatNumber
+   )+"</span>";
 
   document.getElementById("loading").style.display="none";
   document.getElementById("mainContent").style.display="block";
@@ -442,6 +1076,7 @@ async function loadSeat(){
   loadLiveProducts();
 
   const savedOrder=params.get("order")||localStorage.getItem("gs_order_"+token);
+
   if(savedOrder) startTracking(savedOrder);
 
  }catch(error){
@@ -450,9 +1085,11 @@ async function loadSeat(){
  }
 }
 
-/* ---------- LIVE FOOD MENU ---------- */
+/* LIVE FOOD MENU */
+
 function loadLiveProducts(){
  if(!seatInfo) return;
+
  if(productsUnsubscribe) productsUnsubscribe();
 
  document.getElementById("productList").innerHTML=
@@ -468,6 +1105,7 @@ function loadLiveProducts(){
    snapshot.forEach(doc=>{
     const d=doc.data()||{};
     const price=Number(d.price||0);
+
     if(!d.name||price<=0) return;
 
     updated.push({
@@ -488,16 +1126,20 @@ function loadLiveProducts(){
    });
 
    renderProducts();
+
   },error=>{
    console.error("Menu error:",error);
+
    document.getElementById("productList").innerHTML="";
    document.getElementById("emptyMenu").style.display="block";
+
    document.getElementById("emptyMenu").innerHTML=
     "Unable to load the food menu. Please refresh.";
   });
 }
 
-/* ---------- PRODUCT DISPLAY ---------- */
+/* PRODUCT DISPLAY */
+
 function renderProducts(){
  const box=document.getElementById("productList");
  const empty=document.getElementById("emptyMenu");
@@ -513,6 +1155,7 @@ function renderProducts(){
 
  box.innerHTML=products.map(p=>{
   const qty=cart[p.id]||0;
+
   const imageHTML=p.image
    ? `<img class="productImage" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.outerHTML='<div class=&quot;imagePlaceholder&quot;>${ICON_PLATE.replace(/"/g,"&quot;")}</div>'">`
    : `<div class="imagePlaceholder">${ICON_PLATE}</div>`;
@@ -520,12 +1163,20 @@ function renderProducts(){
   return `
    <div class="product">
     ${imageHTML}
+
     <div class="productInfo">
      <div class="productName">${escapeHTML(p.name)}</div>
+
      <div class="productDesc">${escapeHTML(p.description)}</div>
-     <div class="counterTag">${ICON_PIN}<span>${escapeHTML(p.counterName)}</span></div>
+
+     <div class="counterTag">
+      ${ICON_PIN}
+      <span>${escapeHTML(p.counterName)}</span>
+     </div>
+
      <div class="productBottom">
       <div class="price">${money(p.price)}</div>
+
       <div id="control-${escapeHTML(p.id)}" style="width:100%">
        ${qty===0
         ? `<button class="addBtn" data-action="add" data-id="${escapeHTML(p.id)}">+ ADD</button>`
@@ -549,31 +1200,43 @@ function quantityControl(id,qty){
 
 document.getElementById("productList").addEventListener("click",event=>{
  if(blockedByScroll(event)) return;
+
  const button=event.target.closest("button[data-action]");
+
  if(!button) return;
+
  const id=button.dataset.id;
  const action=button.dataset.action;
+
  changeQty(id,action==="minus"?-1:1);
 });
 
 function changeQty(id,change){
  const p=products.find(x=>x.id===id);
+
  if(!p) return;
+
  const next=Math.max(0,(cart[id]||0)+change);
- if(next===0) delete cart[id]; else cart[id]=next;
+
+ if(next===0) delete cart[id];
+ else cart[id]=next;
 
  const control=document.getElementById("control-"+id);
+
  if(control){
   control.innerHTML=next===0
    ? `<button class="addBtn" data-action="add" data-id="${escapeHTML(id)}">+ ADD</button>`
    : quantityControl(id,next);
  }
+
  updateCart();
 }
 
 function getCartItems(){
  return products.filter(p=>(cart[p.id]||0)>0).map(p=>({
-  ...p,qty:cart[p.id],lineTotal:p.price*cart[p.id]
+  ...p,
+  qty:cart[p.id],
+  lineTotal:p.price*cart[p.id]
  }));
 }
 
@@ -590,14 +1253,17 @@ function updateCart(){
  document.getElementById("cartTotal").textContent=money(getTotal());
 }
 
-/* ---------- GROUP CART ITEMS BY COUNTER ---------- */
+/* GROUP CART ITEMS BY COUNTER */
+
 function getCounterGroups(){
  const groups={};
 
  getCartItems().forEach(item=>{
-  if(!item.counterId) throw new Error(
-   "A food item is missing its Counter ID. Please contact theatre staff."
-  );
+  if(!item.counterId){
+   throw new Error(
+    "A food item is missing its Counter ID. Please contact theatre staff."
+   );
+  }
 
   if(!groups[item.counterId]){
    groups[item.counterId]={
@@ -626,10 +1292,9 @@ function getCounterGroups(){
  return Object.values(groups);
 }
 
-/* ---------- CHECKOUT ---------- */
-function openCheckout(){
- if(blockedByScroll(event)) return;
+/* CHECKOUT */
 
+function openCheckout(){
  if(!getCount()){
   alert("Please add at least one food item.");
   return;
@@ -645,8 +1310,11 @@ function openCheckout(){
  checkoutStep=0;
  deliveryChoice="";
  paymentChoice="";
+
  document.getElementById("checkoutOverlay").classList.add("show");
+
  lockScroll(true);
+
  renderCheckout();
 }
 
@@ -665,63 +1333,107 @@ function renderCheckout(){
  const next=document.getElementById("nextBtn");
  const dots=document.getElementById("stepDots");
 
- [...dots.children].forEach((dot,index)=>dot.classList.toggle("on",index<=checkoutStep));
+ [...dots.children].forEach((dot,index)=>{
+  dot.classList.toggle("on",index<=checkoutStep);
+ });
 
  if(checkoutStep===0){
   title.textContent="ORDER SUMMARY";
+
   const groups=getCounterGroups();
 
   content.innerHTML=`
    ${groups.map(g=>`
     <div class="summary">
-     <strong style="color:var(--red-deep)">${escapeHTML(g.counterName)}</strong>
+     <strong style="color:#FF6975">${escapeHTML(g.counterName)}</strong>
+
      ${g.items.map(p=>`
       <div class="summaryRow">
        <span>${escapeHTML(p.name)} × ${p.qty}</span>
        <strong>${money(p.lineTotal)}</strong>
       </div>`).join("")}
+
      <div class="summaryRow">
-      <strong>COUNTER TOTAL</strong><strong>${money(g.total)}</strong>
+      <strong>COUNTER TOTAL</strong>
+      <strong>${money(g.total)}</strong>
      </div>
     </div>`).join("")}
+
    <div class="summaryRow">
-    <strong>GRAND TOTAL</strong><strong>${money(getTotal())}</strong>
+    <strong>GRAND TOTAL</strong>
+    <strong>${money(getTotal())}</strong>
    </div>
-   <p class="notice">Your order will be divided automatically between the selected counters.</p>`;
+
+   <p class="notice">
+    Your order will be divided automatically between the selected counters.
+   </p>`;
 
   next.textContent="CONTINUE →";
  }
 
  if(checkoutStep===1){
   title.textContent="DELIVERY METHOD";
+
   content.innerHTML=`
    <label class="option">
-    <input type="radio" name="delivery" value="seat" ${deliveryChoice==="seat"?"checked":""}>
-    <span><strong>Seat Delivery</strong><small>Theatre crew will deliver your order to your seat.</small></span>
+    <input type="radio" name="delivery" value="seat"
+     ${deliveryChoice==="seat"?"checked":""}>
+    <span>
+     <strong>Seat Delivery</strong>
+     <small>Theatre crew will deliver your order to your seat.</small>
+    </span>
    </label>
+
    <label class="option">
-    <input type="radio" name="delivery" value="counter" ${deliveryChoice==="counter"?"checked":""}>
-    <span><strong>Counter Pickup</strong><small>Visit the food counter and collect using your Order ID.</small></span>
+    <input type="radio" name="delivery" value="counter"
+     ${deliveryChoice==="counter"?"checked":""}>
+    <span>
+     <strong>Counter Pickup</strong>
+     <small>Visit the food counter and collect using your Order ID.</small>
+    </span>
    </label>`;
+
   next.textContent="CONTINUE →";
  }
 
  if(checkoutStep===2){
   title.textContent="PAYMENT METHOD";
+
   content.innerHTML=`
    <div class="summary">
-    <div class="summaryRow"><span>Order Total</span><strong>${money(getTotal())}</strong></div>
-    <div class="summaryRow"><span>Delivery</span><strong>${deliveryChoice==="seat"?"Seat Delivery":"Counter Pickup"}</strong></div>
+    <div class="summaryRow">
+     <span>Order Total</span>
+     <strong>${money(getTotal())}</strong>
+    </div>
+
+    <div class="summaryRow">
+     <span>Delivery</span>
+     <strong>${deliveryChoice==="seat"?"Seat Delivery":"Counter Pickup"}</strong>
+    </div>
    </div>
+
    <label class="option">
-    <input type="radio" name="payment" value="upi" ${paymentChoice==="upi"?"checked":""}>
-    <span><strong>UPI Payment</strong><small>Online payment through a payment gateway.</small></span>
+    <input type="radio" name="payment" value="upi"
+     ${paymentChoice==="upi"?"checked":""}>
+    <span>
+     <strong>UPI Payment</strong>
+     <small>Online payment through a payment gateway.</small>
+    </span>
    </label>
+
    <label class="option">
-    <input type="radio" name="payment" value="cash" ${paymentChoice==="cash"?"checked":""}>
-    <span><strong>Cash Payment</strong><small>Pay cash at the theatre counter.</small></span>
+    <input type="radio" name="payment" value="cash"
+     ${paymentChoice==="cash"?"checked":""}>
+    <span>
+     <strong>Cash Payment</strong>
+     <small>Pay cash at the theatre counter.</small>
+    </span>
    </label>
-   <p class="notice">UPI gateway is not connected yet. Cash orders can be submitted.</p>`;
+
+   <p class="notice">
+    UPI gateway is not connected yet. Cash orders can be submitted.
+   </p>`;
+
   next.textContent="PLACE ORDER →";
  }
 }
@@ -735,7 +1447,12 @@ async function nextStep(){
 
  if(checkoutStep===1){
   const selected=document.querySelector('input[name="delivery"]:checked');
-  if(!selected){alert("Please select a delivery method.");return;}
+
+  if(!selected){
+   alert("Please select a delivery method.");
+   return;
+  }
+
   deliveryChoice=selected.value;
   checkoutStep=2;
   renderCheckout();
@@ -744,46 +1461,68 @@ async function nextStep(){
 
  if(checkoutStep===2){
   const selected=document.querySelector('input[name="payment"]:checked');
-  if(!selected){alert("Please select a payment method.");return;}
+
+  if(!selected){
+   alert("Please select a payment method.");
+   return;
+  }
+
   paymentChoice=selected.value;
 
   if(paymentChoice==="upi"){
    alert("UPI Gateway is not connected yet. Please select Cash for this test.");
    return;
   }
+
   await submitOrder();
  }
 }
+</script>
+<script>
 
-/* ---------- UNIQUE ORDER ID ---------- */
+/* UNIQUE ORDER ID */
+
 function makeOrderId(){
  const bytes=new Uint8Array(12);
  crypto.getRandomValues(bytes);
- return "GS-"+Array.from(bytes).map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+
+ return "GS-"+Array.from(bytes)
+  .map(b=>b.toString(16).padStart(2,"0"))
+  .join("")
+  .toUpperCase();
 }
 
-/* ---------- CREATE ONE FIRESTORE ORDER PER COUNTER ---------- */
+/* CREATE ONE FIRESTORE ORDER PER COUNTER */
+
 async function submitOrder(){
+
  const next=document.getElementById("nextBtn");
+
  next.disabled=true;
  next.textContent="SUBMITTING...";
 
  try{
+
   const groupId=makeOrderId();
   const groups=getCounterGroups();
 
-  if(!groups.length) throw new Error("Your cart is empty.");
+  if(!groups.length){
+   throw new Error("Your cart is empty.");
+  }
 
   const batch=db.batch();
   const orderIds=[];
 
   groups.forEach((group,index)=>{
+
    const orderId=groupId+"-C"+(index+1);
+
    orderIds.push(orderId);
 
    const orderRef=db.collection("food_orders").doc(orderId);
 
    const order={
+
     orderId:orderId,
     groupOrderId:groupId,
 
@@ -816,6 +1555,7 @@ async function submitOrder(){
    };
 
    batch.set(orderRef,order);
+
   });
 
   await batch.commit();
@@ -823,47 +1563,91 @@ async function submitOrder(){
   activeOrderId=groupId;
   trackingOrderIds=orderIds;
 
-  localStorage.setItem("gs_order_"+currentToken,groupId);
-  localStorage.setItem("gs_order_ids_"+groupId,JSON.stringify(orderIds));
+  localStorage.setItem(
+   "gs_order_"+currentToken,
+   groupId
+  );
+
+  localStorage.setItem(
+   "gs_order_ids_"+groupId,
+   JSON.stringify(orderIds)
+  );
 
   const newUrl=new URL(location.href);
+
   newUrl.searchParams.set("order",groupId);
-  history.replaceState({orderId:groupId},"",newUrl.toString());
+
+  history.replaceState(
+   {orderId:groupId},
+   "",
+   newUrl.toString()
+  );
 
   cart={};
+
   updateCart();
   renderProducts();
 
   closeCheckout();
+
   startTracking(groupId);
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({
+   top:0,
+   behavior:"smooth"
+  });
 
  }catch(error){
+
   console.error("Order submit error:",error);
-  alert("Order could not be submitted. "+(error.message||"Please try again."));
+
+  alert(
+   "Order could not be submitted. "+
+   (error.message||"Please try again.")
+  );
+
  }finally{
+
   next.disabled=false;
   next.textContent="PLACE ORDER →";
+
  }
+
 }
 
-/* ---------- CUSTOMER LIVE TRACKING ---------- */
+/* CUSTOMER LIVE TRACKING */
+
 function stopTracking(){
- trackingUnsubscribers.forEach(unsub=>unsub());
+
+ trackingUnsubscribers.forEach(unsub=>{
+  try{unsub();}catch(e){}
+ });
+
  trackingUnsubscribers=[];
+
 }
 
 function startTracking(groupId){
+
  if(!groupId) return;
 
  activeOrderId=groupId;
+
  stopTracking();
 
  let ids=[];
+
  try{
-  ids=JSON.parse(localStorage.getItem("gs_order_ids_"+groupId)||"[]");
- }catch(e){ids=[];}
+
+  ids=JSON.parse(
+   localStorage.getItem("gs_order_ids_"+groupId)||"[]"
+  );
+
+ }catch(e){
+
+  ids=[];
+
+ }
 
  if(!Array.isArray(ids)||!ids.length){
   ids=[groupId];
@@ -872,101 +1656,243 @@ function startTracking(groupId){
  trackingOrderIds=ids;
 
  document.getElementById("trackingBox").style.display="block";
+
  document.getElementById("trackOrderId").textContent=groupId;
+
  document.getElementById("counterTrackingList").innerHTML=
   '<p class="notice">Loading your counter orders...</p>';
 
  const records={};
 
  ids.forEach(orderId=>{
-  const unsub=db.collection("food_orders").doc(orderId).onSnapshot(doc=>{
-   if(doc.exists){
-    records[orderId]={id:orderId,...doc.data()};
-   }else{
-    records[orderId]={id:orderId,missing:true};
-   }
-   renderAllCounterTracking(records);
-  },error=>{
-   console.error("Tracking error:",error);
-   document.getElementById("trackMessage").textContent=
-    "Unable to load one of your counter statuses. Please refresh.";
-  });
+
+  const unsub=db.collection("food_orders")
+   .doc(orderId)
+   .onSnapshot(doc=>{
+
+    if(doc.exists){
+
+     records[orderId]={
+      id:orderId,
+      ...doc.data()
+     };
+
+    }else{
+
+     records[orderId]={
+      id:orderId,
+      missing:true
+     };
+
+    }
+
+    renderAllCounterTracking(records);
+
+   },error=>{
+
+    console.error("Tracking error:",error);
+
+    document.getElementById("trackMessage").textContent=
+     "Unable to load one of your counter statuses. Please refresh.";
+
+   });
 
   trackingUnsubscribers.push(unsub);
+
  });
+
 }
 
+/* RENDER ALL COUNTER ORDERS */
+
 function renderAllCounterTracking(records){
+
  const list=document.getElementById("counterTrackingList");
+
  const orders=Object.values(records);
 
  if(!orders.length) return;
 
  list.innerHTML=orders.map(order=>{
+
   if(order.missing){
-   return `<div class="counterTrack"><strong>Order not found</strong></div>`;
+
+   return `
+    <div class="counterTrack">
+     <strong>Order not found</strong>
+    </div>
+   `;
+
   }
 
   const status=order.status||"New";
+
   const stages=["New","Preparing","Ready"];
+
   const current=stages.indexOf(status);
 
   const steps=stages.map((stage,index)=>{
+
    let cls="";
-   if(current>=0&&index<current) cls="done";
-   if(index===current) cls="current";
-   if(status==="Delivered"&&index===2) cls="done";
-   return `<div class="trackStep ${cls}">${stage}</div>`;
+
+   if(current>=0&&index<current){
+    cls="done";
+   }
+
+   if(index===current){
+    cls="current";
+   }
+
+   if(status==="Delivered"&&index===2){
+    cls="done";
+   }
+
+   return `
+    <div class="trackStep ${cls}">
+     ${stage}
+    </div>
+   `;
+
   }).join("");
 
-  const items=Array.isArray(order.items)?order.items:[];
+  const items=Array.isArray(order.items)
+   ?order.items
+   :[];
 
   return `
+
    <div class="counterTrack">
+
     <div class="counterTrackHead">
-     <strong>${escapeHTML(order.counterName||"Food Counter")}</strong>
-     <span class="trackStatus">${escapeHTML(status.toUpperCase())}</span>
+
+     <strong>
+      ${escapeHTML(order.counterName||"Food Counter")}
+     </strong>
+
+     <span class="trackStatus">
+      ${escapeHTML(status.toUpperCase())}
+     </span>
+
     </div>
+
     <div style="font-size:10px;color:var(--muted);margin-top:7px">
      ORDER ID: ${escapeHTML(order.orderId||order.id)}
     </div>
-    <div class="trackSteps">${steps}</div>
-    <div class="trackItems">
-     ${items.map(item=>`
-      <div class="summaryRow">
-       <span>${escapeHTML(item.name)} × ${Number(item.qty||1)}</span>
-       <strong>${money(item.lineTotal)}</strong>
-      </div>`).join("")}
-     <div class="summaryRow">
-      <strong>COUNTER TOTAL</strong><strong>${money(order.total)}</strong>
-     </div>
+
+    <div class="trackSteps">
+     ${steps}
     </div>
+
+    <div class="trackItems">
+
+     ${items.map(item=>`
+
+      <div class="summaryRow">
+
+       <span>
+        ${escapeHTML(item.name)} × ${Number(item.qty||1)}
+       </span>
+
+       <strong>
+        ${money(item.lineTotal)}
+       </strong>
+
+      </div>
+
+     `).join("")}
+
+     <div class="summaryRow">
+
+      <strong>COUNTER TOTAL</strong>
+
+      <strong>
+       ${money(order.total)}
+      </strong>
+
+     </div>
+
+    </div>
+
     <p class="notice" style="margin-bottom:0">
-     ${status==="Ready"
-      ?(order.deliveryMethod==="counter"?"Your food is ready. Collect it from this counter.":"Your food is ready. Staff will deliver it to your seat.")
-      :status==="Delivered"
-       ?"This counter order has been delivered.":"This counter is preparing your order."}
+
+     ${
+      status==="Ready"
+
+       ?(
+         order.deliveryMethod==="counter"
+         ?"Your food is ready. Collect it from this counter."
+         :"Your food is ready. Staff will deliver it to your seat."
+        )
+
+       :status==="Delivered"
+
+        ?"This counter order has been delivered."
+
+        :status==="Cancelled"
+
+         ?"This counter order has been cancelled. Please contact theatre staff."
+
+         :"This counter is preparing your order."
+     }
+
     </p>
-   </div>`;
+
+   </div>
+
+  `;
+
  }).join("");
 
- const allReady=orders.every(o=>o.status==="Ready"||o.status==="Delivered");
+ const allReady=orders.every(o=>
+  o.status==="Ready"||
+  o.status==="Delivered"
+ );
+
+ const allCancelled=orders.every(o=>
+  o.status==="Cancelled"
+ );
+
  document.getElementById("trackMessage").textContent=
-  allReady?"All counter orders are ready or delivered.":"Each counter's status updates separately.";
+
+  allCancelled
+
+   ?"All counter orders are cancelled. Please contact theatre staff."
+
+   :allReady
+
+    ?"All counter orders are ready or delivered."
+
+    :"Each counter's status updates separately.";
+
 }
+
+/* MANUAL REFRESH */
 
 function refreshTracking(){
- if(blockedByScroll(event)) return;
- if(activeOrderId) startTracking(activeOrderId);
+
+ if(activeOrderId){
+  startTracking(activeOrderId);
+ }
+
 }
 
-/* ---------- CLEANUP ---------- */
+/* CLEANUP */
+
 window.addEventListener("beforeunload",()=>{
+
  stopTracking();
- if(productsUnsubscribe) productsUnsubscribe();
+
+ if(productsUnsubscribe){
+  productsUnsubscribe();
+ }
+
 });
 
+/* START APPLICATION */
+
 loadSeat();
+
 </script>
+
 </body>
 </html>
