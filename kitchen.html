@@ -86,12 +86,72 @@ button:disabled{opacity:.5}
 .orderStatus.preparing{background:#263b52;color:#a9d5ff}
 .orderStatus.isready{background:#153b2d;color:#9af0c9}
 footer{text-align:center;color:#666;font-size:11px;padding:25px}
+
+/* ITEM SUMMARY */
+.summaryStats{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-bottom:18px
+}
+.statBox{
+ background:#20232b;border:1px solid #49424a;
+ border-radius:13px;padding:16px;text-align:center
+}
+.statBox strong{
+ display:block;font-size:27px;color:var(--gold2);margin-bottom:5px
+}
+.statBox small{color:var(--muted);font-size:11px}
+.foodSummaryGrid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:11px
+}
+.foodSummary{
+ display:flex;align-items:center;gap:12px;
+ background:#20232b;border:1px solid var(--border);
+ border-radius:12px;padding:12px;min-width:0
+}
+.foodSummary img{
+ width:58px;height:58px;object-fit:cover;
+ border-radius:9px;background:#101116
+}
+.foodEmoji{
+ width:58px;height:58px;display:flex;
+ align-items:center;justify-content:center;
+ background:#101116;border-radius:9px;font-size:29px
+}
+.foodSummaryInfo{flex:1;min-width:0}
+.foodSummaryInfo strong{
+ display:block;color:#fff;font-size:13px;overflow-wrap:anywhere
+}
+.foodSummaryInfo small{
+ display:block;color:var(--muted);font-size:10px;margin-top:5px
+}
+.foodQty{font-size:23px;font-weight:900;color:var(--gold2)}
+.sectionTitle{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;flex-wrap:wrap;
+ margin:22px 0 12px
+}
+.sectionTitle h2{margin:0}
+.readyPanel{
+ background:#101c17;border:1px solid #286247;
+ border-radius:15px;padding:15px;margin-top:20px
+}
+.readyOrder{
+ background:#202b25;border:1px solid #286247;
+ border-radius:12px;padding:14px;margin:10px 0
+}
+.readyOrder strong{color:#9af0c9}
+.emptyOrders{
+ text-align:center;padding:22px;color:var(--muted);
+ background:#171920;border-radius:12px;font-size:13px
+}
 @media(max-width:600px){
  .grid{grid-template-columns:1fr}
  .container{padding:11px}
  .card{padding:14px}
  .item{align-items:flex-start;flex-wrap:wrap}
  .item img{width:70px;height:70px}
+ .foodSummaryGrid{grid-template-columns:1fr}
+ .summaryStats{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -178,19 +238,60 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px}
  <!-- ORDERS PAGE -->
  <section id="ordersPage" class="hidden">
   <button class="secondary back" onclick="goCounterMenu()">← BACK</button>
+
   <div class="card">
    <div class="topline">
     <h2 id="ordersTitle">LIVE ORDERS</h2>
     <span class="tag">LIVE</span>
    </div>
-   <label>Filter Orders</label>
+
+   <div class="sectionTitle">
+    <h2>📦 PENDING PREPARATION</h2>
+    <span class="tag">NEW + PREPARING</span>
+   </div>
+
+   <div class="summaryStats">
+    <div class="statBox">
+     <strong id="activeOrderCount">0</strong>
+     <small>ACTIVE ORDERS</small>
+    </div>
+    <div class="statBox">
+     <strong id="activeItemCount">0</strong>
+     <small>TOTAL ITEMS TO PREPARE</small>
+    </div>
+   </div>
+
+   <div id="foodSummaryGrid" class="foodSummaryGrid">
+    <p>Loading summary...</p>
+   </div>
+
+   <hr style="border-color:#343640;margin:22px 0">
+
+   <div class="sectionTitle">
+    <h2>📋 LIVE ORDERS</h2>
+    <span class="tag">PENDING</span>
+   </div>
+
+   <label>Filter Active Orders</label>
    <select id="statusFilter" onchange="renderOrders()">
-    <option value="">All Orders</option>
+    <option value="">All Active Orders</option>
     <option value="New">New</option>
     <option value="Preparing">Preparing</option>
-    <option value="Ready">Ready</option>
    </select>
-   <div id="orderList"><p>Orders loading...</p></div>
+
+   <div id="orderList">
+    <p>Orders loading...</p>
+   </div>
+
+   <div class="readyPanel">
+    <div class="sectionTitle">
+     <h2>✅ READY FOR DELIVERY</h2>
+     <span class="tag" id="readyOrderCount">0 READY</span>
+    </div>
+    <div id="readyOrderList">
+     <p>No ready orders.</p>
+    </div>
+   </div>
   </div>
  </section>
 
@@ -751,13 +852,17 @@ function resetForm(){
 function loadOrders(){
  if(orderListener)orderListener();
 
- $("orderList").innerHTML="<p>Loading orders...</p>";
+ $("orderList").innerHTML="<p>Orders loading...</p>";
+
  orderListener=db.collection("food_orders")
   .where("theatreId","==",selectedTheatreId)
   .onSnapshot(snap=>{
+
    orderList=snap.docs.map(d=>({id:d.id,...d.data()}));
+
    orderList=orderList.filter(order=>{
     if(order.counterId)return order.counterId===selectedCounterId;
+
     return Array.isArray(order.items)&&
      order.items.some(i=>i.counterId===selectedCounterId);
    });
@@ -765,89 +870,272 @@ function loadOrders(){
    orderList.sort((a,b)=>
     (b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)
    );
+
    renderOrders();
+
   },e=>msg("Orders load error: "+e.message,"err"));
 }
 
-function renderOrders(){
- const statusFilter=$("statusFilter").value;
- const filtered=orderList.filter(o=>
-  !statusFilter||(o.status||"New")===statusFilter
+/* FILTER ITEMS FOR THIS COUNTER */
+
+function getCounterItems(order){
+ const items=Array.isArray(order.items)?order.items:[];
+
+ return items.filter(item=>
+  !item.counterId||item.counterId===selectedCounterId
  );
-
- if(!filtered.length){
-  $("orderList").innerHTML="<p>ಈ Counterಗೆ ಈಗ Orders ಬಂದಿಲ್ಲ.</p>";
-  return;
- }
-
- $("orderList").innerHTML=filtered.map(order=>{
-  const status=order.status||"New";
-  const statusClass=status==="Ready"?"isready":
-   status==="Preparing"?"preparing":"";
-
-  const created=order.createdAt?.toDate?
-   order.createdAt.toDate().toLocaleString("en-IN"):"Recently";
-
-  const items=Array.isArray(order.items)?order.items:[];
-  const visibleItems=items.filter(i=>
-   !i.counterId||i.counterId===selectedCounterId
-  );
-
-  const itemHtml=visibleItems.map(i=>{
-   const name=i.name||i.itemName||"Food Item";
-   const qty=Number(i.quantity||i.qty||1);
-   const price=Number(i.price||0);
-   return `<div>• ${safe(name)} × ${qty} — ₹${price*qty}</div>`;
-  }).join("");
-
-  let nextButton="";
-  if(status==="New"){
-   nextButton=`<button class="primary" onclick="updateOrderStatus('${safe(order.id)}','Preparing')">START PREPARING</button>`;
-  }else if(status==="Preparing"){
-   nextButton=`<button class="ready" onclick="updateOrderStatus('${safe(order.id)}','Ready')">MARK READY</button>`;
-  }else{
-   nextButton=`<span class="tag">ORDER READY ✓</span>`;
-  }
-
-  return `
-   <div class="order">
-    <div class="orderTop">
-     <div>
-      <strong>Order: ${safe(order.orderId||order.id)}</strong>
-      <div class="orderMeta">
-       Seat: ${safe(order.seatLabel||order.seat||"Not specified")}<br>
-       Screen: ${safe(order.screenName||"Not specified")}<br>
-       ${safe(created)}
-      </div>
-     </div>
-     <span class="orderStatus ${statusClass}">${safe(status)}</span>
-    </div>
-    <div class="orderItems">${itemHtml||"Items details unavailable"}</div>
-    <div class="orderMeta">
-     Total: ₹${Number(order.total||0)}<br>
-     Payment: ${safe(order.paymentMethod||"")} • ${safe(order.paymentStatus||"")}
-    </div>
-    <div class="actions" style="margin-top:12px">${nextButton}</div>
-   </div>
-  `;
- }).join("");
 }
 
+/* RENDER ALL ORDERS AND SUMMARY */
+
+function renderOrders(){
+
+ const activeOrders=orderList.filter(order=>{
+  const status=order.status||"New";
+  return status==="New"||status==="Preparing";
+ });
+
+ const readyOrders=orderList.filter(order=>
+  (order.status||"New")==="Ready"
+ );
+
+ // ITEM-WISE TOTAL
+
+ const totals={};
+ let totalQuantity=0;
+
+ activeOrders.forEach(order=>{
+
+  getCounterItems(order).forEach(item=>{
+
+   const name=(item.name||item.itemName||"Food Item").trim();
+   const qty=Number(item.quantity||item.qty||1);
+
+   if(qty<=0)return;
+
+   const key=name.toLowerCase();
+
+   if(!totals[key]){
+    totals[key]={
+     name:name,
+     qty:0,
+     image:item.imageUrl||item.image||item.photoUrl||""
+    };
+   }
+
+   totals[key].qty+=qty;
+
+   if(!totals[key].image){
+    totals[key].image=item.imageUrl||item.image||item.photoUrl||"";
+   }
+
+   totalQuantity+=qty;
+
+  });
+
+ });
+
+ $("activeOrderCount").textContent=activeOrders.length;
+ $("activeItemCount").textContent=totalQuantity;
+
+ const summaryItems=Object.values(totals)
+  .sort((a,b)=>b.qty-a.qty);
+
+ if(!summaryItems.length){
+
+  $("foodSummaryGrid").innerHTML=`
+   <div class="emptyOrders" style="grid-column:1/-1">
+    ಈಗ ಯಾವುದೇ Pending Items ಇಲ್ಲ.
+   </div>
+  `;
+
+ }else{
+
+  $("foodSummaryGrid").innerHTML=summaryItems.map(item=>{
+
+   const image=item.image?
+    `<img src="${safe(item.image)}"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      alt="${safe(item.name)}">
+     <div class="foodEmoji" style="display:none">🍽️</div>`:
+    `<div class="foodEmoji">🍽️</div>`;
+
+   return `
+    <div class="foodSummary">
+     ${image}
+     <div class="foodSummaryInfo">
+      <strong>${safe(item.name)}</strong>
+      <small>NEED TO PREPARE</small>
+     </div>
+     <div class="foodQty">${item.qty}</div>
+    </div>
+   `;
+
+  }).join("");
+
+ }
+
+ // ACTIVE ORDERS
+
+ const statusFilter=$("statusFilter").value;
+
+ const filteredActive=activeOrders.filter(order=>
+  !statusFilter||(order.status||"New")===statusFilter
+ );
+
+ if(!filteredActive.length){
+
+  $("orderList").innerHTML=`
+   <div class="emptyOrders">
+    ಈಗ ಯಾವುದೇ Pending Orders ಇಲ್ಲ.
+   </div>
+  `;
+
+ }else{
+
+  $("orderList").innerHTML=filteredActive.map(order=>{
+
+   const status=order.status||"New";
+   const statusClass=status==="Preparing"?"preparing":"";
+
+   const created=order.createdAt?.toDate?
+    order.createdAt.toDate().toLocaleString("en-IN"):
+    "Recently";
+
+   const visibleItems=getCounterItems(order);
+
+   const itemHtml=visibleItems.map(i=>{
+    const name=i.name||i.itemName||"Food Item";
+    const qty=Number(i.quantity||i.qty||1);
+    const price=Number(i.price||0);
+
+    return `<div>• ${safe(name)} × ${qty} — ₹${price*qty}</div>`;
+   }).join("");
+
+   let nextButton="";
+
+   if(status==="New"){
+    nextButton=`
+     <button class="primary"
+      onclick="updateOrderStatus('${safe(order.id)}','Preparing')">
+      START PREPARING
+     </button>`;
+   }else{
+    nextButton=`
+     <button class="ready"
+      onclick="updateOrderStatus('${safe(order.id)}','Ready')">
+      MARK READY
+     </button>`;
+   }
+
+   return `
+    <div class="order">
+     <div class="orderTop">
+      <div>
+       <strong>Order: ${safe(order.orderId||order.id)}</strong>
+       <div class="orderMeta">
+        Seat: ${safe(order.seatLabel||order.seat||"Not specified")}<br>
+        Screen: ${safe(order.screenName||"Not specified")}<br>
+        ${safe(created)}
+       </div>
+      </div>
+      <span class="orderStatus ${statusClass}">${safe(status)}</span>
+     </div>
+
+     <div class="orderItems">
+      ${itemHtml||"Items details unavailable"}
+     </div>
+
+     <div class="orderMeta">
+      Total: ₹${Number(order.total||0)}<br>
+      Payment: ${safe(order.paymentMethod||"")}
+      • ${safe(order.paymentStatus||"")}
+     </div>
+
+     <div class="actions" style="margin-top:12px">
+      ${nextButton}
+     </div>
+    </div>
+   `;
+  }).join("");
+
+ }
+
+ // READY FOR DELIVERY
+
+ $("readyOrderCount").textContent=readyOrders.length+" READY";
+
+ if(!readyOrders.length){
+
+  $("readyOrderList").innerHTML=`
+   <div class="emptyOrders">
+    ಇನ್ನೂ Ready Orders ಇಲ್ಲ.
+   </div>
+  `;
+
+ }else{
+
+  $("readyOrderList").innerHTML=readyOrders.map(order=>{
+
+   const visibleItems=getCounterItems(order);
+
+   const itemHtml=visibleItems.map(i=>{
+    const name=i.name||i.itemName||"Food Item";
+    const qty=Number(i.quantity||i.qty||1);
+    return `<div>• ${safe(name)} × ${qty}</div>`;
+   }).join("");
+
+   const readyTime=order.readyAt?.toDate?
+    order.readyAt.toDate().toLocaleString("en-IN"):
+    "Ready";
+
+   return `
+    <div class="readyOrder">
+     <div class="orderTop">
+      <div>
+       <strong>ORDER ID: ${safe(order.orderId||order.id)}</strong>
+       <div class="orderMeta" style="margin-top:7px">
+        Seat: ${safe(order.seatLabel||order.seat||"Not specified")}<br>
+        Screen: ${safe(order.screenName||"Not specified")}<br>
+        ${safe(readyTime)}
+       </div>
+      </div>
+      <span class="orderStatus isready">READY ✓</span>
+     </div>
+
+     <div class="orderItems">
+      ${itemHtml||"Items details unavailable"}
+     </div>
+    </div>
+   `;
+
+  }).join("");
+
+ }
+
+}
+
+/* UPDATE ORDER STATUS */
+
 async function updateOrderStatus(orderId,newStatus){
+
  if(!["New","Preparing","Ready"].includes(newStatus))return;
 
  try{
+
   const data={
    status:newStatus,
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   };
 
   if(newStatus==="Ready"){
-   data.readyAt=firebase.firestore.FieldValue.serverTimestamp();
+   data.readyAt= firebase.firestore.FieldValue.serverTimestamp();
   }
 
   await db.collection("food_orders").doc(orderId).update(data);
+
   msg("Order status updated: "+newStatus);
+
  }catch(e){
   msg("Order update error: "+e.message,"err");
  }
