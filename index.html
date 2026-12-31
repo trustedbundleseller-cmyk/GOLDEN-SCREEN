@@ -9,379 +9,282 @@
 
 <style>
 :root{
- --red:#a90920;
- --dark:#650719;
- --gold:#d9b968;
- --bg:#f7f5f2;
- --text:#201d1d;
- --muted:#777;
- --border:#eee7e3;
+ --red:#a90920;--dark:#650719;--gold:#d9b968;
+ --bg:#f7f5f2;--text:#201d1d;--muted:#777;--border:#eee7e3;
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,sans-serif;
- padding-bottom:105px;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;padding-bottom:105px;
 }
 header{
  background:linear-gradient(135deg,#4b0613,#a90920 65%,#c51c32);
- color:white;
- padding:22px 18px 20px;
- border-radius:0 0 23px 23px;
- box-shadow:0 5px 18px #57071930;
+ color:white;padding:22px 18px 20px;
+ border-radius:0 0 23px 23px;box-shadow:0 5px 18px #57071930;
 }
 .brand{font-size:24px;font-weight:900;letter-spacing:1.5px}
-.subtitle{
- color:#f0d99d;font-size:10px;
- letter-spacing:4px;margin-top:5px;
-}
-.headerInfo{
- display:flex;justify-content:space-between;
- gap:12px;margin-top:23px;font-size:12px;
-}
+.subtitle{color:#f0d99d;font-size:10px;letter-spacing:4px;margin-top:5px}
+.headerInfo{display:flex;justify-content:space-between;gap:12px;margin-top:23px;font-size:12px}
 .headerInfo div{min-width:0}
-.headerInfo strong{
- display:block;margin-top:6px;font-size:14px;
- overflow-wrap:anywhere;
-}
+.headerInfo strong{display:block;margin-top:6px;font-size:14px;overflow-wrap:anywhere}
 .location{text-align:right}
 
-/* NEW CENTER DESIGN */
-.container{
- max-width:950px;
- margin:auto;
- padding:18px 15px 30px;
-}
+/* CENTER */
+.container{max-width:950px;margin:auto;padding:18px 15px 30px}
 .welcomeBanner{
- position:relative;
- overflow:hidden;
- border-radius:20px;
- padding:23px 19px;
- color:white;
- background:linear-gradient(120deg,#4b0613,#9c1026 65%,#bd263a);
- box-shadow:0 8px 22px #65071920;
- margin-bottom:20px;
+ position:relative;overflow:hidden;border-radius:20px;padding:23px 19px;
+ color:white;background:linear-gradient(120deg,#4b0613,#9c1026 65%,#bd263a);
+ box-shadow:0 8px 22px #65071920;margin-bottom:17px;
 }
 .welcomeBanner:after{
- content:"🍿";
- position:absolute;
- right:12px;
- bottom:-13px;
- font-size:100px;
- opacity:.17;
- transform:rotate(-15deg);
+ content:"🍿";position:absolute;right:12px;bottom:-13px;
+ font-size:100px;opacity:.17;transform:rotate(-15deg);
 }
-.bannerTag{
- color:#f4d995;
- font-size:10px;
- font-weight:bold;
- letter-spacing:2px;
-}
-.welcomeBanner h2{
- font-size:23px;
- line-height:1.25;
- margin:10px 0 7px;
- max-width:75%;
-}
-.welcomeBanner p{
- margin:0;
- font-size:12px;
- color:#f5e7e7;
-}
-.seatBox{
- background:white;
- border:1px solid #f0e8df;
- border-radius:15px;
- padding:13px;
- display:flex;
- align-items:center;
- gap:12px;
- box-shadow:0 3px 12px #27130b08;
- margin-bottom:22px;
-}
-.seatIcon{
- width:43px;height:43px;
- border-radius:13px;
- background:#fff1e9;
- display:grid;place-items:center;
- font-size:22px;flex-shrink:0;
-}
-.seatText{flex:1;min-width:0}
-.seatText small{
- color:var(--muted);display:block;
- font-size:10px;letter-spacing:1px;
-}
-.seatText strong{
- display:block;margin-top:5px;
- font-size:13px;overflow-wrap:anywhere;
-}
-.seatPin{font-size:20px}
+.bannerTag{color:#f4d995;font-size:10px;font-weight:bold;letter-spacing:2px}
+.welcomeBanner h2{font-size:23px;line-height:1.25;margin:10px 0 7px;max-width:75%}
+.welcomeBanner p{margin:0;font-size:12px;color:#f5e7e7}
 
-.searchBox{
- display:flex;
- align-items:center;
- gap:10px;
- background:white;
- border:1px solid var(--border);
- border-radius:13px;
- padding:0 14px;
- height:49px;
+/* PREMIUM SEAT TICKET */
+.seatTicket{
+ position:relative;overflow:hidden;
+ border-radius:19px;
+ padding:17px;
  margin-bottom:22px;
- box-shadow:0 3px 12px #27130b06;
+ color:#fff;
+ background:linear-gradient(125deg,#27050d 0%,#650719 55%,#97152b 100%);
+ border:1px solid #c8a65d;
+ box-shadow:0 8px 22px #65071920;
+}
+.seatTicket:before{
+ content:"";position:absolute;width:180px;height:180px;
+ border:1px solid #d9b96835;border-radius:50%;
+ right:-65px;top:-90px;
+ box-shadow:0 0 0 17px #d9b9680b,0 0 0 35px #d9b96808;
+ pointer-events:none;
+}
+.ticketTop{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+ position:relative;z-index:1;
+}
+.ticketBrand{
+ color:#f1d58f;font-size:10px;
+ font-weight:900;letter-spacing:2px;
+}
+.ticketStatus{
+ background:#d9b96818;border:1px solid #d9b96880;
+ color:#f6dfa6;border-radius:30px;
+ padding:6px 9px;font-size:9px;
+ font-weight:bold;letter-spacing:.7px;
+ white-space:nowrap;
+}
+.ticketDivider{
+ border-top:1px dashed #d9b96870;
+ margin:15px 0;position:relative;
+}
+.ticketMain{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;position:relative;z-index:1;
+}
+.ticketLabel{
+ display:block;color:#d9b968;
+ font-size:9px;letter-spacing:1.5px;
+ font-weight:bold;margin-bottom:7px;
+}
+.ticketTheatre{
+ font-size:15px;font-weight:900;
+ line-height:1.35;overflow-wrap:anywhere;
+}
+.ticketLocation{
+ font-size:10px;color:#e8cfd2;
+ margin-top:5px;line-height:1.4;
+}
+.ticketSeatRow{
+ display:flex;gap:10px;align-items:stretch;
+ position:relative;z-index:1;
+}
+.ticketCell{
+ flex:1;min-width:0;
+ background:#ffffff0d;
+ border:1px solid #d9b96855;
+ border-radius:13px;padding:12px 10px;
+}
+.ticketCell small{
+ display:block;color:#e8c98c;
+ font-size:9px;letter-spacing:1.4px;
+ font-weight:bold;
+}
+.ticketCell strong{
+ display:block;color:white;
+ font-size:25px;font-weight:900;
+ margin-top:7px;overflow-wrap:anywhere;
+}
+.ticketBottom{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:10px;
+ position:relative;z-index:1;
+}
+.ticketDelivery{
+ color:#f6dfa6;font-size:10px;
+ font-weight:bold;letter-spacing:.8px;
+}
+.ticketDelivery span{
+ display:block;color:#e8cfd2;
+ font-weight:normal;letter-spacing:0;
+ margin-top:4px;font-size:10px;
+}
+.ticketIcon{
+ width:39px;height:39px;border-radius:11px;
+ display:grid;place-items:center;
+ background:#d9b96820;border:1px solid #d9b96870;
+ color:#f6dfa6;font-size:20px;flex-shrink:0;
+}
+.ticketMissing{
+ color:#ffe3a1;font-size:11px;
+ margin-top:10px;display:none;
+}
+
+/* SEARCH AND MENU */
+.searchBox{
+ display:flex;align-items:center;gap:10px;
+ background:white;border:1px solid var(--border);
+ border-radius:13px;padding:0 14px;height:49px;
+ margin-bottom:22px;box-shadow:0 3px 12px #27130b06;
 }
 .searchBox span{font-size:19px;color:#888}
 .searchBox input{
- border:0;outline:0;
- width:100%;height:100%;
- background:transparent;
- font-size:14px;color:var(--text);
+ border:0;outline:0;width:100%;height:100%;
+ background:transparent;font-size:14px;color:var(--text);
 }
 .searchBox input::placeholder{color:#999}
-
 .sectionTitle{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin:20px 0 13px;
+ display:flex;justify-content:space-between;
+ align-items:center;margin:20px 0 13px;
 }
-.sectionTitle h2{
- font-size:19px;margin:0;font-weight:900;
-}
+.sectionTitle h2{font-size:19px;margin:0;font-weight:900}
 .sectionTitle span{font-size:11px;color:var(--muted)}
-
 .categories{
- display:flex;
- gap:9px;
- overflow-x:auto;
- padding:2px 1px 12px;
- scrollbar-width:none;
+ display:flex;gap:9px;overflow-x:auto;
+ padding:2px 1px 12px;scrollbar-width:none;
 }
 .categories::-webkit-scrollbar{display:none}
 .categoryBtn{
- flex-shrink:0;
- border:1px solid #eadfda;
- background:white;
- color:#55494a;
- border-radius:30px;
- padding:10px 15px;
- font-size:12px;
- font-weight:bold;
- cursor:pointer;
+ flex-shrink:0;border:1px solid #eadfda;
+ background:white;color:#55494a;border-radius:30px;
+ padding:10px 15px;font-size:12px;font-weight:bold;cursor:pointer;
 }
 .categoryBtn.active{
- background:var(--red);
- color:white;
- border-color:var(--red);
+ background:var(--red);color:white;border-color:var(--red);
  box-shadow:0 4px 10px #a9092030;
 }
 .categoryBtn span{margin-right:5px}
-
 .menuHeading{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin:13px 0;
+ display:flex;align-items:center;
+ justify-content:space-between;margin:13px 0;
 }
 .menuHeading h2{font-size:19px;margin:0}
 .menuHeading small{color:var(--muted);font-size:11px}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;
-}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .item{
- background:white;
- border-radius:16px;
- overflow:hidden;
+ background:white;border-radius:16px;overflow:hidden;
  border:1px solid var(--border);
- box-shadow:0 4px 14px #24150c08;
- transition:transform .18s ease;
+ box-shadow:0 4px 14px #24150c08;transition:transform .18s ease;
 }
 .item:active{transform:scale(.98)}
-.imageWrap{
- position:relative;
- background:#eee;
-}
-.item img{
- width:100%;
- height:145px;
- object-fit:cover;
- display:block;
- background:#eee;
-}
+.imageWrap{position:relative;background:#eee}
+.item img{width:100%;height:145px;object-fit:cover;display:block;background:#eee}
 .foodLabel{
- position:absolute;
- top:9px;left:9px;
- background:#ffffffed;
- color:#6b1523;
- padding:5px 8px;
- border-radius:20px;
- font-size:9px;
- font-weight:900;
+ position:absolute;top:9px;left:9px;
+ background:#ffffffed;color:#6b1523;
+ padding:5px 8px;border-radius:20px;font-size:9px;font-weight:900;
 }
 .itemBody{padding:12px}
-.itemName{
- font-weight:800;
- font-size:14px;
- line-height:1.4;
- min-height:36px;
-}
-.itemDescription{
- color:#888;
- font-size:10px;
- line-height:1.4;
- margin-top:4px;
- min-height:14px;
-}
-.itemBottom{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:5px;
- margin-top:12px;
-}
-.itemPrice{
- font-weight:900;
- color:var(--red);
- font-size:16px;
-}
+.itemName{font-weight:800;font-size:14px;line-height:1.4;min-height:36px}
+.itemDescription{color:#888;font-size:10px;line-height:1.4;margin-top:4px;min-height:14px}
+.itemBottom{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:12px}
+.itemPrice{font-weight:900;color:var(--red);font-size:16px}
 .addBtn{
- background:var(--red);
- color:white;
- border:0;
- border-radius:9px;
- padding:9px 13px;
- font-size:12px;
- font-weight:900;
- min-width:76px;
- cursor:pointer;
+ background:var(--red);color:white;border:0;border-radius:9px;
+ padding:9px 13px;font-size:12px;font-weight:900;min-width:76px;cursor:pointer;
 }
-.quantity{
- display:flex;
- align-items:center;
- gap:9px;
- color:var(--red);
- font-weight:900;
-}
+.quantity{display:flex;align-items:center;gap:9px;color:var(--red);font-weight:900}
 .quantity button{
- width:29px;height:29px;
- border:1px solid #f1d7dc;
- border-radius:8px;
- background:#fff3f4;
- color:var(--red);
- font-size:18px;
- font-weight:bold;
- cursor:pointer;
+ width:29px;height:29px;border:1px solid #f1d7dc;
+ border-radius:8px;background:#fff3f4;color:var(--red);
+ font-size:18px;font-weight:bold;cursor:pointer;
 }
 .empty{
- background:white;
- padding:35px 15px;
- border-radius:15px;
- text-align:center;
- color:var(--muted);
- font-size:13px;
- grid-column:1/-1;
- border:1px solid var(--border);
+ background:white;padding:35px 15px;border-radius:15px;
+ text-align:center;color:var(--muted);font-size:13px;
+ grid-column:1/-1;border:1px solid var(--border);
 }
 .errorBox{
- background:#fff0f0;
- border:1px solid #ffcaca;
- color:#9c1420;
- padding:12px;
- border-radius:10px;
- font-size:12px;
- margin:12px 0;
- display:none;
- overflow-wrap:anywhere;
+ background:#fff0f0;border:1px solid #ffcaca;color:#9c1420;
+ padding:12px;border-radius:10px;font-size:12px;
+ margin:12px 0;display:none;overflow-wrap:anywhere;
 }
+
+/* FOOTER */
 .bottom{
- position:fixed;
- bottom:0;left:0;right:0;
- background:white;
- color:var(--text);
- padding:13px 17px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- z-index:10;
- box-shadow:0 -4px 18px #00000012;
+ position:fixed;bottom:0;left:0;right:0;
+ background:white;color:var(--text);padding:13px 17px;
+ display:flex;align-items:center;justify-content:space-between;
+ z-index:10;box-shadow:0 -4px 18px #00000012;
  border-top:1px solid var(--border);
 }
-.total small{
- display:block;font-size:10px;
- color:var(--muted);letter-spacing:1px;
-}
-.total strong{
- font-size:21px;color:var(--red);
-}
+.total small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.total strong{font-size:21px;color:var(--red)}
 .continue{
  background:linear-gradient(135deg,#a90920,#75091b);
- color:white;border:0;
- padding:14px 23px;border-radius:11px;
- font-weight:900;cursor:pointer;
+ color:white;border:0;padding:14px 23px;
+ border-radius:11px;font-weight:900;cursor:pointer;
 }
 .continue:disabled{opacity:.45}
+
+/* MODALS */
 .overlay{
- display:none;position:fixed;inset:0;
- background:#0009;z-index:20;
- align-items:flex-end;justify-content:center;
+ display:none;position:fixed;inset:0;background:#0009;
+ z-index:20;align-items:flex-end;justify-content:center;
 }
 .overlay.show{display:flex}
 .modal{
- width:100%;max-width:520px;
- background:white;
- border-radius:22px 22px 0 0;
- padding:23px 19px;
+ width:100%;max-width:520px;background:white;
+ border-radius:22px 22px 0 0;padding:23px 19px;
  max-height:88vh;overflow:auto;
 }
 .modal h2{font-size:20px;margin:0 0 9px}
 .modal p{font-size:13px;color:var(--muted)}
 .close{
- float:right;border:0;
- background:#f4f0ed;border-radius:50%;
- width:32px;height:32px;font-size:19px;
+ float:right;border:0;background:#f4f0ed;
+ border-radius:50%;width:32px;height:32px;font-size:19px;
 }
 .option{
- border:1px solid var(--border);
- padding:15px;border-radius:13px;
- margin:11px 0;
- display:flex;align-items:center;
- gap:12px;cursor:pointer;
+ border:1px solid var(--border);padding:15px;
+ border-radius:13px;margin:11px 0;
+ display:flex;align-items:center;gap:12px;cursor:pointer;
 }
-.option.selected{
- border:2px solid var(--red);
- background:#fff6f6;
-}
+.option.selected{border:2px solid var(--red);background:#fff6f6}
 .option input{accent-color:var(--red)}
 .fullBtn{
  width:100%;padding:15px;
  background:linear-gradient(135deg,#a90920,#75091b);
  color:white;border:0;border-radius:11px;
- font-weight:900;margin-top:13px;
+ font-weight:900;margin-top:13px;cursor:pointer;
 }
 .fullBtn:disabled{opacity:.5}
-.notice{
- font-size:11px;color:#777;
- text-align:center;margin-top:12px;
-}
+.notice{font-size:11px;color:#777;text-align:center;margin-top:12px}
 #toast{
- position:fixed;top:15px;left:50%;
- transform:translateX(-50%);
- background:#242020;color:white;
- padding:12px 18px;border-radius:10px;
- display:none;z-index:50;font-size:13px;
- max-width:90%;overflow-wrap:anywhere;
+ position:fixed;top:15px;left:50%;transform:translateX(-50%);
+ background:#242020;color:white;padding:12px 18px;
+ border-radius:10px;display:none;z-index:50;
+ font-size:13px;max-width:90%;overflow-wrap:anywhere;
 }
 .successModal{text-align:center}
 .successIcon{
  width:88px;height:88px;border-radius:50%;
- background:#e8f6ed;color:#168a45;
- display:grid;place-items:center;
- margin:10px auto 18px;font-size:52px;
- font-weight:bold;animation:pop .45s ease both;
+ background:#e8f6ed;color:#168a45;display:grid;
+ place-items:center;margin:10px auto 18px;
+ font-size:52px;font-weight:bold;animation:pop .45s ease both;
 }
 @keyframes pop{
  0%{transform:scale(.2);opacity:0}
@@ -389,13 +292,11 @@ header{
  100%{transform:scale(1);opacity:1}
 }
 .orderDetails{
- text-align:left;background:#faf7f4;
- padding:14px;border-radius:12px;
- margin-top:15px;font-size:13px;
+ text-align:left;background:#faf7f4;padding:14px;
+ border-radius:12px;margin-top:15px;font-size:13px;
 }
 .orderDetails div{margin:8px 0;overflow-wrap:anywhere}
 .orderDetails strong{color:#222}
-
 @media(min-width:600px){
  .item img{height:190px}
  .overlay{align-items:center}
@@ -409,13 +310,14 @@ header{
  .itemName{font-size:12px}
  .itemPrice{font-size:14px}
  .addBtn{min-width:65px;padding:8px}
+ .ticketCell strong{font-size:21px}
+ .ticketTheatre{font-size:13px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER: KEEPING EXISTING DESIGN -->
 <header>
  <div class="brand">GOLDEN CINEMA</div>
  <div class="subtitle">PREMIUM FOOD SERVICE</div>
@@ -431,7 +333,6 @@ header{
  </div>
 </header>
 
-<!-- NEW CENTER DESIGN -->
 <main class="container">
 
  <section class="welcomeBanner">
@@ -440,14 +341,51 @@ header{
   <p>Fresh snacks and drinks delivered to your seat.</p>
  </section>
 
- <div class="seatBox">
-  <div class="seatIcon">🎟️</div>
-  <div class="seatText">
-   <small>YOUR SEAT DETAILS</small>
-   <strong id="seatDetails">Screen - / Seat -</strong>
+ <!-- PREMIUM SEAT DETAILS -->
+ <section class="seatTicket">
+  <div class="ticketTop">
+   <div class="ticketBrand">GOLDEN CINEMA • DIGITAL SEAT PASS</div>
+   <div class="ticketStatus" id="seatStatus">QR VERIFIED</div>
   </div>
-  <span class="seatPin">📍</span>
- </div>
+
+  <div class="ticketDivider"></div>
+
+  <div class="ticketMain">
+   <div>
+    <span class="ticketLabel">THEATRE</span>
+    <div class="ticketTheatre" id="ticketTheatre">Loading Theatre...</div>
+    <div class="ticketLocation" id="ticketLocation">Your cinema destination</div>
+   </div>
+   <div class="ticketIcon">🎟️</div>
+  </div>
+
+  <div class="ticketDivider"></div>
+
+  <div class="ticketSeatRow">
+   <div class="ticketCell">
+    <small>SCREEN</small>
+    <strong id="ticketScreen">--</strong>
+   </div>
+   <div class="ticketCell">
+    <small>YOUR SEAT</small>
+    <strong id="ticketSeat">--</strong>
+   </div>
+  </div>
+
+  <div class="ticketDivider"></div>
+
+  <div class="ticketBottom">
+   <div class="ticketDelivery">
+    ✓ SEAT DELIVERY AVAILABLE
+    <span>Your order will be linked to this seat.</span>
+   </div>
+   <div class="ticketIcon">🍿</div>
+  </div>
+
+  <div class="ticketMissing" id="ticketMissing">
+   Seat details unavailable. Please scan the correct seat QR code.
+  </div>
+ </section>
 
  <div class="searchBox">
   <span>⌕</span>
@@ -461,7 +399,7 @@ header{
   <span id="itemCount">0 Items</span>
  </div>
 
- <div class="categories" id="categories">
+ <div class="categories">
   <button class="categoryBtn active" data-category="All"
    onclick="selectCategory('All')"><span>🍽️</span>All</button>
   <button class="categoryBtn" data-category="Snacks"
@@ -482,23 +420,18 @@ header{
  </div>
 
  <div id="menuError" class="errorBox"></div>
-
  <div class="grid" id="menuGrid">
   <div class="empty">Loading food menu...</div>
  </div>
-
 </main>
 
-<!-- FOOTER: KEEPING EXISTING DESIGN -->
 <div class="bottom">
  <div class="total">
   <small>TOTAL AMOUNT</small>
   <strong id="totalAmount">₹0.00</strong>
  </div>
  <button class="continue" id="continueBtn"
-  onclick="openDelivery()" disabled>
-  CONTINUE →
- </button>
+  onclick="openDelivery()" disabled>CONTINUE →</button>
 </div>
 
 <div class="overlay" id="deliveryModal">
@@ -552,7 +485,6 @@ header{
   <button class="fullBtn" id="payBtn" onclick="placeOrder()">
    CONFIRM ORDER
   </button>
-
   <div class="notice">
    Cash payment is available. Online payment is not connected yet.
   </div>
@@ -585,28 +517,24 @@ const firebaseConfig = {
  appId: "1:968177098208:web:3a912b2768600b5d219f85"
 };
 
-const customerApp = firebase.initializeApp(
- firebaseConfig,
- "goldenCinemaCustomer"
-);
+const customerApp=firebase.initializeApp(firebaseConfig,"goldenCinemaCustomer");
+const db=customerApp.firestore();
+const auth=customerApp.auth();
 
-const db = customerApp.firestore();
-const auth = customerApp.auth();
+const params=new URLSearchParams(location.search);
+const theatreId=params.get("theatre");
+const screenId=params.get("screen");
+const seatNumber=params.get("seat");
 
-const params = new URLSearchParams(location.search);
-const theatreId = params.get("theatre");
-const screenId = params.get("screen");
-const seatNumber = params.get("seat");
+let products=[];
+let cart={};
+let deliveryType="seat";
+let paymentType="cash";
+let theatreData=null;
+let placingOrder=false;
+let activeCategory="All";
 
-let products = [];
-let cart = {};
-let deliveryType = "seat";
-let paymentType = "cash";
-let theatreData = null;
-let placingOrder = false;
-let activeCategory = "All";
-
-const money = n => "₹" + Number(n || 0).toFixed(2);
+const money=n=>"₹"+Number(n||0).toFixed(2);
 
 function toast(message){
  const el=document.getElementById("toast");
@@ -624,7 +552,6 @@ function showError(message){
 function openModal(id){
  document.getElementById(id).classList.add("show");
 }
-
 function closeModal(id){
  document.getElementById(id).classList.remove("show");
 }
@@ -641,87 +568,64 @@ function selectPayment(type){
  document.getElementById("cashOption").classList.toggle("selected",type==="cash");
 }
 
-/* CATEGORY FILTER */
+/* PREMIUM SEAT DETAILS */
+function updateSeatTicket(){
+ const complete=Boolean(theatreId&&screenId&&seatNumber);
+
+ document.getElementById("ticketScreen").textContent=screenId||"--";
+ document.getElementById("ticketSeat").textContent=seatNumber||"--";
+
+ if(!complete){
+  document.getElementById("seatStatus").textContent="QR DETAILS MISSING";
+  document.getElementById("ticketMissing").style.display="block";
+ }else{
+  document.getElementById("seatStatus").textContent="QR VERIFIED";
+  document.getElementById("ticketMissing").style.display="none";
+ }
+
+ document.getElementById("seatDetails").textContent=
+  "Screen "+(screenId||"-")+" / Seat "+(seatNumber||"-");
+}
+
 function getCategory(product){
  const category=String(product.category||"").toLowerCase();
  const name=String(product.name||"").toLowerCase();
  const value=category+" "+name;
 
- if(value.includes("popcorn")) return "Popcorn";
-
- if(
-  value.includes("drink") ||
-  value.includes("juice") ||
-  value.includes("water") ||
-  value.includes("cola") ||
-  value.includes("coffee") ||
-  value.includes("tea") ||
-  value.includes("beverage") ||
-  value.includes("soda")
- ) return "Beverages";
-
- if(
-  value.includes("combo") ||
-  value.includes("meal") ||
-  value.includes("burger combo")
- ) return "Combos";
-
- if(
-  value.includes("snack") ||
-  value.includes("fries") ||
-  value.includes("nachos") ||
-  value.includes("sandwich") ||
-  value.includes("pizza") ||
-  value.includes("burger")
- ) return "Snacks";
-
- if(category==="snacks") return "Snacks";
- if(category==="beverages") return "Beverages";
- if(category==="combos") return "Combos";
-
+ if(value.includes("popcorn"))return "Popcorn";
+ if(["drink","juice","water","cola","coffee","tea","beverage","soda"]
+  .some(x=>value.includes(x)))return "Beverages";
+ if(["combo","meal","burger combo"].some(x=>value.includes(x)))return "Combos";
+ if(["snack","fries","nachos","sandwich","pizza","burger"]
+  .some(x=>value.includes(x)))return "Snacks";
+ if(category==="snacks")return "Snacks";
+ if(category==="beverages")return "Beverages";
+ if(category==="combos")return "Combos";
  return "Other";
 }
 
 function selectCategory(category){
  activeCategory=category;
-
  document.querySelectorAll(".categoryBtn").forEach(btn=>{
-  btn.classList.toggle(
-   "active",
-   btn.dataset.category===category
-  );
+  btn.classList.toggle("active",btn.dataset.category===category);
  });
-
  const titles={
-  All:"Popular Food",
-  Snacks:"Snacks",
-  Popcorn:"Popcorn",
-  Beverages:"Beverages",
-  Combos:"Combos",
-  Other:"Other Items"
+  All:"Popular Food",Snacks:"Snacks",Popcorn:"Popcorn",
+  Beverages:"Beverages",Combos:"Combos",Other:"Other Items"
  };
-
- document.getElementById("menuTitle").textContent=
-  titles[category]||"Food Menu";
-
+ document.getElementById("menuTitle").textContent=titles[category]||"Food Menu";
  renderMenu();
 }
 
 async function ensureAnonymousLogin(){
  let user=auth.currentUser;
-
- if(user && user.isAnonymous) return user;
-
- if(user && !user.isAnonymous){
-  await auth.signOut();
- }
+ if(user&&user.isAnonymous)return user;
+ if(user&&!user.isAnonymous)await auth.signOut();
 
  const result=await auth.signInAnonymously();
-
- if(!result.user || !result.user.isAnonymous){
+ if(!result.user||!result.user.isAnonymous){
   throw new Error("Anonymous customer login failed.");
  }
-
  return result.user;
 }
 
@@ -729,26 +633,27 @@ async function loadTheatre(){
  if(!theatreId){
   document.getElementById("theatreName").textContent="QR details missing";
   document.getElementById("theatreLocation").textContent="-";
+  document.getElementById("ticketTheatre").textContent="Theatre unavailable";
   showError("Theatre ID is missing. Please scan your seat QR code.");
   return;
  }
 
  try{
   const doc=await db.collection("food_theatres").doc(theatreId).get();
-
   if(!doc.exists){
+   document.getElementById("ticketTheatre").textContent="Theatre not found";
    showError("Theatre details not found.");
    return;
   }
 
   theatreData=doc.data();
+  const name=theatreData.name||"GOLDEN CINEMA";
+  const address=theatreData.address||"";
 
-  document.getElementById("theatreName").textContent=
-   theatreData.name || "GOLDEN CINEMA";
-
-  document.getElementById("theatreLocation").textContent=
-   theatreData.address || "-";
-
+  document.getElementById("theatreName").textContent=name;
+  document.getElementById("theatreLocation").textContent=address||"-";
+  document.getElementById("ticketTheatre").textContent=name;
+  document.getElementById("ticketLocation").textContent=address||"Cinema location";
  }catch(error){
   console.error("Theatre loading error:",error);
   showError("Unable to load theatre details: "+error.message);
@@ -757,7 +662,6 @@ async function loadTheatre(){
 
 async function loadMenu(){
  const grid=document.getElementById("menuGrid");
-
  if(!theatreId){
   grid.innerHTML='<div class="empty">Please scan your seat QR code.</div>';
   return;
@@ -766,16 +670,10 @@ async function loadMenu(){
  try{
   const snapshot=await db.collection("food_products")
    .where("theatreId","==",theatreId)
-   .where("active","==",true)
-   .get();
+   .where("active","==",true).get();
 
-  products=snapshot.docs.map(doc=>({
-   id:doc.id,
-   ...doc.data()
-  }));
-
+  products=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
   renderMenu();
-
  }catch(error){
   console.error("Menu loading error:",error);
   grid.innerHTML='<div class="empty">Menu loading failed.</div>';
@@ -785,22 +683,15 @@ async function loadMenu(){
 
 function renderMenu(){
  const grid=document.getElementById("menuGrid");
- const search=document.getElementById("foodSearch").value
-  .trim().toLowerCase();
+ const search=document.getElementById("foodSearch").value.trim().toLowerCase();
 
  const filtered=products.filter(product=>{
-  const categoryMatch=
-   activeCategory==="All" ||
-   getCategory(product)===activeCategory;
-
-  const searchMatch=
-   String(product.name||"").toLowerCase().includes(search);
-
-  return categoryMatch && searchMatch;
+  const categoryMatch=activeCategory==="All"||getCategory(product)===activeCategory;
+  const searchMatch=String(product.name||"").toLowerCase().includes(search);
+  return categoryMatch&&searchMatch;
  });
 
- document.getElementById("itemCount").textContent=
-  filtered.length+" Items";
+ document.getElementById("itemCount").textContent=filtered.length+" Items";
 
  if(!filtered.length){
   grid.innerHTML='<div class="empty">No food items found. Try another category or search.</div>';
@@ -830,7 +721,6 @@ function renderMenu(){
   const label=document.createElement("span");
   label.className="foodLabel";
   label.textContent=getCategory(product);
-
   imageWrap.append(img,label);
 
   const body=document.createElement("div");
@@ -861,7 +751,6 @@ function renderMenu(){
    controls.appendChild(add);
   }else{
    controls.className="quantity";
-
    const minus=document.createElement("button");
    minus.textContent="−";
    minus.onclick=()=>changeQty(product.id,-1);
@@ -881,16 +770,13 @@ function renderMenu(){
   card.append(imageWrap,body);
   grid.appendChild(card);
  });
-
  updateTotal();
 }
 
 function changeQty(id,change){
  const next=(cart[id]||0)+change;
-
- if(next<=0) delete cart[id];
+ if(next<=0)delete cart[id];
  else cart[id]=next;
-
  renderMenu();
 }
 
@@ -906,7 +792,7 @@ function updateTotal(){
 }
 
 function openDelivery(){
- if(getTotal()<=0) return;
+ if(getTotal()<=0)return;
  openModal("deliveryModal");
 }
 
@@ -916,23 +802,20 @@ function openPayment(){
 }
 
 async function placeOrder(){
- if(placingOrder) return;
+ if(placingOrder)return;
 
- if(!theatreId || !screenId || !seatNumber){
+ if(!theatreId||!screenId||!seatNumber){
   toast("Seat QR details are incomplete.");
   return;
  }
-
- if(!theatreData || theatreData.active!==true){
+ if(!theatreData||theatreData.active!==true){
   toast("This theatre is currently unavailable.");
   return;
  }
-
  if(getTotal()<=0){
   toast("Please select a food item.");
   return;
  }
-
  if(paymentType!=="cash"){
   toast("UPI payment is not connected yet. Please select Cash Payment.");
   return;
@@ -945,23 +828,17 @@ async function placeOrder(){
 
  try{
   const customer=await ensureAnonymousLogin();
+  if(!customer.isAnonymous)throw new Error("Customer authentication is not anonymous.");
 
-  if(!customer.isAnonymous){
-   throw new Error("Customer authentication is not anonymous.");
-  }
-
-  const items=products
-   .filter(product=>cart[product.id]>0)
-   .map(product=>({
-    productId:product.id,
-    name:String(product.name||"Food Item"),
-    price:Number(product.price),
-    quantity:cart[product.id],
-    subtotal:Number(product.price)*cart[product.id]
-   }));
+  const items=products.filter(product=>cart[product.id]>0).map(product=>({
+   productId:product.id,
+   name:String(product.name||"Food Item"),
+   price:Number(product.price),
+   quantity:cart[product.id],
+   subtotal:Number(product.price)*cart[product.id]
+  }));
 
   const total=getTotal();
-
   const order={
    theatreId:theatreId,
    screenId:screenId,
@@ -995,14 +872,12 @@ async function placeOrder(){
 
   closeModal("paymentModal");
   openModal("successModal");
-
   cart={};
   renderMenu();
 
  }catch(error){
   console.error("Order submission error:",error);
   toast("Order Error: "+(error.code||"unknown")+" - "+(error.message||"Please try again."));
-
  }finally{
   placingOrder=false;
   button.disabled=false;
@@ -1012,11 +887,7 @@ async function placeOrder(){
 
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
  })[char]);
 }
 
@@ -1024,12 +895,9 @@ function finishOrder(){
  closeModal("successModal");
 }
 
-document.getElementById("seatDetails").textContent=
- "Screen "+(screenId||"-")+" / Seat "+(seatNumber||"-");
-
+updateSeatTicket();
 loadTheatre();
 loadMenu();
 </script>
-
 </body>
 </html>
