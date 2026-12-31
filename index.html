@@ -34,74 +34,159 @@ header{
 }
 .brand{font-size:24px;font-weight:900;letter-spacing:1.5px}
 .subtitle{
- color:#f0d99d;
- font-size:10px;
- letter-spacing:4px;
- margin-top:5px;
+ color:#f0d99d;font-size:10px;
+ letter-spacing:4px;margin-top:5px;
 }
 .headerInfo{
- display:flex;
- justify-content:space-between;
- gap:12px;
- margin-top:23px;
- font-size:12px;
+ display:flex;justify-content:space-between;
+ gap:12px;margin-top:23px;font-size:12px;
 }
 .headerInfo div{min-width:0}
 .headerInfo strong{
- display:block;
- margin-top:6px;
- font-size:14px;
+ display:block;margin-top:6px;font-size:14px;
  overflow-wrap:anywhere;
 }
 .location{text-align:right}
+
+/* NEW CENTER DESIGN */
 .container{
- max-width:850px;
+ max-width:950px;
  margin:auto;
- padding:18px 15px;
+ padding:18px 15px 30px;
+}
+.welcomeBanner{
+ position:relative;
+ overflow:hidden;
+ border-radius:20px;
+ padding:23px 19px;
+ color:white;
+ background:linear-gradient(120deg,#4b0613,#9c1026 65%,#bd263a);
+ box-shadow:0 8px 22px #65071920;
+ margin-bottom:20px;
+}
+.welcomeBanner:after{
+ content:"🍿";
+ position:absolute;
+ right:12px;
+ bottom:-13px;
+ font-size:100px;
+ opacity:.17;
+ transform:rotate(-15deg);
+}
+.bannerTag{
+ color:#f4d995;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+.welcomeBanner h2{
+ font-size:23px;
+ line-height:1.25;
+ margin:10px 0 7px;
+ max-width:75%;
+}
+.welcomeBanner p{
+ margin:0;
+ font-size:12px;
+ color:#f5e7e7;
 }
 .seatBox{
  background:white;
  border:1px solid #f0e8df;
- border-radius:16px;
- padding:15px;
+ border-radius:15px;
+ padding:13px;
  display:flex;
  align-items:center;
- justify-content:space-between;
- box-shadow:0 4px 14px #27130b0a;
- margin-bottom:25px;
+ gap:12px;
+ box-shadow:0 3px 12px #27130b08;
+ margin-bottom:22px;
 }
 .seatIcon{
- width:47px;height:47px;
+ width:43px;height:43px;
  border-radius:13px;
  background:#fff1e9;
- display:grid;
- place-items:center;
- font-size:23px;
+ display:grid;place-items:center;
+ font-size:22px;flex-shrink:0;
 }
-.seatText{flex:1;margin-left:13px}
+.seatText{flex:1;min-width:0}
 .seatText small{
- color:var(--muted);
- display:block;
- font-size:10px;
- letter-spacing:1px;
+ color:var(--muted);display:block;
+ font-size:10px;letter-spacing:1px;
 }
 .seatText strong{
- display:block;
- margin-top:5px;
- font-size:14px;
+ display:block;margin-top:5px;
+ font-size:13px;overflow-wrap:anywhere;
 }
+.seatPin{font-size:20px}
+
+.searchBox{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ background:white;
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:0 14px;
+ height:49px;
+ margin-bottom:22px;
+ box-shadow:0 3px 12px #27130b06;
+}
+.searchBox span{font-size:19px;color:#888}
+.searchBox input{
+ border:0;outline:0;
+ width:100%;height:100%;
+ background:transparent;
+ font-size:14px;color:var(--text);
+}
+.searchBox input::placeholder{color:#999}
+
 .sectionTitle{
  display:flex;
  justify-content:space-between;
  align-items:center;
- margin:23px 0 15px;
+ margin:20px 0 13px;
 }
 .sectionTitle h2{
- font-size:21px;
- margin:0;
- font-weight:900;
+ font-size:19px;margin:0;font-weight:900;
 }
-.sectionTitle span{font-size:12px;color:var(--muted)}
+.sectionTitle span{font-size:11px;color:var(--muted)}
+
+.categories{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ padding:2px 1px 12px;
+ scrollbar-width:none;
+}
+.categories::-webkit-scrollbar{display:none}
+.categoryBtn{
+ flex-shrink:0;
+ border:1px solid #eadfda;
+ background:white;
+ color:#55494a;
+ border-radius:30px;
+ padding:10px 15px;
+ font-size:12px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.categoryBtn.active{
+ background:var(--red);
+ color:white;
+ border-color:var(--red);
+ box-shadow:0 4px 10px #a9092030;
+}
+.categoryBtn span{margin-right:5px}
+
+.menuHeading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:13px 0;
+}
+.menuHeading h2{font-size:19px;margin:0}
+.menuHeading small{color:var(--muted);font-size:11px}
+
 .grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
@@ -112,26 +197,55 @@ header{
  border-radius:16px;
  overflow:hidden;
  border:1px solid var(--border);
- box-shadow:0 3px 12px #24150c08;
+ box-shadow:0 4px 14px #24150c08;
+ transition:transform .18s ease;
+}
+.item:active{transform:scale(.98)}
+.imageWrap{
+ position:relative;
+ background:#eee;
 }
 .item img{
  width:100%;
  height:145px;
  object-fit:cover;
- background:#eee;
  display:block;
+ background:#eee;
+}
+.foodLabel{
+ position:absolute;
+ top:9px;left:9px;
+ background:#ffffffed;
+ color:#6b1523;
+ padding:5px 8px;
+ border-radius:20px;
+ font-size:9px;
+ font-weight:900;
 }
 .itemBody{padding:12px}
 .itemName{
  font-weight:800;
  font-size:14px;
- min-height:35px;
  line-height:1.4;
+ min-height:36px;
+}
+.itemDescription{
+ color:#888;
+ font-size:10px;
+ line-height:1.4;
+ margin-top:4px;
+ min-height:14px;
+}
+.itemBottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:5px;
+ margin-top:12px;
 }
 .itemPrice{
  font-weight:900;
  color:var(--red);
- margin:9px 0 12px;
  font-size:16px;
 }
 .addBtn{
@@ -139,25 +253,28 @@ header{
  color:white;
  border:0;
  border-radius:9px;
- padding:10px 16px;
+ padding:9px 13px;
+ font-size:12px;
  font-weight:900;
- min-width:82px;
+ min-width:76px;
+ cursor:pointer;
 }
 .quantity{
  display:flex;
  align-items:center;
- gap:13px;
+ gap:9px;
  color:var(--red);
  font-weight:900;
 }
 .quantity button{
- width:31px;height:31px;
+ width:29px;height:29px;
  border:1px solid #f1d7dc;
- border-radius:9px;
+ border-radius:8px;
  background:#fff3f4;
  color:var(--red);
- font-size:19px;
+ font-size:18px;
  font-weight:bold;
+ cursor:pointer;
 }
 .empty{
  background:white;
@@ -167,6 +284,7 @@ header{
  color:var(--muted);
  font-size:13px;
  grid-column:1/-1;
+ border:1px solid var(--border);
 }
 .errorBox{
  background:#fff0f0;
@@ -193,62 +311,45 @@ header{
  border-top:1px solid var(--border);
 }
 .total small{
- display:block;
- font-size:10px;
- color:var(--muted);
- letter-spacing:1px;
+ display:block;font-size:10px;
+ color:var(--muted);letter-spacing:1px;
 }
 .total strong{
- font-size:21px;
- color:var(--red);
+ font-size:21px;color:var(--red);
 }
 .continue{
  background:linear-gradient(135deg,#a90920,#75091b);
- color:white;
- border:0;
- padding:14px 23px;
- border-radius:11px;
- font-weight:900;
+ color:white;border:0;
+ padding:14px 23px;border-radius:11px;
+ font-weight:900;cursor:pointer;
 }
 .continue:disabled{opacity:.45}
 .overlay{
- display:none;
- position:fixed;
- inset:0;
- background:#0009;
- z-index:20;
- align-items:flex-end;
- justify-content:center;
+ display:none;position:fixed;inset:0;
+ background:#0009;z-index:20;
+ align-items:flex-end;justify-content:center;
 }
 .overlay.show{display:flex}
 .modal{
- width:100%;
- max-width:520px;
+ width:100%;max-width:520px;
  background:white;
  border-radius:22px 22px 0 0;
  padding:23px 19px;
- max-height:88vh;
- overflow:auto;
+ max-height:88vh;overflow:auto;
 }
 .modal h2{font-size:20px;margin:0 0 9px}
 .modal p{font-size:13px;color:var(--muted)}
 .close{
- float:right;
- border:0;
- background:#f4f0ed;
- border-radius:50%;
- width:32px;height:32px;
- font-size:19px;
+ float:right;border:0;
+ background:#f4f0ed;border-radius:50%;
+ width:32px;height:32px;font-size:19px;
 }
 .option{
  border:1px solid var(--border);
- padding:15px;
- border-radius:13px;
+ padding:15px;border-radius:13px;
  margin:11px 0;
- display:flex;
- align-items:center;
- gap:12px;
- cursor:pointer;
+ display:flex;align-items:center;
+ gap:12px;cursor:pointer;
 }
 .option.selected{
  border:2px solid var(--red);
@@ -256,49 +357,31 @@ header{
 }
 .option input{accent-color:var(--red)}
 .fullBtn{
- width:100%;
- padding:15px;
+ width:100%;padding:15px;
  background:linear-gradient(135deg,#a90920,#75091b);
- color:white;
- border:0;
- border-radius:11px;
- font-weight:900;
- margin-top:13px;
+ color:white;border:0;border-radius:11px;
+ font-weight:900;margin-top:13px;
 }
 .fullBtn:disabled{opacity:.5}
 .notice{
- font-size:11px;
- color:#777;
- text-align:center;
- margin-top:12px;
+ font-size:11px;color:#777;
+ text-align:center;margin-top:12px;
 }
 #toast{
- position:fixed;
- top:15px;
- left:50%;
+ position:fixed;top:15px;left:50%;
  transform:translateX(-50%);
- background:#242020;
- color:white;
- padding:12px 18px;
- border-radius:10px;
- display:none;
- z-index:50;
- font-size:13px;
- max-width:90%;
- overflow-wrap:anywhere;
+ background:#242020;color:white;
+ padding:12px 18px;border-radius:10px;
+ display:none;z-index:50;font-size:13px;
+ max-width:90%;overflow-wrap:anywhere;
 }
 .successModal{text-align:center}
 .successIcon{
- width:88px;height:88px;
- border-radius:50%;
- background:#e8f6ed;
- color:#168a45;
- display:grid;
- place-items:center;
- margin:10px auto 18px;
- font-size:52px;
- font-weight:bold;
- animation:pop .45s ease both;
+ width:88px;height:88px;border-radius:50%;
+ background:#e8f6ed;color:#168a45;
+ display:grid;place-items:center;
+ margin:10px auto 18px;font-size:52px;
+ font-weight:bold;animation:pop .45s ease both;
 }
 @keyframes pop{
  0%{transform:scale(.2);opacity:0}
@@ -306,28 +389,33 @@ header{
  100%{transform:scale(1);opacity:1}
 }
 .orderDetails{
- text-align:left;
- background:#faf7f4;
- padding:14px;
- border-radius:12px;
- margin-top:15px;
- font-size:13px;
+ text-align:left;background:#faf7f4;
+ padding:14px;border-radius:12px;
+ margin-top:15px;font-size:13px;
 }
-.orderDetails div{
- margin:8px 0;
- overflow-wrap:anywhere;
-}
+.orderDetails div{margin:8px 0;overflow-wrap:anywhere}
 .orderDetails strong{color:#222}
+
 @media(min-width:600px){
- .item img{height:180px}
+ .item img{height:190px}
  .overlay{align-items:center}
  .modal{border-radius:20px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .welcomeBanner{padding:30px}
+}
+@media(max-width:360px){
+ .item img{height:120px}
+ .itemBody{padding:9px}
+ .itemName{font-size:12px}
+ .itemPrice{font-size:14px}
+ .addBtn{min-width:65px;padding:8px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER: KEEPING EXISTING DESIGN -->
 <header>
  <div class="brand">GOLDEN CINEMA</div>
  <div class="subtitle">PREMIUM FOOD SERVICE</div>
@@ -343,7 +431,14 @@ header{
  </div>
 </header>
 
+<!-- NEW CENTER DESIGN -->
 <main class="container">
+
+ <section class="welcomeBanner">
+  <div class="bannerTag">GOLDEN CINEMA FOOD SERVICE</div>
+  <h2>Enjoy Your Movie With Great Food!</h2>
+  <p>Fresh snacks and drinks delivered to your seat.</p>
+ </section>
 
  <div class="seatBox">
   <div class="seatIcon">🎟️</div>
@@ -351,12 +446,39 @@ header{
    <small>YOUR SEAT DETAILS</small>
    <strong id="seatDetails">Screen - / Seat -</strong>
   </div>
-  <span style="font-size:22px">📍</span>
+  <span class="seatPin">📍</span>
+ </div>
+
+ <div class="searchBox">
+  <span>⌕</span>
+  <input id="foodSearch" type="search"
+   placeholder="Search popcorn, pizza, drinks..."
+   oninput="renderMenu()">
  </div>
 
  <div class="sectionTitle">
-  <h2>Food Menu</h2>
+  <h2>Explore Categories</h2>
   <span id="itemCount">0 Items</span>
+ </div>
+
+ <div class="categories" id="categories">
+  <button class="categoryBtn active" data-category="All"
+   onclick="selectCategory('All')"><span>🍽️</span>All</button>
+  <button class="categoryBtn" data-category="Snacks"
+   onclick="selectCategory('Snacks')"><span>🍟</span>Snacks</button>
+  <button class="categoryBtn" data-category="Popcorn"
+   onclick="selectCategory('Popcorn')"><span>🍿</span>Popcorn</button>
+  <button class="categoryBtn" data-category="Beverages"
+   onclick="selectCategory('Beverages')"><span>🥤</span>Beverages</button>
+  <button class="categoryBtn" data-category="Combos"
+   onclick="selectCategory('Combos')"><span>🍔</span>Combos</button>
+  <button class="categoryBtn" data-category="Other"
+   onclick="selectCategory('Other')"><span>🍴</span>Other</button>
+ </div>
+
+ <div class="menuHeading">
+  <h2 id="menuTitle">Popular Food</h2>
+  <small>Freshly prepared for you</small>
  </div>
 
  <div id="menuError" class="errorBox"></div>
@@ -367,6 +489,7 @@ header{
 
 </main>
 
+<!-- FOOTER: KEEPING EXISTING DESIGN -->
 <div class="bottom">
  <div class="total">
   <small>TOTAL AMOUNT</small>
@@ -389,8 +512,7 @@ header{
     onchange="selectDelivery('seat')">
    <span>🪑</span>
    <span><b>Seat Delivery</b><br>
-    <small>Food delivered to your seat</small>
-   </span>
+    <small>Food delivered to your seat</small></span>
   </label>
 
   <label class="option" id="counterOption">
@@ -398,8 +520,7 @@ header{
     onchange="selectDelivery('counter')">
    <span>🍽️</span>
    <span><b>Counter Pickup</b><br>
-    <small>Collect food from the counter</small>
-   </span>
+    <small>Collect food from the counter</small></span>
   </label>
 
   <button class="fullBtn" onclick="openPayment()">NEXT →</button>
@@ -417,8 +538,7 @@ header{
     onchange="selectPayment('upi')">
    <span>📱</span>
    <span><b>UPI Payment</b><br>
-    <small>Online payment gateway</small>
-   </span>
+    <small>Online payment gateway</small></span>
   </label>
 
   <label class="option selected" id="cashOption">
@@ -426,8 +546,7 @@ header{
     onchange="selectPayment('cash')">
    <span>💵</span>
    <span><b>Cash Payment</b><br>
-    <small>Pay the delivery staff in cash</small>
-   </span>
+    <small>Pay the delivery staff in cash</small></span>
   </label>
 
   <button class="fullBtn" id="payBtn" onclick="placeOrder()">
@@ -445,9 +564,7 @@ header{
   <div class="successIcon">✓</div>
   <h2 style="color:#168a45">ORDER SUCCESSFUL!</h2>
   <p>Your order has been successfully placed.</p>
-
   <div class="orderDetails" id="successDetails"></div>
-
   <button class="fullBtn" onclick="finishOrder()">DONE</button>
  </div>
 </div>
@@ -487,6 +604,7 @@ let deliveryType = "seat";
 let paymentType = "cash";
 let theatreData = null;
 let placingOrder = false;
+let activeCategory = "All";
 
 const money = n => "₹" + Number(n || 0).toFixed(2);
 
@@ -521,6 +639,72 @@ function selectPayment(type){
  paymentType=type;
  document.getElementById("upiOption").classList.toggle("selected",type==="upi");
  document.getElementById("cashOption").classList.toggle("selected",type==="cash");
+}
+
+/* CATEGORY FILTER */
+function getCategory(product){
+ const category=String(product.category||"").toLowerCase();
+ const name=String(product.name||"").toLowerCase();
+ const value=category+" "+name;
+
+ if(value.includes("popcorn")) return "Popcorn";
+
+ if(
+  value.includes("drink") ||
+  value.includes("juice") ||
+  value.includes("water") ||
+  value.includes("cola") ||
+  value.includes("coffee") ||
+  value.includes("tea") ||
+  value.includes("beverage") ||
+  value.includes("soda")
+ ) return "Beverages";
+
+ if(
+  value.includes("combo") ||
+  value.includes("meal") ||
+  value.includes("burger combo")
+ ) return "Combos";
+
+ if(
+  value.includes("snack") ||
+  value.includes("fries") ||
+  value.includes("nachos") ||
+  value.includes("sandwich") ||
+  value.includes("pizza") ||
+  value.includes("burger")
+ ) return "Snacks";
+
+ if(category==="snacks") return "Snacks";
+ if(category==="beverages") return "Beverages";
+ if(category==="combos") return "Combos";
+
+ return "Other";
+}
+
+function selectCategory(category){
+ activeCategory=category;
+
+ document.querySelectorAll(".categoryBtn").forEach(btn=>{
+  btn.classList.toggle(
+   "active",
+   btn.dataset.category===category
+  );
+ });
+
+ const titles={
+  All:"Popular Food",
+  Snacks:"Snacks",
+  Popcorn:"Popcorn",
+  Beverages:"Beverages",
+  Combos:"Combos",
+  Other:"Other Items"
+ };
+
+ document.getElementById("menuTitle").textContent=
+  titles[category]||"Food Menu";
+
+ renderMenu();
 }
 
 async function ensureAnonymousLogin(){
@@ -601,30 +785,53 @@ async function loadMenu(){
 
 function renderMenu(){
  const grid=document.getElementById("menuGrid");
+ const search=document.getElementById("foodSearch").value
+  .trim().toLowerCase();
+
+ const filtered=products.filter(product=>{
+  const categoryMatch=
+   activeCategory==="All" ||
+   getCategory(product)===activeCategory;
+
+  const searchMatch=
+   String(product.name||"").toLowerCase().includes(search);
+
+  return categoryMatch && searchMatch;
+ });
 
  document.getElementById("itemCount").textContent=
-  products.length+" Items";
+  filtered.length+" Items";
 
- if(!products.length){
-  grid.innerHTML='<div class="empty">No food items available at this theatre.</div>';
+ if(!filtered.length){
+  grid.innerHTML='<div class="empty">No food items found. Try another category or search.</div>';
   updateTotal();
   return;
  }
 
  grid.innerHTML="";
 
- products.forEach(product=>{
+ filtered.forEach(product=>{
   const qty=cart[product.id]||0;
   const card=document.createElement("div");
   card.className="item";
 
+  const imageWrap=document.createElement("div");
+  imageWrap.className="imageWrap";
+
   const img=document.createElement("img");
   img.src=product.image||"https://placehold.co/400x260?text=Food";
   img.alt=product.name||"Food";
+  img.loading="lazy";
   img.onerror=()=>{
    img.onerror=null;
    img.src="https://placehold.co/400x260?text=Food";
   };
+
+  const label=document.createElement("span");
+  label.className="foodLabel";
+  label.textContent=getCategory(product);
+
+  imageWrap.append(img,label);
 
   const body=document.createElement("div");
   body.className="itemBody";
@@ -632,6 +839,13 @@ function renderMenu(){
   const name=document.createElement("div");
   name.className="itemName";
   name.textContent=product.name||"Food Item";
+
+  const description=document.createElement("div");
+  description.className="itemDescription";
+  description.textContent=product.description||"Fresh and delicious";
+
+  const bottom=document.createElement("div");
+  bottom.className="itemBottom";
 
   const price=document.createElement("div");
   price.className="itemPrice";
@@ -662,8 +876,9 @@ function renderMenu(){
    controls.append(minus,count,plus);
   }
 
-  body.append(name,price,controls);
-  card.append(img,body);
+  bottom.append(price,controls);
+  body.append(name,description,bottom);
+  card.append(imageWrap,body);
   grid.appendChild(card);
  });
 
