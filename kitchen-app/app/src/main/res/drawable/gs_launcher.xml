@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="22dp" />
+            <solid android:color="#090A0D" />
+            <stroke android:width="2dp" android:color="#D9B968" />
+        </shape>
+    </item>
+    <item android:gravity="center">
+        <inset android:inset="12dp">
+            <vector android:width="72dp" android:height="72dp" android:viewportWidth="100" android:viewportHeight="100">
+                <path android:fillColor="#D9B968" android:pathData="M18,24 L82,24 L82,76 L18,76 Z" />
+                <path android:fillColor="#090A0D" android:pathData="M27,32 L73,32 L73,68 L27,68 Z" />
+                <path android:fillColor="#F5DFA0" android:pathData="M43,37 L43,63 L65,50 Z" />
+                <path android:fillColor="#D9B968" android:pathData="M18,15 L27,15 L27,24 L18,24 Z M36,15 L45,15 L45,24 L36,24 Z M54,15 L63,15 L63,24 L54,24 Z M72,15 L82,15 L82,24 L72,24 Z M18,76 L27,76 L27,85 L18,85 Z M36,76 L45,76 L45,85 L36,85 Z M54,76 L63,76 L63,85 L54,85 Z M72,76 L82,76 L82,85 L72,85 Z" />
+            </vector>
+        </inset>
+    </item>
+</layer-list>
