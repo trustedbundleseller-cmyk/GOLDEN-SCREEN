@@ -4,144 +4,429 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#b51220">
-<title>GOLDEN CINEMA - Delivery</title>
+<meta name="theme-color" content="#151719">
+<title>GOLDEN CINEMA - Delivery Partner</title>
 
 <style>
 :root{
- --red:#bd1422;
  --bg:#f3f4f6;
- --white:#fff;
- --text:#222;
- --muted:#777;
+ --surface:#fff;
+ --ink:#191b1e;
+ --muted:#858991;
+ --red:#bd1422;
+ --red-dark:#850d18;
+ --gold:#e8bd67;
  --green:#16834a;
+ --line:#ececef;
+ --shadow:0 8px 28px rgba(20,22,25,.07);
 }
 *{box-sizing:border-box}
 body{
  margin:0;
  background:var(--bg);
- font-family:Arial,sans-serif;
- color:var(--text);
+ color:var(--ink);
+ font-family:Inter,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased;
 }
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* HEADER */
 header{
- background:var(--red);
- color:white;
- padding:17px;
- display:flex;
- justify-content:space-between;
- align-items:center;
+ background:
+ radial-gradient(circle at 85% 0%,rgba(232,189,103,.15),transparent 32%),
+ linear-gradient(135deg,#17191c,#292b2f);
+ color:#fff;
+ padding:19px 18px 23px;
+ border-bottom:3px solid var(--gold);
 }
-.brand{font-size:19px;font-weight:900}
+.header-inner{
+ max-width:760px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+.brand{
+ font-size:19px;
+ font-weight:950;
+ letter-spacing:1.1px;
+}
 .brand small{
  display:block;
+ color:var(--gold);
+ font-size:9px;
+ letter-spacing:3px;
+ margin-top:5px;
+}
+.header-right{text-align:right}
+#headerName{
+ font-size:12px;
+ color:#eee;
+ font-weight:700;
+}
+.logout{
+ margin-top:8px;
+ border:1px solid rgba(255,255,255,.25);
+ background:#ffffff12;
+ color:#fff;
+ border-radius:8px;
+ padding:8px 12px;
  font-size:10px;
- letter-spacing:2px;
- margin-top:4px;
+ font-weight:800;
+ letter-spacing:.7px;
 }
-.container{max-width:700px;margin:auto;padding:16px}
+
+/* PAGE */
+.container{
+ width:100%;
+ max-width:760px;
+ margin:auto;
+ padding:18px 14px 35px;
+}
 .panel,.order,.stat{
- background:white;
- border-radius:13px;
- padding:17px;
- margin-bottom:14px;
- box-shadow:0 2px 10px #0000000b;
+ background:var(--surface);
+ border:1px solid #ececef;
+ border-radius:17px;
+ box-shadow:var(--shadow);
 }
-h2{font-size:19px;margin:0 0 13px}
-h3{font-size:16px;margin:0 0 9px}
+.panel{padding:19px;margin-bottom:15px}
+h2{font-size:19px;margin:0 0 9px;font-weight:850}
+h3{font-size:15px;margin:0 0 8px;font-weight:850}
+.muted{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* LOGIN */
+.login-screen{
+ min-height:calc(100vh - 110px);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.login-card{
+ width:100%;
+ max-width:430px;
+ padding:25px 21px;
+ border-radius:22px;
+ background:#fff;
+ box-shadow:0 15px 45px #15171912;
+ border:1px solid #eee;
+}
+.login-symbol{
+ width:57px;
+ height:57px;
+ display:grid;
+ place-items:center;
+ border-radius:17px;
+ color:#fff;
+ font-size:24px;
+ font-weight:950;
+ background:linear-gradient(145deg,var(--red),#790b15);
+ box-shadow:0 8px 20px #bd142233;
+ margin-bottom:20px;
+}
+.login-label{
+ display:block;
+ font-size:11px;
+ font-weight:800;
+ color:#555;
+ margin-top:17px;
+}
 input{
  width:100%;
- padding:14px;
- border:1px solid #ddd;
- border-radius:9px;
- margin:7px 0 13px;
- font-size:16px;
+ padding:15px;
+ border:1px solid #e4e4e7;
+ background:#fafafa;
+ border-radius:11px;
+ margin-top:8px;
+ font-size:15px;
+ outline:none;
+ transition:.2s;
 }
-button{
+input:focus{
+ border-color:var(--red);
+ background:#fff;
+ box-shadow:0 0 0 3px #bd142211;
+}
+.primary{
+ width:100%;
+ padding:15px;
+ margin-top:19px;
  border:0;
- border-radius:9px;
- padding:13px 15px;
- font-weight:bold;
- cursor:pointer;
+ border-radius:11px;
+ background:linear-gradient(135deg,#c91b2a,#920d19);
+ color:#fff;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:1px;
+ box-shadow:0 7px 17px #bd14222b;
 }
-button:disabled{opacity:.5;cursor:not-allowed}
-.primary{background:var(--red);color:white;width:100%}
-.green{background:var(--green);color:white}
-.dark{background:#222;color:white}
-.logout{background:white;color:var(--red)}
-.muted{font-size:13px;color:var(--muted)}
-.hidden{display:none!important}
-.error{color:#bd1422;font-size:13px;margin-top:10px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.error{color:var(--red);font-size:12px;margin-top:12px}
+
+/* DASHBOARD HERO */
+.hero{
+ position:relative;
+ overflow:hidden;
+ padding:21px;
+ color:#fff;
+ border-radius:19px;
+ margin-bottom:15px;
+ background:
+ radial-gradient(circle at 95% 10%,#ffffff1b,transparent 32%),
+ linear-gradient(135deg,#a50e1b,#25191c 85%);
+ box-shadow:0 10px 25px #8d101d24;
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ width:130px;height:130px;
+ border:1px solid #ffffff16;
+ border-radius:50%;
+ right:-45px;bottom:-75px;
+ box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05;
+}
+.hero-kicker{
+ color:#f1ce89;
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:2px;
+ margin-bottom:9px;
+}
+.hero h2{font-size:22px;margin-bottom:6px}
+.hero .muted{color:#ffffffb9}
+.partner-code{
+ display:inline-block;
+ margin-top:13px;
+ padding:7px 10px;
+ border-radius:7px;
+ background:#ffffff17;
+ color:#fff;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:.5px;
+}
+
+/* STATS */
 .stats{
  display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:8px;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:9px;
+ margin-bottom:16px;
 }
-.stat{text-align:center;padding:13px 5px}
-.stat strong{display:block;font-size:23px}
-.stat span{font-size:10px;color:var(--muted)}
-.order{border-left:4px solid var(--red)}
-.top{
+.stat{
+ padding:15px 9px;
+ min-width:0;
+ position:relative;
+ overflow:hidden;
+}
+.stat strong{
+ display:block;
+ font-size:25px;
+ font-weight:950;
+ margin-bottom:5px;
+}
+.stat span{
+ display:block;
+ font-size:9px;
+ color:var(--muted);
+ font-weight:900;
+ letter-spacing:.8px;
+}
+.stat.ready{border-top:3px solid #d99a30}
+.stat.delivery{border-top:3px solid #3476d5}
+.stat.done{border-top:3px solid #19935a}
+
+/* NOTICE */
+#notice{
+ padding:12px 14px;
+ border-radius:11px;
+ font-size:12px;
+ line-height:1.5;
+ margin-bottom:14px;
+}
+
+/* SECTION HEADING */
+.section-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin:20px 2px 12px;
+}
+.section-head h3{margin:0;font-size:15px}
+.live-label{
+ color:var(--green);
+ background:#eaf7ef;
+ padding:6px 9px;
+ border-radius:20px;
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:.5px;
+}
+.live-dot{
+ display:inline-block;
+ width:6px;height:6px;
+ background:#1a9a59;
+ border-radius:50%;
+ margin-right:5px;
+}
+
+/* ORDER CARD */
+.order{
+ padding:17px;
+ margin-bottom:13px;
+ border-radius:17px;
+ border-left:4px solid var(--red);
+}
+.order-top{
  display:flex;
  justify-content:space-between;
- gap:8px;
- flex-wrap:wrap;
+ align-items:flex-start;
+ gap:10px;
 }
-.tag{
- display:inline-block;
- padding:6px 8px;
- border-radius:6px;
- background:#eee;
- font-size:11px;
- margin:3px;
+.order-number{
+ color:var(--muted);
+ font-size:10px;
+ font-weight:850;
+ letter-spacing:1px;
+}
+.seat-title{
+ font-size:21px;
+ font-weight:950;
+ margin:5px 0 0;
 }
 .status{
  display:inline-block;
- font-size:10px;
- font-weight:bold;
- border-radius:20px;
- padding:7px;
- background:#fff0d9;
- color:#935900;
-}
-.status.delivery{background:#e5edff;color:#2453a6}
-.items{
- border-top:1px solid #eee;
- border-bottom:1px solid #eee;
- padding:12px 0;
- margin:12px 0;
- font-size:13px;
- line-height:1.8;
-}
-.team{
- background:#f5f5f5;
- padding:11px;
+ padding:8px 10px;
  border-radius:8px;
- font-size:12px;
- line-height:1.8;
+ background:#fff3df;
+ color:#96600c;
+ font-size:9px;
+ font-weight:950;
+ letter-spacing:.5px;
+ text-align:center;
 }
-.actions{display:flex;gap:9px;margin-top:12px}
-.actions button{flex:1}
+.status.delivery{
+ background:#eaf1ff;
+ color:#2458a6;
+}
+.tags{
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+ margin-top:14px;
+}
+.tag{
+ padding:7px 9px;
+ border-radius:7px;
+ background:#f3f4f6;
+ color:#555b64;
+ font-size:10px;
+ font-weight:750;
+}
+.items{
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ padding:14px 0;
+ margin:14px 0;
+ font-size:12px;
+ line-height:1.9;
+}
+.items-heading{
+ font-size:10px;
+ color:var(--muted);
+ font-weight:900;
+ letter-spacing:1px;
+ margin-bottom:6px;
+}
+.total-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding-top:8px;
+ margin-top:7px;
+ border-top:1px dashed #ddd;
+ font-weight:900;
+}
+.total-row strong{font-size:18px}
+
+/* TEAM */
+.team{
+ background:#f7f7f8;
+ border:1px solid #ededf0;
+ padding:13px;
+ border-radius:11px;
+ font-size:11px;
+ line-height:1.9;
+ color:#555;
+}
+.team-title{
+ font-size:10px;
+ font-weight:950;
+ color:#25272a;
+ letter-spacing:.8px;
+ margin-bottom:5px;
+}
+.team-status{
+ color:#8c5c12;
+ font-weight:850;
+}
+
+/* ACTION */
+.actions{margin-top:14px}
+.action-button{
+ width:100%;
+ min-height:48px;
+ border:0;
+ border-radius:11px;
+ font-size:11px;
+ font-weight:950;
+ letter-spacing:1px;
+ color:#fff;
+}
+.pickup-button{
+ background:linear-gradient(135deg,#24272b,#111315);
+ box-shadow:0 6px 14px #11131520;
+}
+.delivered-button{
+ background:linear-gradient(135deg,#15975a,#08713d);
+ box-shadow:0 6px 14px #15975a25;
+}
 .empty{
  text-align:center;
- padding:35px 12px;
- color:#777;
- background:white;
- border-radius:12px;
+ padding:38px 18px;
+ background:#fff;
+ border:1px dashed #d9d9de;
+ border-radius:16px;
+ color:var(--muted);
 }
-#notice{
- padding:10px;
- border-radius:8px;
- font-size:13px;
- margin-bottom:12px;
+.empty-icon{
+ width:54px;height:54px;
+ display:grid;place-items:center;
+ margin:0 auto 13px;
+ background:#f3f3f5;
+ border-radius:17px;
+ font-size:23px;
 }
+.empty h3{color:#333}
 footer{
  text-align:center;
- color:#999;
- padding:25px;
- font-size:11px;
+ padding:23px 10px 30px;
+ color:#9a9ca2;
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:1.5px;
 }
-@media(max-width:420px){
- .actions{flex-direction:column}
+@media(max-width:390px){
+ .container{padding-left:10px;padding-right:10px}
+ .stats{gap:6px}
+ .stat{padding:13px 5px}
+ .stat strong{font-size:22px}
+ .stat span{font-size:8px}
+ .order{padding:14px}
+ .status{font-size:8px;padding:7px}
 }
 </style>
 </head>
@@ -149,58 +434,65 @@ footer{
 <body>
 
 <header>
- <div class="brand">
-  GOLDEN CINEMA
-  <small>DELIVERY PARTNER</small>
- </div>
-
- <div style="text-align:right">
-  <span id="headerName">Partner Login</span><br>
-  <button id="logout" class="logout hidden">LOGOUT</button>
+ <div class="header-inner">
+  <div class="brand">
+   GOLDEN CINEMA
+   <small>DELIVERY PARTNER</small>
+  </div>
+  <div class="header-right">
+   <span id="headerName">Partner Login</span><br>
+   <button id="logout" class="logout hidden">LOGOUT</button>
+  </div>
  </div>
 </header>
 
 <div class="container">
 
-<section id="loginBox" class="panel">
- <h2>Delivery Partner Login</h2>
- <p class="muted">Enter your Partner ID and password.</p>
+<section id="loginBox" class="login-screen">
+ <div class="login-card">
+  <div class="login-symbol">G</div>
+  <div class="hero-kicker">DELIVERY PARTNER PORTAL</div>
+  <h2>Welcome Back</h2>
+  <p class="muted">Sign in to view and manage your assigned delivery orders.</p>
 
- <label class="muted">Partner ID</label>
- <input id="partnerIdInput"
-        placeholder="Enter Partner ID"
-        autocomplete="username">
+  <label class="login-label" for="partnerIdInput">PARTNER ID</label>
+  <input id="partnerIdInput"
+         placeholder="Enter Partner ID"
+         autocomplete="username">
 
- <label class="muted">Password</label>
- <input id="passwordInput"
-        type="password"
-        placeholder="Enter password"
-        autocomplete="current-password">
+  <label class="login-label" for="passwordInput">PASSWORD</label>
+  <input id="passwordInput"
+         type="password"
+         placeholder="Enter password"
+         autocomplete="current-password">
 
- <button id="loginButton" class="primary">LOGIN</button>
- <div id="loginError" class="error"></div>
+  <button id="loginButton" class="primary">SIGN IN TO DASHBOARD</button>
+  <div id="loginError" class="error"></div>
+  <p class="muted" style="text-align:center;margin:18px 0 0">
+   Secure Delivery Partner Access
+  </p>
+ </div>
 </section>
 
 <section id="dashboard" class="hidden">
 
- <div class="panel">
+ <div class="hero">
+  <div class="hero-kicker">DELIVERY CONTROL CENTER</div>
   <h2 id="welcome">Welcome</h2>
   <div id="theatre" class="muted">Delivery Dashboard</div>
-  <div id="partnerCode" class="muted" style="margin-top:5px"></div>
+  <div id="partnerCode" class="partner-code"></div>
  </div>
 
  <div class="stats">
-  <div class="stat">
+  <div class="stat ready">
    <strong id="readyCount">0</strong>
    <span>READY</span>
   </div>
-
-  <div class="stat">
+  <div class="stat delivery">
    <strong id="deliveryCount">0</strong>
    <span>ON DELIVERY</span>
   </div>
-
-  <div class="stat">
+  <div class="stat done">
    <strong id="doneCount">0</strong>
    <span>DELIVERED</span>
   </div>
@@ -208,19 +500,22 @@ footer{
 
  <div id="notice" class="hidden"></div>
 
- <div class="panel">
+ <div class="section-head">
   <h3>My Assigned Orders</h3>
-  <p class="muted">
-   Your assigned orders from all counters appear here.
-  </p>
+  <span class="live-label"><span class="live-dot"></span>LIVE ORDERS</span>
  </div>
+
+ <p class="muted" style="margin:0 2px 13px">
+  Your assigned orders from all counters appear here.
+  Pick up an order and confirm delivery after reaching the customer.
+ </p>
 
  <div id="orders"></div>
 
 </section>
 </div>
 
-<footer>GOLDEN CINEMA DELIVERY SYSTEM</footer>
+<footer>GOLDEN CINEMA · DELIVERY OPERATIONS</footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -294,7 +589,6 @@ async function login(){
 
  try{
   const email=partnerEmail(id);
-
   await auth.signInWithEmailAndPassword(email,password);
 
  }catch(error){
@@ -309,7 +603,7 @@ async function login(){
 
  }finally{
   $("loginButton").disabled=false;
-  $("loginButton").textContent="LOGIN";
+  $("loginButton").textContent="SIGN IN TO DASHBOARD";
  }
 }
 
@@ -394,11 +688,9 @@ async function loadPartnerProfile(user){
 
  $("headerName").textContent=data.name||data.partnerId||"Partner";
  $("welcome").textContent="Welcome, "+(data.name||data.partnerId||"Partner");
-
  $("theatre").textContent=data.theatreName||"Your Theatre";
 
- $("partnerCode").textContent=
-  "Partner ID: "+(data.partnerId||"-");
+ $("partnerCode").textContent="Partner ID: "+(data.partnerId||"-");
 
  $("loginError").textContent="";
  $("notice").className="hidden";
@@ -419,7 +711,6 @@ function listenOrders(){
  stopOrderListener();
 
  /*
-  IMPORTANT:
   Both filters are required to match Firestore Rules.
   Do not remove the theatreId filter.
  */
@@ -433,11 +724,7 @@ function listenOrders(){
 
    snapshot.forEach(doc=>{
     const data=doc.data();
-
-    allOrders.push({
-     id:doc.id,
-     ...data
-    });
+    allOrders.push({id:doc.id,...data});
    });
 
    renderOrders(allOrders);
@@ -456,8 +743,6 @@ function listenOrders(){
 
 function renderOrders(allOrders){
 
- // Delivered orders remain in Firestore but are not displayed
- // in the active order list.
  const delivered=allOrders.filter(o=>
   o.orderStatus==="delivered"
  );
@@ -477,8 +762,13 @@ function renderOrders(allOrders){
  $("doneCount").textContent=deliveredCount;
 
  if(!active.length){
-  $("orders").innerHTML=
-   '<div class="empty"><h3>No Assigned Orders</h3><p>New orders will appear here automatically.</p></div>';
+  $("orders").innerHTML=`
+   <div class="empty">
+    <div class="empty-icon">✓</div>
+    <h3>All Clear!</h3>
+    <p>No assigned orders right now.</p>
+    <p>New orders will appear here automatically.</p>
+   </div>`;
   return;
  }
 
@@ -489,12 +779,8 @@ function renderOrders(allOrders){
 
  $("orders").innerHTML=active.map(o=>{
 
-  const team=Array.isArray(o.deliveryTeam)
-   ?o.deliveryTeam:[ ];
-
-  const items=Array.isArray(o.items)
-   ?o.items:[ ];
-
+  const team=Array.isArray(o.deliveryTeam)?o.deliveryTeam:[];
+  const items=Array.isArray(o.items)?o.items:[];
   const onDelivery=o.orderStatus==="out_for_delivery";
 
   const itemHTML=items.map(i=>{
@@ -504,26 +790,28 @@ function renderOrders(allOrders){
     <div>
      ${escapeHTML(i.name||i.productName||"Food Item")}
      × ${quantity}
-    </div>
-   `;
+    </div>`;
   }).join("");
 
   const teamHTML=team.map(m=>`
    <div>
     • ${escapeHTML(m.name||"Team Member")}
     ${m.id===partnerUid?" (YOU)":""}
-   </div>
-  `).join("");
+   </div>`).join("");
 
   const orderNumber=o.orderNumber||o.id.slice(0,8);
 
   return `
    <div class="order">
 
-    <div class="top">
+    <div class="order-top">
      <div>
-      <div class="muted">ORDER #${escapeHTML(orderNumber)}</div>
-      <h3>Seat ${escapeHTML(o.seatNumber||"-")}</h3>
+      <div class="order-number">
+       ORDER #${escapeHTML(orderNumber)}
+      </div>
+      <div class="seat-title">
+       Seat ${escapeHTML(o.seatNumber||"-")}
+      </div>
      </div>
 
      <span class="status ${onDelivery?"delivery":""}">
@@ -531,28 +819,23 @@ function renderOrders(allOrders){
      </span>
     </div>
 
-    <span class="tag">
-     Screen: ${escapeHTML(o.screenId||"-")}
-    </span>
-
-    <span class="tag">
-     ${escapeHTML(o.counterName||"Counter")}
-    </span>
-
-    <span class="tag">
-     ${escapeHTML(String(o.deliveryType||"seat").toUpperCase())}
-    </span>
+    <div class="tags">
+     <span class="tag">Screen: ${escapeHTML(o.screenId||"-")}</span>
+     <span class="tag">${escapeHTML(o.counterName||"Counter")}</span>
+     <span class="tag">${escapeHTML(String(o.deliveryType||"seat").toUpperCase())}</span>
+    </div>
 
     <div class="items">
-     <b>Order Items</b>
+     <div class="items-heading">ORDER ITEMS</div>
      ${itemHTML}
-     <div>
-      <b>Total: ₹${Number(o.totalAmount||0).toFixed(2)}</b>
+     <div class="total-row">
+      <span>ORDER TOTAL</span>
+      <strong>₹${Number(o.totalAmount||0).toFixed(2)}</strong>
      </div>
     </div>
 
     <div class="team">
-     <b>Delivery Team</b>
+     <div class="team-title">DELIVERY TEAM</div>
      ${teamHTML||"Team details unavailable"}
 
      <div>
@@ -562,7 +845,9 @@ function renderOrders(allOrders){
 
      <div>
       Pickup:
-      ${escapeHTML(String(o.pickupStatus||"waiting").toUpperCase())}
+      <span class="team-status">
+       ${escapeHTML(String(o.pickupStatus||"waiting").toUpperCase())}
+      </span>
      </div>
 
      ${o.teamLockedAt?
@@ -571,31 +856,28 @@ function renderOrders(allOrders){
     </div>
 
     <div class="actions">
-
      ${
       onDelivery
       ?`
        <button
-        class="green"
+        class="action-button delivered-button"
         ${busy.has(o.id)?"disabled":""}
         onclick="markDelivered('${o.id}')">
-        MARK DELIVERED
+        ✓ &nbsp; MARK AS DELIVERED
        </button>
       `
       :`
        <button
-        class="dark"
+        class="action-button pickup-button"
         ${busy.has(o.id)?"disabled":""}
         onclick="pickupOrder('${o.id}')">
-        PICKUP ORDER
+        PICKUP ORDER &nbsp; →
        </button>
       `
      }
-
     </div>
 
-   </div>
-  `;
+   </div>`;
  }).join("");
 }
 
@@ -628,28 +910,22 @@ async function pickupOrder(id){
 
    const snap=await tx.get(ref);
 
-   if(!snap.exists){
-    throw new Error("Order not found.");
-   }
+   if(!snap.exists)throw new Error("Order not found.");
 
    const d=snap.data();
 
-   if(d.theatreId!==partner.theatreId){
+   if(d.theatreId!==partner.theatreId)
     throw new Error("Wrong theatre.");
-   }
 
    if(!Array.isArray(d.assignedDeliveryStaffIds)||
-      !d.assignedDeliveryStaffIds.includes(partnerUid)){
+      !d.assignedDeliveryStaffIds.includes(partnerUid))
     throw new Error("This order is not assigned to your team.");
-   }
 
-   if(d.orderStatus!=="ready"){
+   if(d.orderStatus!=="ready")
     throw new Error("Order is no longer ready.");
-   }
 
-   if(d.pickupStatus==="picked_up"||d.teamLockedAt){
+   if(d.pickupStatus==="picked_up"||d.teamLockedAt)
     throw new Error("This order has already been picked up.");
-   }
 
    tx.update(ref,{
     orderStatus:"out_for_delivery",
@@ -660,10 +936,7 @@ async function pickupOrder(id){
    });
   });
 
-  notice(
-   "Pickup confirmed. Your delivery team is locked.",
-   true
-  );
+  notice("Pickup confirmed. Your delivery team is locked.",true);
 
  }catch(error){
   console.error(error);
@@ -691,25 +964,20 @@ async function markDelivered(id){
 
    const snap=await tx.get(ref);
 
-   if(!snap.exists){
-    throw new Error("Order not found.");
-   }
+   if(!snap.exists)throw new Error("Order not found.");
 
    const d=snap.data();
 
-   if(d.theatreId!==partner.theatreId){
+   if(d.theatreId!==partner.theatreId)
     throw new Error("Wrong theatre.");
-   }
 
    if(!Array.isArray(d.assignedDeliveryStaffIds)||
-      !d.assignedDeliveryStaffIds.includes(partnerUid)){
+      !d.assignedDeliveryStaffIds.includes(partnerUid))
     throw new Error("This order is not assigned to your team.");
-   }
 
    if(d.orderStatus!=="out_for_delivery"||
-      d.pickupStatus!=="picked_up"){
+      d.pickupStatus!=="picked_up")
     throw new Error("Pickup must happen first.");
-   }
 
    tx.update(ref,{
     orderStatus:"delivered",
