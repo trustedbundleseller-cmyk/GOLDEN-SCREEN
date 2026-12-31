@@ -77,6 +77,10 @@ hr{border:0;border-top:1px solid #e7c77b25;margin:17px 0}
 .orderTotal{font-size:13px;color:#ffe1a0;margin-top:8px;display:block}
 .orderActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 .orderActions button{flex:1;min-width:75px;padding:9px 7px;font-size:9px}
+.partnerHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.partnerHeader p{margin:6px 0 0}
+.partnerCard{transition:border-color .2s}
+.partnerCard:hover{border-color:#e7c77b88}
 @media(max-width:850px){.kanban{grid-template-columns:repeat(3,minmax(245px,1fr));overflow-x:auto;padding-bottom:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){header{padding:11px 12px}.logo{font-size:16px}.container{padding:9px}.card{padding:12px}.grid{gap:8px}.stat{padding:11px}.stat b{font-size:21px}.kanban{grid-template-columns:repeat(3,minmax(245px,82vw));gap:8px}.lane{padding:8px}}
 </style>
@@ -101,20 +105,6 @@ hr{border:0;border-top:1px solid #e7c77b25;margin:17px 0}
 </section>
 <section id="dashboard" class="hidden">
  <div class="card"><b id="welcome"></b><div class="sectionNote" id="counterInfo"></div></div>
- <div class="card">
-  <h2>THEATRE DELIVERY PARTNERS</h2>
-  <p class="sectionNote">All active partners in this theatre can receive orders from all counters. Orders are assigned automatically when marked READY.</p>
-  <button id="showPartnerFormBtn" class="green" onclick="togglePartnerForm(true)">+ ADD DELIVERY PARTNER</button>
-  <div id="partnerForm" class="hidden" style="margin-top:14px">
-   <label>PARTNER NAME</label><input id="partnerNameInput" placeholder="Enter partner name">
-   <label>PARTNER ID</label><input id="partnerIdInput" placeholder="Example: partner01" autocomplete="off">
-   <label>PASSWORD</label><input id="partnerPasswordInput" type="password" placeholder="Minimum 6 characters" autocomplete="new-password">
-   <p class="sectionNote">Partner ID must contain 3–40 letters, numbers, dots, underscores or hyphens. Password must contain at least 6 characters.</p>
-   <button id="createPartnerBtn" class="green" onclick="createPartner()">CREATE PARTNER ACCOUNT</button>
-   <button class="gray" onclick="togglePartnerForm(false)">CANCEL</button><div id="partnerMsg"></div>
-  </div>
-  <hr><h2>THEATRE PARTNERS</h2><div id="partnerList">Loading partners...</div>
- </div>
  <div class="grid">
   <div class="stat"><b id="newCount">0</b><small>New Orders</small></div>
   <div class="stat"><b id="preparingCount">0</b><small>Preparing</small></div>
@@ -125,6 +115,7 @@ hr{border:0;border-top:1px solid #e7c77b25;margin:17px 0}
   <button class="active" onclick="showTab('orders',this)">KITCHEN ORDERS</button>
   <button onclick="showTab('products',this)">FOOD MENU</button>
   <button onclick="showTab('summary',this)">ITEM SUMMARY</button>
+  <button onclick="showTab('partners',this)">DELIVERY PARTNERS</button>
  </div>
  <div id="ordersTab">
   <div class="card">
@@ -157,6 +148,26 @@ hr{border:0;border-top:1px solid #e7c77b25;margin:17px 0}
   <div class="card"><h2>THEATRE FOOD MENU</h2><div id="productList">Loading...</div></div>
  </div>
  <div id="summaryTab" class="hidden"><div class="card"><h2>TOTAL ITEMS TO PREPARE</h2><p class="sectionNote">Total item quantity in active orders.</p><div id="itemSummary">No active orders</div></div></div>
+ <div id="partnersTab" class="hidden">
+  <div class="card">
+   <div class="partnerHeader">
+    <div><h2 style="margin:0">DELIVERY PARTNERS</h2><p class="sectionNote">Manage your theatre-wide delivery team. Partners can receive orders from every counter.</p></div>
+    <button id="showPartnerFormBtn" class="green" onclick="togglePartnerForm(true)">+ ADD PARTNER</button>
+   </div>
+   <div id="partnerForm" class="hidden" style="margin-top:14px">
+    <label>PARTNER NAME</label><input id="partnerNameInput" placeholder="Enter partner name">
+    <label>PARTNER ID</label><input id="partnerIdInput" placeholder="Example: partner01" autocomplete="off">
+    <label>PASSWORD</label><input id="partnerPasswordInput" type="password" placeholder="Minimum 6 characters" autocomplete="new-password">
+    <p class="sectionNote">Partner ID must contain 3–40 letters, numbers, dots, underscores or hyphens. Password must contain at least 6 characters.</p>
+    <button id="createPartnerBtn" class="green" onclick="createPartner()">CREATE PARTNER ACCOUNT</button>
+    <button class="gray" onclick="togglePartnerForm(false)">CANCEL</button><div id="partnerMsg"></div>
+   </div>
+  </div>
+  <div class="card">
+   <div class="orderTop"><h2 style="margin:0">TEAM DIRECTORY</h2><span id="partnerCount" class="badge">0 PARTNERS</span></div>
+   <div id="partnerList">Loading partners...</div>
+  </div>
+ </div>
 </section>
 </div>
 
@@ -279,10 +290,16 @@ async function createPartner(){
   await partnerCreatorAuth.signOut().catch(()=>{});msg("partnerMsg","Partner creation failed: "+e.message,"err");
  }finally{btn.disabled=false;btn.textContent="CREATE PARTNER ACCOUNT"}
 }
+
+/* DELIVERY PARTNER DIRECTORY */
+
 function renderPartners(){
  const el=document.getElementById("partnerList");el.innerHTML="";
- if(!partners.length){el.textContent="No delivery partners added.";return}
- partners.forEach(p=>{
+ const visiblePartners=partners.filter(p=>p.deleted!==true);
+ const count=document.getElementById("partnerCount");
+ if(count)count.textContent=visiblePartners.length+" PARTNERS";
+ if(!visiblePartners.length){el.textContent="No delivery partners added.";return}
+ visiblePartners.forEach(p=>{
   const box=document.createElement("div");box.className="partnerCard";
   const top=document.createElement("div");top.className="partnerTop";
   const info=document.createElement("div"),name=document.createElement("b"),id=document.createElement("small"),state=document.createElement("small"),load=document.createElement("small");
@@ -291,16 +308,41 @@ function renderPartners(){
   info.append(name,id,state,load);const badge=document.createElement("span");badge.className="badge";badge.textContent=p.active===false?"INACTIVE":"ACTIVE";top.append(info,badge);
   const actions=document.createElement("div");actions.className="actions";const toggle=document.createElement("button");
   toggle.className=p.active===false?"green":"orange";toggle.textContent=p.active===false?"ENABLE PARTNER":"DISABLE PARTNER";toggle.onclick=()=>togglePartner(p);
-  actions.append(toggle);box.append(top,actions);el.append(box);
+  const remove=document.createElement("button");remove.className="gray";remove.textContent="DELETE PARTNER";remove.onclick=()=>deletePartner(p);
+  actions.append(toggle,remove);box.append(top,actions);el.append(box);
  });
 }
 async function togglePartner(p){
+ if(p.deleted===true){alert("This partner has been deleted and cannot be enabled.");return}
  try{await db.collection("food_staff").doc(p.id).update({active:p.active===false,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});autoAssignReadyOrders()}
  catch(e){alert("Partner update failed: "+e.message)}
 }
+async function deletePartner(p){
+ const load=activeLoad(p.id);
+ if(load>0){
+  alert("This partner has "+load+" active assigned order(s). Complete or reassign those orders before deleting this partner.");
+  return;
+ }
+ if(!confirm("Delete "+(p.name||"this delivery partner")+"? They will no longer be able to log in. Existing order history will be kept."))return;
+ try{
+  await db.collection("food_staff").doc(p.id).update({
+   active:false,
+   deleted:true,
+   deletedAt:firebase.firestore.FieldValue.serverTimestamp(),
+   deletedBy:currentUser.uid,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  alert("Partner removed from the active team. Existing order history has been kept.");
+  renderPartners();
+ }catch(e){alert("Partner delete failed: "+e.message)}
+}
+
+/* DASHBOARD TABS */
+
 function showTab(tab,button){
- ["orders","products","summary"].forEach(x=>document.getElementById(x+"Tab").classList.toggle("hidden",x!==tab));
+ ["orders","products","summary","partners"].forEach(x=>document.getElementById(x+"Tab").classList.toggle("hidden",x!==tab));
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));button.classList.add("active");
+ if(tab==="partners")renderPartners();
 }
 function renderProducts(){
  const el=document.getElementById("productList");el.innerHTML="";
@@ -346,7 +388,7 @@ function itemCount(o){return(o.items||[]).reduce((n,i)=>n+Number(i.quantity||i.q
 function requiredPartners(o){const n=itemCount(o);return n<=2?1:n<=5?2:3}
 function activeLoad(id){return orders.filter(o=>!["delivered","cancelled"].includes(o.orderStatus)&&Array.isArray(o.assignedDeliveryStaffIds)&&o.assignedDeliveryStaffIds.includes(id)).length}
 function selectTeam(o){
- const need=requiredPartners(o),available=partners.filter(p=>p.active===true).map(p=>({...p,load:activeLoad(p.id)})).filter(p=>p.load<4).sort((a,b)=>a.load-b.load);
+ const need=requiredPartners(o),available=partners.filter(p=>p.active===true&&p.deleted!==true).map(p=>({...p,load:activeLoad(p.id)})).filter(p=>p.load<4).sort((a,b)=>a.load-b.load);
  if(available.length<need)return null;return available.slice(0,need);
 }
 function autoAssignReadyOrders(){
